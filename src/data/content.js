@@ -295,6 +295,11 @@ export const contentPages = [
     'Do not disclose sensitive personal details in this prototype. No report is sent or stored here.',
   ], { path: '/whistleblowing', keywords: ['whistleblowing', 'integrity', 'report', 'complaint'] }),
 
+  createPage('Legal information', 'LEGAL', 'Browse the privacy, accessibility, disclaimer and information-governance pages included in this concept.', [
+    'This site is an independent demonstration and does not provide official URA legal notices or policies.',
+    'Review the relevant privacy, terms, cookies, accessibility and disclaimer pages before using this concept.',
+    'Current legislation and formally approved URA policies take precedence over this prototype.',
+  ], { path: '/legal', keywords: ['legal', 'privacy', 'terms', 'accessibility'], sections: ['Privacy and data protection', 'Terms and permitted use', 'Accessibility and copyright', 'Whistleblowing and access to information'] }),
   createPage('Privacy notice', 'LEGAL', 'This concept stores only local interface preferences and has no backend or account system.', [
     'No taxpayer profile, TIN, NIN, password, payment-card data or transaction record is collected by this concept.',
     'Language, accessibility and consent preferences may be stored in your browser local storage.',
