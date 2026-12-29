@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, AlertTriangle, CheckCircle2, FileText, Info, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, AlertTriangle, FileText, Info, ShieldCheck } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
@@ -7,7 +7,7 @@ import JourneyDiagram from '../components/JourneyDiagram.jsx';
 import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
 import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
 import VatCalculator from '../components/VatCalculator.jsx';
-import { briefSuppliedRates, officialContactDetails } from '../data/fixtures.js';
+import { officialContactDetails } from '../data/fixtures.js';
 import { getTopicVisual } from '../data/visuals.js';
 import { mockAdapter } from '../data/mockAdapter.js';
 
@@ -143,7 +143,7 @@ export default function InformationPage() {
         )}
         {page.caution && <div className="caution-panel"><AlertTriangle size={19} /><div><strong>Verify this before relying on it</strong><p>{page.caution}</p></div></div>}
         {page.illustrative && <div className="caution-panel"><Info size={19} /><div><strong>Illustrative content</strong><p>No live notice, recruitment or procurement opportunity is published on this concept site.</p></div></div>}
-        {page.path === '/taxes' && <RatesTable />}
+        {page.path === '/taxes' && <TaxRateReference />}
         {page.sections?.length > 0 && (
           <section className="content-section topic-section civic-content-section">
             <SectionHeading eyebrow="RELATED SUBJECTS" title="Explore connected topics" description="Move to the related service, tax or customs subject that applies to your situation." />
@@ -165,7 +165,7 @@ export default function InformationPage() {
         {page.portal && <PortalPreview />}
         {page.contact && <ContactPanel />}
         {page.path === '/about' && <AboutFacts />}
-        {page.path === '/taxes' && <p className="source-note">Rate notes in this concept were supplied for the prototype and have not been independently verified. Check the current legislation and URA publications for the relevant tax period.</p>}
+
         <section className="next-step-panel civic-next-step">
           <div className="next-step-icon"><ShieldCheck size={22} /></div>
           <div><span className="eyebrow">NEXT STEP</span><h2>{nextStep.title}</h2><p>{nextStep.description}</p></div>
@@ -190,8 +190,21 @@ function ServiceCharterPanel() {
   );
 }
 
-function RatesTable() {
-  return <section className="content-section rates-section"><SectionHeading eyebrow="QUICK REFERENCE" title="Tax rate notes" description="Figures supplied for the prototype require verification against current legislation." /><div className="rates-table-wrap"><table><thead><tr><th scope="col">Tax type</th><th scope="col">Brief-supplied figure</th><th scope="col">Publication status</th></tr></thead><tbody>{briefSuppliedRates.map((item) => <tr key={item.tax}><th scope="row">{item.tax}</th><td><strong>{item.value}</strong></td><td><span className="status-review">Needs verification</span><small>{item.note}</small></td></tr>)}</tbody></table></div></section>;
+function TaxRateReference() {
+  return (
+    <section className="tax-rate-reference">
+      <div>
+        <span className="eyebrow">CURRENT TAX RATES</span>
+        <h2>Check the effective rate for the exact tax and period.</h2>
+        <p>Rates can differ by taxpayer type, supply, exemption and effective date. This concept does not reproduce an incomplete or unverified rate table. Use URA's latest official schedules and the relevant law before calculating or filing.</p>
+      </div>
+      <div className="tax-rate-reference-links">
+        <a href="https://ura.go.ug/en/value-added-tax-vat/" target="_blank" rel="noopener noreferrer">VAT: current rates and treatments <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a href="https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/" target="_blank" rel="noopener noreferrer">PAYE: FY 2026/27 bands <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a href="https://ura.go.ug/" target="_blank" rel="noopener noreferrer">Other taxes and current schedules <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </section>
+  );
 }
 
 function PortalPreview() {
