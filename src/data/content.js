@@ -95,17 +95,17 @@ export const contentPages = [
     'Employers should review the current PAYE tables and rules for each payroll period.',
     'The project brief supplied a monthly tax-free threshold of UGX 335,000 from 1 July 2026 and a top rate of 40%. These values are not independently verified in this prototype.',
     'Confirm all thresholds, bands and filing requirements against current URA guidance and legislation.',
-  ], { path: '/taxes/paye', keywords: ['PAYE', 'employment', 'payroll', 'withholding'], caution: 'PAYE thresholds and rates shown in project materials require confirmation before public use.' }),
+  ], { path: '/taxes/paye', keywords: ['PAYE', 'employment', 'payroll', 'withholding'], officialUrl: 'https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/', sourceLabel: 'URA · Revised PAYE bands for FY 2026/27', sourceChecked: '30 December 2026' }),
   createPage('Corporate income tax', 'DOMESTIC TAXES', 'A general overview of company income tax and associated compliance duties.', [
     'Determine the applicable tax residence, entity type and income period.',
-    'The supplied project brief lists a 30% corporate rate. Confirm the applicable rate, incentives and exceptions for the relevant year.',
+    'URA’s current guidance confirms a 30% corporate income tax rate on chargeable income. Check the relevant law for incentives, special regimes and exceptions before applying it.',
     'Keep financial statements, adjustments and supporting records ready for the return.',
-  ], { path: '/taxes/corporate', keywords: ['corporate', 'company', 'business income'], caution: 'The rate in the project brief is unverified; confirm the current rate and relevant year before publication.' }),
+  ], { path: '/taxes/corporate', keywords: ['corporate', 'company', 'business income'], officialUrl: 'https://ura.go.ug/en/ask-ura-commissioner-general-30/', sourceLabel: 'URA · Corporate income tax clarification', sourceChecked: '30 December 2026' }),
   createPage('Value Added Tax (VAT)', 'DOMESTIC TAXES', 'Understand VAT registration, taxable supplies, invoices and return obligations.', [
     'Check whether your business meets the current VAT registration requirements.',
     'Issue and retain compliant tax invoices using the official system where required.',
     'The supplied brief lists a standard VAT rate of 18%. Check the current law for exemptions, zero-rated supplies and special treatments.',
-  ], { path: '/taxes/vat', keywords: ['VAT', 'value added tax', 'EFRIS', 'invoice'], caution: 'The 18% standard rate is brief-supplied and should be verified against the current VAT Act and URA guidance.' }),
+  ], { path: '/taxes/vat', keywords: ['VAT', 'value added tax', 'EFRIS', 'invoice'], officialUrl: 'https://ura.go.ug/en/value-added-tax-vat/', sourceLabel: 'URA · Value Added Tax FY 2026/27', sourceChecked: '30 December 2026' }),
   createPage('Rental income tax', 'DOMESTIC TAXES', 'An introduction to rental income tax responsibilities and record keeping.', [
     'Identify the owner, property, gross rental receipts and allowable deductions under current law.',
     'The supplied brief refers to a 12% individual rental rate and a UGX 2,820,000 threshold. Both require verification for the relevant year.',
@@ -373,11 +373,11 @@ export const contentPages = [
     'Read the current eligibility conditions, disclosure steps and consequences published by URA before making a submission.',
     'Use the official portal or contact a qualified tax adviser where the facts or legal position are uncertain.',
   ], { path: '/services/voluntary-disclosure', keywords: ['voluntary disclosure', 'correct return', 'tax compliance', 'taxpayer disclosure'], sections: ['File a tax return', 'Objections and appeals', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
-  createPage('Motor vehicle tax services', 'DOMESTIC TAXES', 'Find the official URA information relevant to motor vehicle taxes, registration-related payments and associated taxpayer services.', [
-    'Identify the service you need and the vehicle or ownership category involved.',
-    'Check the current fee, tax treatment, documents and payment instructions on the official URA service page.',
-    'Keep the official payment or transaction reference and confirm the final status with the responsible authority.',
-  ], { path: '/services/motor-vehicle', keywords: ['motor vehicle tax', 'vehicle services', 'motor vehicle registration', 'vehicle payment'], sections: ['Make a tax payment', 'Contact URA', 'Verify the official website'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Motor vehicle registration and transfers: the correct agency', 'PUBLIC SERVICE ROUTING', 'Motor vehicle registration and ownership transfers are no longer handled by URA. Use the responsible Ministry of Works and Transport licensing office for these services.', [
+    'URA states that motor vehicle registration and ownership transfers moved to the Licensing Office under the Ministry of Works and Transport.',
+    'For the contact route published by URA, call the Chief Licensing Officer at 0200 420000 and confirm the current requirements before visiting.',
+    'Use URA only for a separate tax matter that remains within its mandate. Do not follow an old URA link for vehicle registration.',
+  ], { path: '/services/motor-vehicle', keywords: ['motor vehicle registration', 'vehicle ownership transfer', 'licensing office', 'Ministry of Works and Transport'], sections: ['Contact URA', 'Verify the official website'], officialUrl: 'https://ura.go.ug/en/ask-ura-commissioner-general-34/', sourceLabel: 'URA · Ask the Commissioner General 34', sourceChecked: '30 December 2026' }),
   createPage('Stamp duty', 'DOMESTIC TAXES', 'An introduction to stamp duty and the need to identify the instrument, transaction and applicable legal treatment.', [
     'Identify the document or instrument and the transaction for which stamping is required.',
     'Check the current Stamp Duty Act, applicable rate or fixed duty, exemptions and submission process.',
@@ -387,7 +387,7 @@ export const contentPages = [
     'Check whether the product category is covered by the current Digital Tax Stamp requirements.',
     'Review the official registration, ordering, affixing, activation and reporting instructions for the product and premises.',
     'Keep the transaction and stock records needed to reconcile stamps with goods released or sold.',
-  ], { path: '/taxes/digital-tax-stamps', keywords: ['Digital Tax Stamps', 'DTS', 'tax stamps', 'excise goods', 'stamps activation'], sections: ['Excise duty', 'File a tax return', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
+  ], { path: '/taxes/digital-tax-stamps', keywords: ['Digital Tax Stamps', 'DTS', 'tax stamps', 'excise goods', 'stamps activation'], sections: ['Excise duty', 'File a tax return', 'Contact URA'], officialUrl: 'https://ura.go.ug/en/domestic-taxes/dts-digital-tax-stamps/', sourceLabel: 'URA · Digital Tax Stamps', sourceChecked: '30 December 2026' }),
   createPage('Tax incentives and exemptions', 'DOMESTIC TAXES', 'Explore the different tax incentive and exemption routes, while checking the specific legal conditions that apply to the applicant and activity.', [
     'Identify the exact incentive, exemption or relief provision and the taxpayer or investment category it covers.',
     'Check the eligibility criteria, evidence, approval process, validity period and ongoing compliance duties.',
