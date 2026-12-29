@@ -38,11 +38,21 @@ function useReducedMotion() {
 function HeroSlideshow() {
   const { t } = useTranslation();
   const [active, setActive] = useState(0);
+  const [preparedSlides, setPreparedSlides] = useState(() => new Set([0, 1]));
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = useReducedMotion();
   const current = visualStories[active];
+
+  useEffect(() => {
+    setPreparedSlides((loaded) => {
+      const next = new Set(loaded);
+      next.add(active);
+      next.add((active + 1) % visualStories.length);
+      return next;
+    });
+  }, [active]);
 
   useEffect(() => {
     if (paused || hovered || focused || reducedMotion) return undefined;
@@ -61,7 +71,7 @@ function HeroSlideshow() {
       <div className="civic-hero-media" aria-hidden="true">
         {visualStories.map((slide, index) => (
           <div className={`civic-hero-image ${active === index ? 'is-active' : ''}`} key={slide.id}>
-            <img
+            {preparedSlides.has(index) && <img
               src={slide.src}
               alt=""
               loading={index === 0 ? 'eager' : 'lazy'}
@@ -69,7 +79,7 @@ function HeroSlideshow() {
               decoding="async"
               referrerPolicy="strict-origin-when-cross-origin"
               style={{ objectPosition: slide.position }}
-            />
+            />}
           </div>
         ))}
       </div>
