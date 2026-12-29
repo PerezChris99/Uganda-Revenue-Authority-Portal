@@ -12,6 +12,7 @@ import TaskFinder from '../components/TaskFinder.jsx';
 import JourneyDiagram from '../components/JourneyDiagram.jsx';
 import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
 import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
+import ServiceArchitectureDiagram from '../components/ServiceArchitectureDiagram.jsx';
 import { useUiStore } from '../store/uiStore.js';
 
 const services = [
@@ -311,6 +312,7 @@ export default function HomePage() {
       <ServiceHighlights />
       <ServicePillars />
       <div className="wrap civic-home-systems"><OfficialSystemsDirectory /></div>
+      <div className="wrap civic-home-architecture"><ServiceArchitectureDiagram /></div>
       <OutreachFeature />
       <CompliancePriorities />
       <InstitutionFeature />
