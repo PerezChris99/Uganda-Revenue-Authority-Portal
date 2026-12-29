@@ -134,7 +134,7 @@ export default function InformationPage() {
           />
         )}
         {pathname === '/services' && <TaskFinder />}
-        {pathname === '/digital' && <OfficialSystemsDirectory filter="digital" />
+        {pathname === '/digital' && <OfficialSystemsDirectory filter="digital" />}
         {(pathname === '/customs' || pathname === '/customs/uesw') && <OfficialSystemsDirectory filter="customs" />}
         {pathname === '/services/charter' && <ServiceCharterPanel />}
         {page.officialUrl && (
