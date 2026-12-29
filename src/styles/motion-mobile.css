@@ -35,7 +35,7 @@ button, a { transition: color .18s ease, background-color .18s ease, border-colo
 .civic-mobile-sheet-group ul { margin: 0; padding: 0; list-style: none; }
 
 /* A compact, thumb-reachable dock replaces the desktop nav on touch-sized screens. */
-@media (max-width: 780px), (hover: none) and (pointer: coarse) {
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
   :root { scroll-padding-top: 5rem; }
   body { padding-bottom: calc(75px + env(safe-area-inset-bottom)); }
   .civic-header .civic-menu-button { display: none !important; }
