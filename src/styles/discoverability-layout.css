@@ -68,3 +68,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   html { scroll-behavior: auto !important; }
   .civic-back-to-top { animation: none !important; }
 }
+
+.civic-hero-media {
+  transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(1.075);
+  transform-origin: center;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .civic-hero-media { transform: none !important; will-change: auto; }
+}
+html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; will-change: auto; }
