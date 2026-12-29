@@ -1,0 +1,18 @@
+# Problems register
+
+This register records issues identified during the first implementation and the current known limitations. “Resolved” means a code or content safeguard has been added; it does not imply independent external acceptance.
+
+| ID | Severity | Finding | Resolution / status |
+|---|---|---|---|
+| P-001 | P0 | The project scope could be mistaken for a live tax portal. | Resolved in prototype: global concept disclaimer on every route, legal disclaimer page, external official-channel prompts, no live integrations. |
+| P-002 | P0 | Real taxpayer credentials or payment details must not be collected. | Resolved in prototype: no login fields or transaction forms; mock dashboard is static; privacy and legal pages explain the boundary. |
+| P-003 | P1 | Unapproved URA logo, Coat of Arms or flag assets were not supplied. | Resolved in code: neutral INFO marker and abstract CSS artwork; no official insignia or purported URA photos. |
+| P-004 | P1 | Tax values and statutory references came from the supplied brief and were not independently verified. | Mitigated: rate notes and relevant pages carry explicit verification warnings; content register tracks required review. |
+| P-005 | P1 | Brief-supplied contact details and address format needed verification. | Resolved for displayed details: official URA contact page checked 30 Dec 2026; corrected address to Plot M193/M194 and expanded the non-toll-free contact. Recheck before public launch. |
+| P-006 | P1 | Complete Luganda and Kiswahili page translation is not yet verified. | Open: shared interface strings are translated; legal and page-specific content remains English and requires competent review. |
+| P-007 | P1 | Formal WCAG 2.2 AA audit has not been completed. | Open: semantic landmarks, skip link, keyboard focus, responsive zoom, contrast tokens and accessibility controls are implemented; automated and assistive-technology verification remains outstanding. |
+| P-008 | P1 | Official homepage photography was not supplied. | Resolved for prototype: CSS illustration used; no generated or stock imagery presented as official URA photography. |
+| P-009 | P1 | No independent responsive-browser or performance measurements can be run in the current environment. | Open: Playwright tests and performance acceptance steps documented; dependencies/browser binaries must be installed and tests run in a network-enabled environment. |
+| P-010 | P2 | Font files are not bundled; the UI uses system font fallbacks. | Open / accepted: avoid an external font request and preserve fast rendering; licensed local fonts can be added later. |
+| P-011 | P2 | “Public notices”, tenders, careers and dates must not look like live announcements. | Resolved in copy: explicit illustrative/sample labels; no fake live vacancies or tender details. |
+| P-012 | P1 | Consent dialog and keyboard interaction require manual focus/assistive technology validation. | Open: consent controls and labels present; focus trapping and full screen-reader test should be checked before release. |
