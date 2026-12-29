@@ -22,6 +22,7 @@ const audiences = [
     summary: 'Business registration, VAT, EFRIS and compliance.',
     tasks: [
       { label: 'Register or update business tax details', path: '/services/tin/non-individual' },
+      { label: 'Register an entity and directors together', path: '/services/group-tin' },
       { label: 'Choose an EFRIS option', path: '/digital/efris' },
       { label: 'Understand VAT obligations', path: '/taxes/vat' },
       { label: 'Prepare business returns', path: '/services/file' },
@@ -57,6 +58,7 @@ const audiences = [
     icon: BriefcaseBusiness,
     summary: 'Representation, filing support and client service standards.',
     tasks: [
+      { label: 'Register as a tax agent', path: '/services/tax-agent-registration' },
       { label: 'Understand agent responsibilities', path: '/services/agents' },
       { label: 'Review objections and appeals', path: '/services/objections' },
       { label: 'Review EFRIS support options', path: '/digital/efris' },
