@@ -117,8 +117,8 @@ export const serviceVisuals = {
 
 export function getTopicVisual(path) {
   if (path.startsWith('/customs')) {
-    if (/^\/customs\/(import|export|warehousing|sct|aeo)/.test(path)) return visualStories[5];
-    if (/^\/customs\/(rects|osbp|border-stations|offences)/.test(path)) return visualStories[6];
+    if (/^\/customs\/(import|export|warehousing|sct|aeo|uesw|valuation|audits-refunds)/.test(path)) return visualStories[5];
+    if (/^\/customs\/(rects|osbp|border-stations|offences|enforcement)/.test(path)) return visualStories[6];
     return visualStories[2];
   }
 
@@ -126,12 +126,12 @@ export function getTopicVisual(path) {
   if (path.startsWith('/digital')) return visualStories[3];
 
   if (path.startsWith('/taxes')) {
-    if (/^\/taxes\/(vat|excise|calculators)/.test(path)) return visualStories[7];
+    if (/^\/taxes\/(vat|excise|calculators|digital-tax-stamps)/.test(path)) return visualStories[7];
     return visualStories[1];
   }
 
   if (path.startsWith('/services')) {
-    if (/^\/services\/(file|pay|refunds|clearance)/.test(path)) return visualStories[7];
+    if (/^\/services\/(file|pay|refunds|clearance|voluntary-disclosure)/.test(path)) return visualStories[7];
     return visualStories[0];
   }
 
