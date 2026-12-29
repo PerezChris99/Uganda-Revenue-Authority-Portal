@@ -421,6 +421,16 @@ export const contentPages = [
     'Use only the relevant official URA facility and provide information only where the site is verified and the task requires it.',
     'Do not send another person’s identity or taxpayer information through this demonstration.',
   ], { path: '/services/search-tin', keywords: ['search TIN', 'verify TIN', 'taxpayer identity', 'document authentication'], sections: ['NIN as TIN and ERN transition', 'Get or update a Tax Identification Number', 'Verify the official website'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Group TIN registration', 'TAXPAYER SERVICES', 'Understand when an entity and its directors can apply for TIN registration together through URA’s Group TIN process.', [
+    'URA describes Group TIN registration for entities whose directors do not yet have TINs. The application covers the entity and its directors together.',
+    'The official route uses an online application and a prescribed Excel template for the entity and director information. URA staff verify and approve the applications.',
+    'Check the current required identifiers and supporting records before downloading the template. Do not upload real director or company information to this concept.',
+  ], { path: '/services/group-tin', keywords: ['group TIN registration', 'company directors', 'entity registration', 'bulk TIN', 'TIN application'], officialUrl: 'https://ura.go.ug/en/domestic-taxes/tin-application/group-tin-registration/', sourceLabel: 'URA · Group TIN Registration', sourceChecked: '30 December 2026' }),
+  createPage('Register as a tax agent', 'TAXPAYER SERVICES', 'Understand the official registration route for a tax agent who files returns or handles tax matters on behalf of clients.', [
+    'URA’s tax-agent guidance describes online registration through the e-Registration area of the taxpayer portal.',
+    'The applicant selects the tax types they will handle, supplies the activation date and submits the registration request.',
+    'Keep the acknowledgement reference and wait for URA’s approval notice. This concept does not authorise agents or grant access to client accounts.',
+  ], { path: '/services/tax-agent-registration', keywords: ['tax agent registration', 'tax practitioner', 'agent authorisation', 'client returns'], officialUrl: 'https://ura.go.ug/en/tax-services/', sourceLabel: 'URA · Tax Services / Tax Agent Registration', sourceChecked: '30 December 2026' }),
   createPage('Verify the official website', 'SAFETY', 'A reminder to independently verify the destination before entering personal or taxpayer information.', [
     'Check the domain carefully and use a trusted bookmark or official government directory.',
     'Do not trust links sent unexpectedly by SMS, email or social media.',
