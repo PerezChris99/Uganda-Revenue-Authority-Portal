@@ -7,6 +7,7 @@ import JourneyDiagram from '../components/JourneyDiagram.jsx';
 import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
 import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
 import TaskFinder from '../components/TaskFinder.jsx';
+import ServiceArchitectureDiagram from '../components/ServiceArchitectureDiagram.jsx';
 import VatCalculator from '../components/VatCalculator.jsx';
 import { officialContactDetails } from '../data/fixtures.js';
 import { getTopicVisual } from '../data/visuals.js';
@@ -134,8 +135,8 @@ export default function InformationPage() {
           />
         )}
         {pathname === '/services' && <TaskFinder />}
-        {pathname === '/digital' && <OfficialSystemsDirectory filter="digital" />}
-        {(pathname === '/customs' || pathname === '/customs/uesw') && <OfficialSystemsDirectory filter="customs" />}
+        {pathname === '/digital' && <><OfficialSystemsDirectory filter="digital" /><ServiceArchitectureDiagram compact /></>}
+        {(pathname === '/customs' || pathname === '/customs/uesw') && <><OfficialSystemsDirectory filter="customs" /><ServiceArchitectureDiagram compact /></>}
         {pathname === '/services/charter' && <ServiceCharterPanel />}
         {page.officialUrl && (
           <section className="official-reference-card">
