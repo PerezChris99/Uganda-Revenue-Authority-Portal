@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
@@ -51,7 +51,7 @@ export default function SiteHeader() {
         <div className="wrap civic-nav-inner">
           <nav id="primary-navigation" aria-label="Primary navigation">
             <ul className="nav-list civic-nav-list">
-              <li className="civic-home-nav"><Link to="/" onClick={closeMobile} aria-current="page">Home</Link></li>
+              <li className="civic-home-nav"><NavLink to="/" end onClick={closeMobile}>Home</NavLink></li>
               {navigation.map((group) => (
                 <li key={group.path} className="nav-item">
                   <details className="nav-menu civic-nav-menu">
