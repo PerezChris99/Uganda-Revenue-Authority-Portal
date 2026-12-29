@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck,
-  ChevronDown, FileCheck2, Globe2, Landmark, Pause, Play, ReceiptText,
+  ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck,
+  ChevronDown, Globe2, Landmark, Pause, Play, ReceiptText,
   ShieldCheck, Truck, UserRoundSearch,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
