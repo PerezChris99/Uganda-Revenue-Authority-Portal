@@ -91,26 +91,27 @@ export const contentPages = [
     'Keep source records, deductions and supporting documents for the relevant tax period.',
     'Confirm current filing, withholding and payment obligations with URA.',
   ], { path: '/taxes/income', keywords: ['income', 'individual', 'business'] }),
-  createPage('Pay As You Earn (PAYE)', 'DOMESTIC TAXES', 'An overview of employer withholding obligations and employee payslip concepts.', [
-    'Employers should review the current PAYE tables and rules for each payroll period.',
-    'The project brief supplied a monthly tax-free threshold of UGX 335,000 from 1 July 2026 and a top rate of 40%. These values are not independently verified in this prototype.',
-    'Confirm all thresholds, bands and filing requirements against current URA guidance and legislation.',
-  ], { path: '/taxes/paye', keywords: ['PAYE', 'employment', 'payroll', 'withholding'], officialUrl: 'https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/', sourceLabel: 'URA · Revised PAYE bands for FY 2026/27', sourceChecked: '30 December 2026' }),
+  createPage('Pay As You Earn (PAYE)', 'DOMESTIC TAXES', 'An overview of employer withholding obligations and the FY 2026/27 resident employee tax bands.', [
+    'Employers deduct PAYE from taxable monthly employment income and account for it through the relevant return and payment process.',
+    'URA’s revised resident bands took effect on 1 July 2026. The monthly bands are progressive: nil up to UGX 335,000; then 20%, 25% and 30% across the next bands; an additional 10% applies to the portion above UGX 10,000,000.',
+    'These are resident employee bands. Non-resident employees have a different schedule, and payroll calculations must use the current URA return and tax rules.',
+  ], { path: '/taxes/paye', keywords: ['PAYE', 'employment', 'payroll', 'withholding', 'FY 2026/27', 'resident bands'], officialUrl: 'https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/', sourceLabel: 'URA · Revised PAYE bands for FY 2026/27', sourceChecked: '30 December 2026' }),
   createPage('Corporate income tax', 'DOMESTIC TAXES', 'A general overview of company income tax and associated compliance duties.', [
     'Determine the applicable tax residence, entity type and income period.',
     'URA’s current guidance confirms a 30% corporate income tax rate on chargeable income. Check the relevant law for incentives, special regimes and exceptions before applying it.',
     'Keep financial statements, adjustments and supporting records ready for the return.',
   ], { path: '/taxes/corporate', keywords: ['corporate', 'company', 'business income'], officialUrl: 'https://ura.go.ug/en/ask-ura-commissioner-general-30/', sourceLabel: 'URA · Corporate income tax clarification', sourceChecked: '30 December 2026' }),
   createPage('Value Added Tax (VAT)', 'DOMESTIC TAXES', 'Understand VAT registration, taxable supplies, invoices and return obligations.', [
-    'Check whether your business meets the current VAT registration requirements.',
-    'Issue and retain compliant tax invoices using the official system where required.',
-    'The supplied brief lists a standard VAT rate of 18%. Check the current law for exemptions, zero-rated supplies and special treatments.',
-  ], { path: '/taxes/vat', keywords: ['VAT', 'value added tax', 'EFRIS', 'invoice'], officialUrl: 'https://ura.go.ug/en/value-added-tax-vat/', sourceLabel: 'URA · Value Added Tax FY 2026/27', sourceChecked: '30 December 2026' }),
-  createPage('Rental income tax', 'DOMESTIC TAXES', 'An introduction to rental income tax responsibilities and record keeping.', [
-    'Identify the owner, property, gross rental receipts and allowable deductions under current law.',
-    'The supplied brief refers to a 12% individual rental rate and a UGX 2,820,000 threshold. Both require verification for the relevant year.',
-    'Keep rental agreements, receipts and expense evidence for the applicable period.',
-  ], { path: '/taxes/rental', keywords: ['rental', 'property', 'landlord'], caution: 'Rental tax rates and thresholds supplied in the brief are unverified. Confirm current law before reliance.' }),
+    'Check whether your business meets the current VAT registration requirements and which supplies are taxable, zero-rated or exempt.',
+    'URA’s FY 2026/27 guide lists 18% for standard-rated supplies and 0% for zero-rated supplies. The schedules in the VAT Act define exemptions and zero-rated categories.',
+    'VAT-registered taxpayers must issue fiscalised e-invoices or e-receipts through EFRIS. Check the official guide for registration, records and return treatment.',
+  ], { path: '/taxes/vat', keywords: ['VAT', 'value added tax', 'EFRIS', 'invoice', '18 percent', 'zero-rated', 'exempt'], officialUrl: 'https://ura.go.ug/wp-content/uploads/2026/11/VALUE-ADDED-TAX-FY-2026-27ENG-2.pdf', sourceLabel: 'URA · Value Added Tax Guide FY 2026/27', sourceChecked: '30 December 2026' }),
+  createPage('Rental income tax', 'DOMESTIC TAXES', 'Understand rental-income declarations, taxpayer categories, records and EFRIS requirements for property owners.', [
+    'For resident individuals, URA’s FY 2026/27 guide describes a UGX 2,820,000 annual threshold and 12% tax on the excess. No other individual deductions are allowed under that calculation.',
+    'Companies and other non-individuals use a different calculation. URA’s current guidance describes 30% tax and an allowance for qualifying rental expenses, subject to evidence and the applicable limit.',
+    'URA identifies real-estate activities among the sectors required to use EFRIS. Check the current guide for registration, receipt, record and any applicable exception requirements.',
+    'Keep lease agreements, bank records, ownership documents and EFRIS receipts or invoices for income and eligible expenses.',
+  ], { path: '/taxes/rental', keywords: ['rental', 'property', 'landlord', 'rental income tax', 'EFRIS', 'FY 2026/27'], officialUrl: 'https://ura.go.ug/storage/2026/11/RENTAL-INCOME-TAX-2026-27-2.pdf', sourceLabel: 'URA · Rental Income Tax Guide FY 2026/27', sourceChecked: '30 December 2026' }),
   createPage('Excise duty', 'DOMESTIC TAXES', 'A plain-language introduction to excise duty and product-specific requirements.', [
     'Check whether the product or activity is subject to excise duty under the current schedules.',
     'Review licensing, production, reporting and payment obligations for the specific category.',
@@ -347,12 +348,13 @@ export const contentPages = [
     'A production page should explain the process, response expectations, exemptions and review options.',
   ], { path: '/legal/access-to-information', keywords: ['access to information', 'public records'] }),
 
-  createPage('NIN as TIN and ERN transition', 'TAXPAYER IDENTIFICATION', 'Understand URA’s published transition from separate taxpayer identifiers to NIN for individuals and ERN for eligible non-individual taxpayers.', [
-    'URA’s implementation plan schedules full rollout from January 2027: individuals use NIN for login, while eligible non-individual entities use ERN.',
-    'URA states that historic TIN records are retained. Check that your registration details, contact information and identifiers are up to date before using the portal.',
+  createPage('NIN as TIN and business identifier transition', 'TAXPAYER IDENTIFICATION', 'Understand URA’s move to NIN for individual taxpayers and its published BRN/ERN guidance for non-individual entities.', [
+    'URA’s current NIN-as-TIN page says individuals use NIN for tax identification. The published implementation plan schedules full online-login rollout from January 2027.',
+    'For companies, trusts and partnerships, URA’s NIN-as-TIN page refers to a URSB-issued Business Registration Number (BRN), while its rollout material also uses ERN for non-individual login. Confirm the exact identifier shown for your entity in the current official portal; do not assume BRN and ERN labels are interchangeable.',
+    'URA says historic TIN records are retained. Check that registration, contact and business details are current before starting an online transaction.',
     'Non-citizens may follow a different identifier route. Confirm the current requirements with URA rather than assuming the local NIN process applies.',
-    'This concept does not collect or verify identity numbers. Complete account changes only through a verified URA channel.',
-  ], { path: '/services/nin-as-tin', keywords: ['NIN as TIN', 'ERN', 'NIN', 'taxpayer identity', 'January 2027', 'identity transition'], sections: ['Individual TIN registration', 'Non-individual TIN registration', 'Track an application'], officialUrl: 'https://ura.go.ug/en/nin-is-tin/', sourceLabel: 'URA · NIN is TIN', sourceChecked: '30 December 2026' }),
+    'This concept does not collect or verify identity numbers. Complete updates only through a verified URA channel.',
+  ], { path: '/services/nin-as-tin', keywords: ['NIN as TIN', 'BRN', 'ERN', 'NIN', 'taxpayer identity', 'January 2027', 'identity transition'], sections: ['Individual TIN registration', 'Non-individual TIN registration', 'Track an application'], officialUrl: 'https://ura.go.ug/en/nin-is-tin/', sourceLabel: 'URA · NIN is TIN', sourceChecked: '30 December 2026' }),
   createPage('Instant TIN application', 'TAXPAYER SERVICES', 'Find the official route for starting a taxpayer registration application and preparing the information needed before you begin.', [
     'Select the correct applicant category before opening the registration service.',
     'Prepare the current identity, entity and contact details required by URA for the selected category.',
