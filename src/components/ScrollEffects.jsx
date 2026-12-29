@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useUiStore } from '../store/uiStore.js';
 
 const MOTION_TARGETS = [
   'main .civic-section',
@@ -13,15 +14,26 @@ const MOTION_TARGETS = [
   'main .civic-content-section',
   'main .civic-next-step',
   'main .civic-closing',
+  'main .journey-diagram',
+  'main .task-finder',
+  'main .official-systems',
 ].join(',');
 
 export default function ScrollEffects() {
   const { pathname, search } = useLocation();
+  const userReduceMotion = useUiStore((state) => state.reduceMotion);
+  const [systemReduceMotion, setSystemReduceMotion] = useState(false);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || document.documentElement.dataset.reduceMotion === 'true';
-    if (reduced || !('IntersectionObserver' in window)) return undefined;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setSystemReduceMotion(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (userReduceMotion || systemReduceMotion || !('IntersectionObserver' in window)) return undefined;
 
     const targets = document.querySelectorAll(MOTION_TARGETS);
     if (!targets.length) return undefined;
@@ -47,7 +59,7 @@ export default function ScrollEffects() {
         target.style.removeProperty('--motion-delay');
       });
     };
-  }, [pathname, search]);
+  }, [pathname, search, userReduceMotion, systemReduceMotion]);
 
   return null;
 }
