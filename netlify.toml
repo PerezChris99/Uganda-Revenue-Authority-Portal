@@ -16,8 +16,3 @@
 
 [context.branch-deploy]
   command = "npm run check && npm run build"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
