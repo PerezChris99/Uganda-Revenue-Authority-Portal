@@ -1,0 +1,31 @@
+{
+  "name": "ura-digital-redesign-concept",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Frontend-only concept redesign of a public revenue authority information portal.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test",
+    "test:unit": "node --test",
+    "test:e2e": "playwright test",
+    "check": "node --check vite.config.js && node --check playwright.config.js && node --test"
+  },
+  "dependencies": {
+    "i18next": "24.2.2",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-i18next": "15.4.1",
+    "react-router-dom": "6.28.1",
+    "zustand": "5.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "axe-core": "4.10.3",
+    "vite": "6.0.7"
+  }
+}
