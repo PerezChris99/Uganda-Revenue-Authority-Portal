@@ -65,7 +65,7 @@ function HeroSlideshow() {
               src={slide.src}
               alt=""
               loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={active === 0 ? 'high' : 'auto'}
+              fetchPriority={index === 0 ? 'high' : 'low'}
               decoding="async"
               referrerPolicy="strict-origin-when-cross-origin"
               style={{ objectPosition: slide.position }}
