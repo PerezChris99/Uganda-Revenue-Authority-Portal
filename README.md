@@ -1,30 +1,31 @@
-# Uganda Revenue Authority — Digital Experience Concept
+# Uganda Revenue Information Concept
 
-> **Independent concept redesign — demonstration only. This is not the official Uganda Revenue Authority website and is not operated, endorsed or approved by URA.**
+> **Independent project by Perez. This is a design and information-architecture concept only — it is not the official Uganda Revenue Authority website and is not operated, endorsed or approved by URA.**
 
-A frontend-only concept exploring a high-clarity public revenue information experience: taxpayer services, domestic taxes, customs, digital channels, learning resources and institutional information.
+**Live demonstration:** https://ura-revenue-authority-portal.netlify.app/  
+**Source code:** https://github.com/PerezChris99/Uganda-Revenue-Authority-Portal  
+**Creator:** [Perez · kweeziperez.com](https://kweeziperez.com/)
 
-## Project boundary
+An independently built, responsive public-service information concept exploring how people and businesses in Uganda can navigate taxpayer services, domestic tax topics, customs and trade, digital channels, tax education and institutional information.
 
-This repository builds **the user interface only**. It does not include a backend, database, real authentication, live URA APIs, live taxpayer information, payment processing, submission of returns or customs declarations, or integrations with URA systems. All interactive data is local and synthetic.
+## What is in the project
+
+- 67 registered topic routes spanning TIN registration, tax obligations, returns, payments, VAT, PAYE, corporate and rental tax, customs, imports, exports, border procedures, EFRIS, digital channels, taxpayer education, procurement, careers, institutional information and legal notices.
+- A photographic homepage carousel and topic-specific image selection for customs logistics, border inspection, EFRIS, taxpayer outreach, digital services and institutional information.
+- Responsive navigation, including an iPhone-inspired mobile bottom dock, and a searchable navigation sheet.
+- Contextual service links, a local illustrative VAT calculator, a route-aware search experience and accessible page structure.
+- Route-specific SEO titles, descriptions, canonical URLs, Open Graph metadata, JSON-LD, robots.txt and a sitemap generated from the content registry.
+- Smooth homepage parallax, reduced-motion support and a piggy-bank back-to-top control.
+
+## Project boundaries
+
+This repository builds the frontend only. It does not include a backend, database, real authentication, live URA APIs, taxpayer account information, payment processing, filing submissions or customs declarations. Interactive data is local and synthetic.
 
 Never enter a real TIN, NIN, password, one-time code, payment-card number, bank information or other confidential taxpayer data into this prototype.
 
-## Experience direction
-
-- Photo-led, accessible home slideshow using real, credited imagery.
-- Editorial typography, strong content hierarchy, responsive grids and restrained motion.
-- Clear Home navigation and topic-specific imagery.
-- A concept favicon and a separate, clearly identified independent brand lockup.
-- Official logo and insignia are not included without URA approval.
-
-## Scope
-
-The site includes taxpayer service routes, domestic tax information, customs and trade, digital service information, education, media, procurement, careers, institutional information, contact and legal safeguards.
-
 ## Technology
 
-React 18, JSX, Vite, React Router 6, Zustand, i18next/react-i18next, CSS Modules with custom CSS, local JSON fixtures and a local frontend mock adapter. No backend services or GitHub Actions workflow are included.
+React 18, JSX, Vite, React Router 6, Zustand, i18next/react-i18next, CSS Modules and custom CSS, local JSON fixtures and a frontend mock adapter. No backend services are included.
 
 ## Run locally
 
@@ -35,7 +36,7 @@ npm install
 npm run dev
 ```
 
-## Checks
+## Quality checks
 
 ```bash
 npm run check
@@ -43,30 +44,35 @@ npm run build
 npm run test:e2e
 ```
 
+The build generates `public/sitemap.xml` from the registered page data before Vite packages the site.
+
 ## Branch policy
 
-- `main`: reviewed baseline.
-- `perez-futuristic`: current photo-led visual refresh.
-- Do not force-push or rewrite merged history.
+- `main`: reviewed and deployed baseline.
+- `perez`: active implementation branch; changes are reviewed and merged into `main`.
+- No new working branches should be created.
 
-## Legal and asset safeguards
+## Search and content quality
 
-- A visible concept-only notice remains on every route.
-- The official URA logo, Coat of Arms and National Flag are excluded until the authentic asset and written permission are provided.
-- Image sources, credits and required reuse approvals are listed in `docs/asset-register.md`.
-- Tax rates, thresholds, deadlines and statutory references require authoritative review.
-- No fabricated statistics, leadership profiles, live notices, vacancies, tenders or calendars are presented as real.
+The public site is configured for indexing and provides a sitemap for 69 canonical routes (home, 67 topic pages and the site index). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
+
+Tax rates, thresholds, deadlines and legal references that came from the original project brief remain marked for authoritative review. No fabricated statistics, live notices, vacancies or procurement opportunities are presented as current facts.
+
+## Brand and photography safeguards
+
+- The concept-only disclosure remains visible on every information route.
+- The official URA logo, Coat of Arms and National Flag are not reproduced as standalone brand assets without authentic approved artwork and written permission.
+- Image sources, credits and reuse status are listed in `docs/asset-register.md`. Public availability is not a commercial reuse licence.
+- Keep this concept clearly independent unless URA formally authorises a different status.
 
 ## Documentation
 
 - `docs/decisions.md` — architectural and product decisions.
 - `docs/problems.md` — discovered issues and status.
 - `docs/backlog.md` — pre-launch dependencies.
-- `docs/qa.md` — definition of done and verification record.
+- `docs/qa.md` — acceptance and verification record.
 - `docs/content-register.md` — source and fact verification.
 - `docs/asset-register.md` — image sources, attribution and permissions.
+- `docs/performance-security.md` — performance and browser security boundaries.
+- `docs/seo-strategy.md` — indexing, metadata and content discoverability.
 - `docs/netlify-deployment.md` — hosting setup.
-
-## Netlify
-
-A dedicated project has been provisioned: [ura-revenue-authority-portal](https://app.netlify.com/projects/ura-revenue-authority-portal). The repository is configured for Vite builds, SPA routes, security headers and a noindex concept deployment. Connect the repository and deploy the reviewed branch before treating the reserved URL as live.

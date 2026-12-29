@@ -33,15 +33,16 @@ export default function SiteFooter() {
       </div>
       <div className="civic-footer-contact">
         <div className="wrap civic-footer-contact-inner">
-          <span><Phone size={15} /> 0800 117 000 / 0800 217 000</span>
-          <span><Mail size={15} /> services@ura.go.ug</span>
-          <span><MapPin size={15} /> Plot M193/M194, Nakawa, Kampala</span>
-          <a href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener">Verify official URA website <ArrowUpRight size={13} /></a>
+          <span><Phone size={15} aria-hidden="true" /> 0800 117 000 / 0800 217 000</span>
+          <span><Mail size={15} aria-hidden="true" /> services@ura.go.ug</span>
+          <span><MapPin size={15} aria-hidden="true" /> Plot M193/M194, Nakawa, Kampala</span>
+          <a href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener">Verify official URA website <ArrowUpRight size={13} aria-hidden="true" /></a>
         </div>
       </div>
       <div className="wrap civic-footer-bottom">
         <span>© {new Date().getFullYear()} · Independent concept for evaluation</span>
         <span>Patriotism · Integrity · Professionalism</span>
+        <a className="civic-built-by" href="https://kweeziperez.com/" target="_blank" rel="noreferrer noopener">Built by Perez — kweeziperez.com <ArrowUpRight size={13} aria-hidden="true" /></a>
         <Link to="/">Home ↑</Link>
       </div>
     </footer>

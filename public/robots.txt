@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /500
+
+Sitemap: https://ura-revenue-authority-portal.netlify.app/sitemap.xml

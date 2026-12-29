@@ -1,0 +1,80 @@
+/* Wider editorial canvas, contextual image cards and utility controls. */
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+.wrap { width: min(1560px, calc(100% - clamp(36px, 5vw, 88px))); margin-inline: auto; }
+.civic-page-hero { grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); gap: clamp(28px, 4vw, 64px); }
+.civic-page-hero h1 { max-width: 1120px; }
+.civic-page-hero .page-hero-copy > p { max-width: 900px; }
+.civic-page-content { text-align: left; }
+.civic-content-section { width: 100%; }
+.civic-guidance-item { grid-template-columns: 42px minmax(0, 1fr) 20px; }
+.topic-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.civic-topic-tile { position: relative; min-height: 245px; padding: 0 18px 18px; overflow: hidden; }
+.civic-topic-tile-image { display: block; width: calc(100% + 36px); height: 128px; margin: 0 -18px 14px; object-fit: cover; }
+.civic-topic-tile h3 { margin-top: 7px; }
+.civic-topic-tile > svg { margin-top: 11px; }
+.civic-page-aside { align-self: stretch; }
+.civic-pillar-layout { gap: clamp(32px, 4vw, 64px); }
+.civic-insight-grid { gap: clamp(32px, 4vw, 64px); }
+.civic-pillar-intro h2, .civic-pillar-intro p, .civic-insight-copy p { max-width: none; }
+.civic-outreach, .civic-institution { gap: clamp(32px, 5vw, 78px); }
+.civic-footer-top { grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: clamp(32px, 4vw, 64px); }
+.civic-footer-bottom { align-items: center; flex-wrap: wrap; }
+.civic-built-by { display: inline-flex; align-items: center; gap: 6px; color: var(--civic-yellow); font-size: .68rem; text-decoration: none; }
+.civic-built-by:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.civic-search-result { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 22px; align-items: center; }
+.civic-search-result > img { display: block; width: 100%; height: 132px; object-fit: cover; background: #dce5eb; }
+.civic-search-result > div { min-width: 0; }
+.civic-search-result h2 { margin-top: 3px; }
+.civic-back-to-top {
+  position: fixed;
+  z-index: 100;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  color: var(--civic-deep);
+  background: var(--civic-yellow);
+  box-shadow: 0 8px 25px rgba(3,22,38,.2);
+  cursor: pointer;
+  animation: civic-top-button-in .2s ease both;
+}
+.civic-back-to-top:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(3,22,38,.25); }
+.civic-back-to-top:active { transform: scale(.94); }
+@keyframes civic-top-button-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 1100px) {
+  .wrap { width: min(100% - 48px, 1560px); }
+  .civic-page-hero { grid-template-columns: minmax(0, 1fr) 270px; gap: 30px; }
+  .civic-search-result { grid-template-columns: 170px minmax(0,1fr); }
+}
+@media (max-width: 900px) {
+  .civic-page-hero { grid-template-columns: minmax(0,1fr); }
+  .civic-page-aside { min-height: 105px; }
+  .civic-back-to-top { right: 15px; bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 30px); }
+  .civic-search-result { grid-template-columns: 1fr; gap: 12px; }
+  .civic-search-result > img { height: 180px; }
+  .civic-back-to-top { width: 46px; height: 46px; right: 12px; bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .civic-footer-bottom { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .civic-back-to-top { animation: none !important; }
+}
+
+.civic-hero-media {
+  transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(1.075);
+  transform-origin: center;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .civic-hero-media { transform: none !important; will-change: auto; }
+}
+html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; will-change: auto; }

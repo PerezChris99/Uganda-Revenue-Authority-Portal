@@ -3,15 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Frontend-only concept redesign of a public revenue authority information portal.",
+  "description": "Independent Uganda revenue information concept by Perez: taxpayer services, domestic taxes, customs, EFRIS, digital channels and tax education.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "node scripts/generate-sitemap.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test",
     "test:unit": "node --test",
     "test:e2e": "playwright test",
-    "check": "node --check vite.config.js && node --check playwright.config.js && node --test"
+    "check": "node --check vite.config.js && node --check playwright.config.js && node --check scripts/generate-sitemap.mjs && node --test"
   },
   "dependencies": {
     "i18next": "24.2.2",

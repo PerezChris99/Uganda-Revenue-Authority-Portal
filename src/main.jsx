@@ -7,6 +7,7 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/experience.css';
 import './styles/motion-mobile.css';
+import './styles/discoverability-layout.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
