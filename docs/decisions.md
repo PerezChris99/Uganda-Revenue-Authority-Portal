@@ -20,9 +20,9 @@
 
 ## D-004 — No official marks without permission
 
-**Decision:** Do not recreate URA's official logo, Coat of Arms, National Flag or other protected insignia. The present header uses plain text and a neutral “INFO” marker. No official photos were supplied, so the homepage uses CSS-generated abstract artwork rather than synthetic or unauthenticated URA photography.
+**Decision:** Do not recreate URA's official logo, Coat of Arms, National Flag or other protected insignia. The new header uses a distinct concept monogram and the favicon is labelled in the asset register as a non-official concept mark. Official artwork is excluded pending written approval.
 
-**Reason:** Official symbols must be authentic and used only with appropriate permission. A lookalike mark or fabricated photo could mislead users about site ownership.
+**Reason:** The public concept must not imply URA endorsement or use protected institutional artwork without permission.
 
 ## D-005 — Mandatory concept disclosure
 
@@ -56,14 +56,20 @@
 
 ## D-010 — Branch discipline
 
-**Decision:** Continue all implementation on `perez`; reserve `main` for an explicitly reviewed final merge. Keep commits small and conventional; do not force-push.
+**Decision:** The previous `perez` implementation was merged to `main`. The visual refresh is developed on a new branch based on current `main`, without rewriting the merged history.
 
-**Reason:** Preserve rollback granularity and avoid publishing an unreviewed prototype as the final line.
+**Reason:** Keep reviewed production history intact and allow a clean follow-up review.
 
 ## D-011 — Authoritative contact and mandate review
 
-**Decision:** The official URA About and Contact pages were checked on 30 December 2026. The mandate, vision, mission, values, current main contact channels and headquarters address were reconciled against them. The official site gives the address as Plot M193/M194, Nakawa Industrial Area.
+**Decision:** The official URA About and Contact pages were checked on 30 December 2026. The mandate, vision, mission, values, current main contact channels and headquarters address were reconciled against them.
 
-**Reason:** Preserve the supplied brief where it matches the current source and correct material differences before displaying them. Rate and statutory facts remain unverified.
+**Reason:** Preserve the supplied brief where it matches current source content. Rate and statutory facts remain unverified.
+
+## D-012 — Photographic editorial direction
+
+**Decision:** Use real photographs from URA public pages and clearly credited publisher/social sources. Add an accessible five-slide hero with pause, previous, next and direct slide controls, and use related imagery on topic routes.
+
+**Reason:** Real, relevant images provide context and specificity without generic generated government imagery. Remote sources and reuse rights remain documented deployment dependencies.
 
 Sources: https://ura.go.ug/en/about-ura/ and https://ura.go.ug/en/contact-us/

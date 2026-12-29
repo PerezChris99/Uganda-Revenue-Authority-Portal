@@ -26,7 +26,7 @@ A dedicated Netlify project must be linked to the GitHub repository. The current
    - Build command: `npm run check && npm run build`
    - Publish directory: `dist`
    - Node version: 22 (set in `netlify.toml`)
-8. The repository currently has draft PR #1 open with `@netlify /` in its description. After linking the repository, confirm the Deploy Preview is created for that PR (or trigger a branch deploy of `perez`). Review the deploy log, then validate the homepage, direct route refreshes, search, and mobile navigation on the Netlify URL.
+8. The visual-refresh draft PR #2 has produced a ready Deploy Preview for commit `3eccaac1c209f7c1b1a38f932ea74de30a40e778`: https://deploy-preview-2--ura-revenue-authority-portal.netlify.app/. The preview is not a production publish. Review the homepage, direct route refreshes, search, slideshow controls and mobile navigation on the preview before merge.
 
 ## CLI alternative
 

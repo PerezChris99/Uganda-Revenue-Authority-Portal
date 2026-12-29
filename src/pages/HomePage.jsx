@@ -1,90 +1,257 @@
-import { Accessibility, ArrowRight, ArrowUpRight, BookOpenCheck, Calculator, FileCheck2, FileText, Globe2, Landmark, ReceiptText, ShieldCheck, Truck, UserRoundSearch } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck,
+  ChevronDown, Globe2, Landmark, Pause, Play,
+  ShieldCheck, Truck,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
-import SectionHeading from '../components/SectionHeading.jsx';
 import { illustrativeCalendar, illustrativeNotices } from '../data/fixtures.js';
+import { serviceVisuals, visualStories } from '../data/visuals.js';
 
 const services = [
-  { title: 'Get or update a TIN', description: 'Understand the steps for individual and non-individual registration.', to: '/services/tin', icon: UserRoundSearch, tag: 'Registration' },
-  { title: 'File a tax return', description: 'Prepare records and follow the official filing route.', to: '/services/file', icon: FileCheck2, tag: 'Returns' },
-  { title: 'Make a payment', description: 'Check references, payment status and receipts through official channels.', to: '/services/pay', icon: ReceiptText, tag: 'Payments' },
-  { title: 'Tax clearance', description: 'Learn about clearance certificate requirements and applications.', to: '/services/clearance', icon: ShieldCheck, tag: 'Certificates' },
-  { title: 'Import and export', description: 'Explore customs information for moving goods across borders.', to: '/customs', icon: Truck, tag: 'Customs' },
-  { title: 'Explore tax types', description: 'Browse domestic tax guidance and illustrative rate notes.', to: '/taxes', icon: Landmark, tag: 'Tax guidance' },
-  { title: 'Digital services', description: 'Find information about digital channels and online tools.', to: '/digital', icon: Globe2, tag: 'Online' },
-  { title: 'Tax learning', description: 'Build confidence with plain-language education resources.', to: '/learn', icon: BookOpenCheck, tag: 'Learn' },
+  { title: 'Get or update a TIN', description: 'Registration guidance for individuals and organisations.', to: '/services/tin', tag: 'Registration', imageSrc: serviceVisuals.tin.src, imageAlt: serviceVisuals.tin.alt },
+  { title: 'File a tax return', description: 'Understand the preparation and filing journey.', to: '/services/file', tag: 'Returns', imageSrc: serviceVisuals.returns.src, imageAlt: serviceVisuals.returns.alt },
+  { title: 'Make a payment', description: 'Understand references, payment status and receipts.', to: '/services/pay', tag: 'Payments', imageSrc: serviceVisuals.payments.src, imageAlt: serviceVisuals.payments.alt },
+  { title: 'Import and export', description: 'Explore customs procedures and trade facilitation.', to: '/customs', tag: 'Customs', imageSrc: serviceVisuals.customs.src, imageAlt: serviceVisuals.customs.alt },
 ];
+
+const pillars = [
+  { number: '01', title: 'Domestic taxes', description: 'Understand tax types, responsibilities and the records that matter.', path: '/taxes', icon: Landmark },
+  { number: '02', title: 'Trade and customs', description: 'Find practical information for import, export and transit.', path: '/customs', icon: Truck },
+  { number: '03', title: 'Digital services', description: 'Learn about the online services and support channels available.', path: '/digital', icon: Globe2 },
+];
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  return reduced;
+}
+
+function HeroSlideshow() {
+  const { t } = useTranslation();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const current = visualStories[active];
+
+  useEffect(() => {
+    if (paused || hovered || focused || reducedMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setActive((index) => (index + 1) % visualStories.length);
+    }, 7200);
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, focused, reducedMotion, active]);
+
+  const move = (direction) => {
+    setActive((index) => (index + direction + visualStories.length) % visualStories.length);
+  };
+
+  return (
+    <section className="civic-hero" role="region" aria-roledescription="carousel" aria-label="Featured public service stories" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}> 
+      <div className="civic-hero-media" aria-hidden="true">
+        {visualStories.map((slide, index) => (
+          <div className={`civic-hero-image ${active === index ? 'is-active' : ''}`} key={slide.id}>
+            <img
+              src={slide.src}
+              alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchPriority={active === 0 ? 'high' : 'auto'}
+              decoding="async"
+              referrerPolicy="strict-origin-when-cross-origin"
+              style={{ objectPosition: slide.position }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="civic-hero-shade" aria-hidden="true" />
+      <div className="civic-hero-inner wrap">
+        <div className="civic-hero-copy" key={current.id}>
+          <span className="civic-kicker"><span /> {current.eyebrow}</span>
+          <h1>{current.title}</h1>
+          <p>{current.description}</p>
+          <div className="civic-hero-actions">
+            <Link to={current.ctaPath} className="civic-primary-action">
+              {current.ctaLabel} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <a href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener" className="civic-secondary-action">
+              Official URA website <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+          <span className="civic-hero-brandline">Developing Uganda Together</span>
+        </div>
+        <div className="civic-hero-bottom">
+          <div className="civic-slide-credit">
+            <span>FEATURED IMAGE</span>
+            <a href={current.sourceUrl} target="_blank" rel="noreferrer noopener">{current.sourceLabel} <ArrowUpRight size={13} aria-hidden="true" /></a>
+          </div>
+          <div className="civic-slide-controls" aria-label="Slideshow controls">
+            <span className="civic-slide-count"><strong>{String(active + 1).padStart(2, '0')}</strong> / {String(visualStories.length).padStart(2, '0')}</span>
+            <div className="civic-slide-progress" role="group" aria-label="Choose featured story">
+              {visualStories.map((slide, index) => (
+                <button
+                  type="button"
+                  key={slide.id}
+                  className={active === index ? 'is-active' : ''}
+                  aria-label={`Show story ${index + 1}: ${slide.title}`}
+                  aria-pressed={active === index}
+                  onClick={() => setActive(index)}
+                />
+              ))}
+            </div>
+            <button type="button" className="civic-control-button" onClick={() => move(-1)} aria-label="Previous featured story"><ArrowLeft size={16} /></button>
+            <button type="button" className="civic-control-button" onClick={() => move(1)} aria-label="Next featured story"><ArrowRight size={16} /></button>
+            <button type="button" className="civic-control-button civic-play-button" onClick={() => setPaused((value) => !value)} aria-pressed={paused} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
+              {paused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="civic-hero-side-label" aria-hidden="true">UGANDA · PUBLIC REVENUE</div>
+      <div className="civic-hero-scroll" aria-hidden="true"><ChevronDown size={15} /> SCROLL TO EXPLORE</div>
+    </section>
+  );
+}
+
+function ServiceHighlights() {
+  return (
+    <section className="civic-section civic-services wrap">
+      <div className="civic-section-intro">
+        <span className="civic-eyebrow">START WITH WHAT YOU NEED</span>
+        <h2>Make your next step clear.</h2>
+        <p>Find a service, understand the requirement and follow the verified official route when you are ready to act.</p>
+      </div>
+      <div className="civic-service-grid">
+        {services.map((service, index) => <ServiceCard key={service.to} {...service} index={index + 1} />)}
+      </div>
+      <div className="civic-section-foot">
+        <Link to="/services" className="civic-text-link">All taxpayer services <ArrowRight size={16} /></Link>
+        <span>Information concept only · No applications or payments are submitted here.</span>
+      </div>
+    </section>
+  );
+}
+
+function ServicePillars() {
+  return (
+    <section className="civic-pillar-section">
+      <div className="wrap civic-pillar-layout">
+        <div className="civic-pillar-intro">
+          <span className="civic-eyebrow">EXPLORE THE SERVICE LANDSCAPE</span>
+          <h2>One clear route through a wide range of services.</h2>
+          <p>Browse the areas that shape tax administration, trade and taxpayer support.</p>
+          <Link to="/sitemap" className="civic-text-link">Explore the full site map <ArrowRight size={16} /></Link>
+        </div>
+        <div className="civic-pillars">
+          {pillars.map(({ number, title, description, path, icon: Icon }) => (
+            <Link to={path} className="civic-pillar" key={path}>
+              <span className="civic-pillar-number">{number}</span>
+              <span className="civic-pillar-icon"><Icon size={20} aria-hidden="true" /></span>
+              <span className="civic-pillar-copy"><strong>{title}</strong><small>{description}</small></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OutreachFeature() {
+  const story = visualStories[0];
+  return (
+    <section className="civic-outreach wrap">
+      <div className="civic-outreach-image">
+        <img src={story.src} alt={story.alt} loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
+        <span>PUBLIC SERVICE · COMMUNITY REACH</span>
+      </div>
+      <div className="civic-outreach-copy">
+        <span className="civic-eyebrow">SERVICE BEYOND THE COUNTER</span>
+        <h2>Public service should meet people where they are.</h2>
+        <p>The Tujenge mobile tax office is one example of taking taxpayer information and support closer to communities. Explore the service pathways and confirm current arrangements through URA.</p>
+        <Link to="/digital/tujenge-bus" className="civic-text-link">Explore Tujenge Bus information <ArrowRight size={16} /></Link>
+      </div>
+    </section>
+  );
+}
+
+function InsightStrip() {
+  return (
+    <section className="civic-insight-section">
+      <div className="wrap civic-insight-grid">
+        <div className="civic-insight-copy">
+          <span className="civic-eyebrow">PUBLIC INFORMATION</span>
+          <h2>Clarity is part of good service.</h2>
+          <p>Use this concept to explore information architecture and service content. Notices and dates shown here are illustrative, not live URA announcements.</p>
+          <Link to="/media" className="civic-text-link">Browse media and notices <ArrowRight size={16} /></Link>
+        </div>
+        <div className="civic-insight-list">
+          {illustrativeNotices.map((notice, index) => (
+            <article className="civic-insight-row" key={notice.title}>
+              <span>0{index + 1}</span>
+              <div><small>{notice.tag}</small><strong>{notice.title}</strong><p>{notice.summary}</p><em>{notice.date}</em></div>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </article>
+          ))}
+          <div className="civic-calendar-row">
+            <div className="civic-calendar-icon"><BookOpenCheck size={19} /></div>
+            <div><small>PLANNING AHEAD</small><strong>Check current filing dates with URA</strong><p>{illustrativeCalendar[0].detail}</p></div>
+            <Link to="/services/faqs" aria-label="Read common questions"><ArrowUpRight size={16} /></Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InstitutionFeature() {
+  const story = visualStories[4];
+  return (
+    <section className="civic-institution wrap">
+      <div className="civic-institution-copy">
+        <span className="civic-eyebrow">THE PUBLIC MANDATE</span>
+        <h2>Mobilising revenue for national development.</h2>
+        <p>Explore the mandate, mission, vision and values that frame Uganda Revenue Authority’s public role.</p>
+        <Link to="/about" className="civic-text-link">About the institution <ArrowRight size={16} /></Link>
+      </div>
+      <div className="civic-institution-image">
+        <img src={story.src} alt={story.alt} loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
+        <a href={story.sourceUrl} target="_blank" rel="noreferrer noopener">Photograph source <ArrowUpRight size={13} /></a>
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   const { t } = useTranslation();
   return (
     <>
-      <Breadcrumbs />
-      <section className="home-hero">
-        <div className="hero-grid wrap">
-          <div className="hero-content">
-            <span className="hero-kicker"><span /> Public revenue information, made clearer</span>
-            <h1>Developing Uganda <em>Together.</em></h1>
-            <p className="hero-lead">A clearer way to explore taxpayer services, customs guidance and digital channels.</p>
-            <p className="hero-support">Find the information you need, understand the next step and confirm current requirements through verified official URA channels.</p>
-            <div className="hero-actions">
-              <Link className="button button-yellow" to="/services/tin">{t('getTin')} <ArrowRight size={17} /></Link>
-              <Link className="button button-outline-light" to="/services/file">{t('fileReturn')} <ArrowUpRight size={16} /></Link>
-            </div>
-            <div className="hero-proof"><span><ShieldCheck size={16} /> Clear guidance</span><span><Globe2 size={16} /> Digital-first pathways</span><span><Accessibility size={16} /> Accessible by design</span></div>
-          </div>
-          <div className="hero-art" aria-label="Abstract illustration of connected service pathways" role="img">
-            <div className="hero-art-orbit orbit-one" /><div className="hero-art-orbit orbit-two" />
-            <div className="hero-art-center"><span>INFO</span><small>REVENUE<br />CONCEPT</small></div>
-            <div className="hero-art-node node-one"><FileText size={21} /><span>Taxpayer services</span></div>
-            <div className="hero-art-node node-two"><Truck size={21} /><span>Customs & trade</span></div>
-            <div className="hero-art-node node-three"><Globe2 size={21} /><span>Digital channels</span></div>
-            <div className="hero-art-caption">A connected service experience</div>
-          </div>
-        </div>
-        <div className="hero-bottom-line" />
+      <HeroSlideshow />
+      <section className="civic-disclaimer wrap" aria-label="Official service reminder">
+        <ShieldCheck size={21} aria-hidden="true" />
+        <div><strong>{t('officialOnly')}</strong><p>This independent concept does not accept applications, payments or taxpayer information.</p></div>
+        <a href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener">Verify official URA <ArrowUpRight size={15} /></a>
       </section>
-
-      <section className="official-path wrap" aria-label="Official service reminder">
-        <div className="official-path-icon"><ShieldCheck size={21} /></div>
-        <div><strong>{t('officialOnly')}</strong><p>This concept does not accept applications, payments or taxpayer information.</p></div>
-        <a href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener">Visit official site <ArrowUpRight size={15} /></a>
-      </section>
-
-      <section className="section section-services wrap">
-        <SectionHeading eyebrow="Start here" title="What do you need to do?" description="Go straight to the service or information that matches your task." action={<Link to="/services" className="inline-link">All taxpayer services <ArrowRight size={16} /></Link>} />
-        <div className="services-grid">{services.map((service) => <ServiceCard key={service.to} {...service} />)}</div>
-      </section>
-
-      <section className="tax-overview-band">
-        <div className="wrap tax-overview-inner">
-          <div><span className="eyebrow eyebrow-light">Understand your obligations</span><h2>Tax information, without the maze.</h2><p>Explore core domestic tax topics and see where to confirm rates, thresholds and deadlines.</p><Link to="/taxes" className="button button-yellow">Explore domestic taxes <ArrowRight size={16} /></Link></div>
-          <div className="tax-topic-list"><Link to="/taxes/income"><span>01</span> Income tax <ArrowUpRight size={16} /></Link><Link to="/taxes/paye"><span>02</span> Pay As You Earn <ArrowUpRight size={16} /></Link><Link to="/taxes/vat"><span>03</span> Value Added Tax <ArrowUpRight size={16} /></Link><Link to="/taxes/rental"><span>04</span> Rental income tax <ArrowUpRight size={16} /></Link></div>
+      <ServiceHighlights />
+      <ServicePillars />
+      <OutreachFeature />
+      <InsightStrip />
+      <InstitutionFeature />
+      <section className="civic-closing">
+        <div className="wrap civic-closing-inner">
+          <div><span className="civic-eyebrow">DESIGNED AROUND ACCESS</span><h2>Useful information should be easy to reach.</h2><p>Explore the accessibility statement and the choices built into this demonstration.</p></div>
+          <Link to="/legal/accessibility" className="civic-closing-link">Accessibility statement <ArrowUpRight size={16} /></Link>
         </div>
       </section>
-
-      <section className="section wrap digital-section">
-        <div className="digital-feature">
-          <div className="digital-feature-copy"><span className="eyebrow">Digital access</span><h2>More ways to get things done.</h2><p>Explore the digital platforms identified in the project brief. Always verify the official address before signing in or sharing information.</p><Link to="/digital" className="inline-link">Explore digital services <ArrowRight size={16} /></Link></div>
-          <div className="digital-feature-cards"><Link to="/digital/portal"><span className="feature-icon"><Globe2 /></span><strong>URA web portal</strong><small>Taxpayer account services</small></Link><Link to="/digital/efris"><span className="feature-icon"><ReceiptText /></span><strong>EFRIS</strong><small>Fiscal invoicing information</small></Link><Link to="/digital/askura"><span className="feature-icon"><UserRoundSearch /></span><strong>AskURA</strong><small>Help and self-service</small></Link></div>
-        </div>
-      </section>
-
-      <section className="section section-muted">
-        <div className="wrap two-column-section">
-          <div><SectionHeading eyebrow="Stay informed" title="Notices and updates" description="A preview of how current public notices could be presented." /><div className="notice-list">{illustrativeNotices.map((notice) => <article className="notice-item" key={notice.title}><span className="notice-tag">{notice.tag}</span><div><h3>{notice.title}</h3><p>{notice.summary}</p><small>{notice.date}</small></div><ArrowUpRight size={17} /></article>)}</div><Link to="/media" className="inline-link">Visit the media centre <ArrowRight size={16} /></Link></div>
-          <div className="calendar-panel"><div className="calendar-heading"><div><span className="eyebrow">Plan ahead</span><h2>Important dates</h2></div><span className="calendar-icon"><Calculator size={20} /></span></div><p className="calendar-caption">Examples only. Confirm all actual due dates with official URA guidance.</p>{illustrativeCalendar.map((item) => <div className="calendar-item" key={item.label}><span className="calendar-date">DEMO</span><div><strong>{item.label}</strong><p>{item.detail}</p></div></div>)}<Link to="/services/faqs" className="inline-link">Common questions <ArrowRight size={16} /></Link></div>
-        </div>
-      </section>
-
-      <section className="section wrap about-promo">
-        <div className="about-promo-quote"><span className="eyebrow">Our purpose</span><blockquote>“A transformational revenue service for Uganda’s economic independence.”</blockquote><span className="quote-attribution">URA vision statement</span></div>
-        <div className="about-promo-copy"><span className="eyebrow">About the institution</span><h2>Revenue for national development.</h2><p>Explore the mandate, vision, mission and values that guide the public revenue service.</p><Link to="/about" className="button button-navy">Discover the mandate <ArrowRight size={16} /></Link></div>
-      </section>
-
-      <section className="feedback-strip"><div className="wrap feedback-inner"><div><span className="eyebrow eyebrow-light">Help shape the experience</span><h2>Clear information should work for everyone.</h2><p>This is a concept interface. Accessibility and usability feedback can help guide further design work.</p></div><Link to="/legal/accessibility" className="button button-outline-light">Accessibility statement <ArrowUpRight size={16} /></Link></div></section>
     </>
   );
 }
