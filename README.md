@@ -54,7 +54,7 @@ The build generates `public/sitemap.xml` from the registered page data before Vi
 
 ## Search and content quality
 
-The public site is configured for indexing and provides a sitemap for 68 canonical routes (home, 67 topic pages and the site index). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
+The public site is configured for indexing and provides a sitemap for 69 canonical routes (home, 67 topic pages and the site index). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
 
 Tax rates, thresholds, deadlines and legal references that came from the original project brief remain marked for authoritative review. No fabricated statistics, live notices, vacancies or procurement opportunities are presented as current facts.
 
