@@ -5,6 +5,7 @@ import SiteHeader from './SiteHeader.jsx';
 import AccessibilityToolbar from './AccessibilityToolbar.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CookieConsent from './CookieConsent.jsx';
+import ScrollEffects from './ScrollEffects.jsx';
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -18,6 +19,7 @@ export default function SiteLayout() {
   return (
     <>
       <ScrollToTop />
+      <ScrollEffects />
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <div id="top" />
       <ConceptNotice />
