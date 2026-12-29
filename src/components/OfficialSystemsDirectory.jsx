@@ -37,6 +37,13 @@ const systems = [
     label: 'Open TouchPoint',
   },
   {
+    title: 'Digital Tax Stamps',
+    category: 'Excise goods · Product traceability',
+    description: 'URA’s Digital Tracking Solution information for manufacturers and importers of gazetted products.',
+    url: 'https://ura.go.ug/en/domestic-taxes/dts-digital-tax-stamps/',
+    label: 'Open DTS guidance',
+  },
+  {
     title: 'Client Service Charter',
     category: 'Service standards · Accountability',
     description: 'The published FY 2025/26–2029/30 charter describing service commitments and feedback channels.',
