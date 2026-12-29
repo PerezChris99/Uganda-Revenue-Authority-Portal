@@ -3,6 +3,9 @@ import { Link, useLocation } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import TopicPhoto from '../components/TopicPhoto.jsx';
+import JourneyDiagram from '../components/JourneyDiagram.jsx';
+import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
+import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
 import VatCalculator from '../components/VatCalculator.jsx';
 import { briefSuppliedRates, officialContactDetails } from '../data/fixtures.js';
 import { getTopicVisual } from '../data/visuals.js';
@@ -10,17 +13,24 @@ import { mockAdapter } from '../data/mockAdapter.js';
 
 function relatedTopicPath(section, currentPath) {
   const label = section.toLocaleLowerCase();
+  if (label.includes('nin') || label.includes('ern')) return '/services/nin-as-tin';
   if (label.includes('tin') || label.includes('registration')) return '/services/tin';
   if (label.includes('return') || label.includes('filing')) return '/services/file';
   if (label.includes('payment')) return '/services/pay';
   if (label.includes('vat')) return '/taxes/vat';
   if (label.includes('income') || label.includes('paye')) return '/taxes/income';
+  if (label.includes('single window') || label.includes('uesw')) return '/customs/uesw';
+  if (label.includes('valuation')) return '/customs/valuation';
   if (label.includes('customs') || label.includes('import') || label.includes('export') || label.includes('border')) return '/customs';
   if (label.includes('digital') || label.includes('online') || label.includes('invoicing')) return '/digital';
   if (label.includes('support') || label.includes('faq') || label.includes('help')) return '/services/faqs';
   if (label.includes('publication') || label.includes('learning') || label.includes('education')) return '/learn';
   if (label.includes('privacy') || label.includes('legal') || label.includes('accessibility')) return '/legal';
   if (label.includes('contact')) return '/contact';
+  if (label.includes('voluntary')) return '/services/voluntary-disclosure';
+  if (label.includes('stamp duty')) return '/taxes/stamp-duty';
+  if (label.includes('digital tax stamp')) return '/taxes/digital-tax-stamps';
+  if (label.includes('incentive') || label.includes('exemption')) return '/taxes/incentives';
   if (label.includes('leadership') || label.includes('department') || label.includes('mandate')) return '/about';
 
   const root = currentPath.split('/').filter(Boolean)[0];
@@ -112,21 +122,28 @@ export default function InformationPage() {
           <span>Key steps and related topics</span>
         </div>
       </section>
-      <TopicPhoto visual={getTopicVisual(pathname)} />
+            <TopicPhoto visual={getTopicVisual(pathname)} />
       <div className="page-content wrap civic-page-content">
+        {(pathname === '/services/nin-as-tin' || pathname === '/services/tin' || pathname === '/services/tin/individual') && <NinErnTransitionNotice />}
+        {page.points?.length > 0 && (
+          <JourneyDiagram
+            title={'Key checkpoints for ' + page.title.toLocaleLowerCase()}
+            items={page.points}
+            note="This visual summarises the information on this page. It is not an official approval, eligibility decision or transaction workflow."
+          />
+        )}
+        {pathname === '/digital' && <OfficialSystemsDirectory filter="digital" />}
+        {(pathname === '/customs' || pathname === '/customs/uesw') && <OfficialSystemsDirectory filter="customs" />}
+        {pathname === '/services/charter' && <ServiceCharterPanel />}
+        {page.officialUrl && (
+          <section className="official-reference-card">
+            <div><span className="eyebrow">OFFICIAL SOURCE</span><h2>{page.sourceLabel || 'Continue with URA'}</h2><p>Use the official publication for current requirements, eligibility and the live transaction route.{page.sourceChecked ? ' Source checked: ' + page.sourceChecked + '.' : ''}</p></div>
+            <a href={page.officialUrl} target="_blank" rel="noopener noreferrer">Open official URA guidance <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </section>
+        )}
         {page.caution && <div className="caution-panel"><AlertTriangle size={19} /><div><strong>Verify this before relying on it</strong><p>{page.caution}</p></div></div>}
         {page.illustrative && <div className="caution-panel"><Info size={19} /><div><strong>Illustrative content</strong><p>No live notice, recruitment or procurement opportunity is published on this concept site.</p></div></div>}
         {page.path === '/taxes' && <RatesTable />}
-        {page.points?.length > 0 && (
-          <section className="content-section civic-content-section">
-            <SectionHeading eyebrow="PRACTICAL CHECKLIST" title={`Key steps for ${page.title.toLocaleLowerCase()}`} description="Use these points to organise your next step. Confirm live requirements before submitting information or making a payment." />
-            <div className="guidance-list">{page.points.map((point, index) => (
-              <article className="guidance-item civic-guidance-item" key={String(index) + '-' + point.slice(0, 20)}>
-                <span className="guidance-number">{String(index + 1).padStart(2, '0')}</span><p>{point}</p><CheckCircle2 size={17} aria-hidden="true" />
-              </article>
-            ))}</div>
-          </section>
-        )}
         {page.sections?.length > 0 && (
           <section className="content-section topic-section civic-content-section">
             <SectionHeading eyebrow="RELATED SUBJECTS" title="Explore connected topics" description="Move to the related service, tax or customs subject that applies to your situation." />
@@ -160,6 +177,19 @@ export default function InformationPage() {
   );
 }
 
+function ServiceCharterPanel() {
+  return (
+    <section className="service-charter-panel">
+      <div><span className="eyebrow">FY 2025/26–2029/30</span><h2>Service commitments should be visible before a taxpayer starts.</h2><p>URA's current Client Service Charter sets out service standards. A complete service journey should make the process, required documents, cost, responsible office, expected turnaround and feedback route easy to find before the request begins.</p></div>
+      <div className="service-charter-actions">
+        <a href="https://ura.go.ug/en/download/client-service-charter/" target="_blank" rel="noopener noreferrer">Read the official Client Service Charter <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href="https://ura.go.ug/en/contact-us/" target="_blank" rel="noopener noreferrer">Find current support channels <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+      <p className="service-charter-note">Exact service times and fees are not reproduced here. Use the current official charter for the applicable service.</p>
+    </section>
+  );
+}
+
 function RatesTable() {
   return <section className="content-section rates-section"><SectionHeading eyebrow="QUICK REFERENCE" title="Tax rate notes" description="Figures supplied for the prototype require verification against current legislation." /><div className="rates-table-wrap"><table><thead><tr><th scope="col">Tax type</th><th scope="col">Brief-supplied figure</th><th scope="col">Publication status</th></tr></thead><tbody>{briefSuppliedRates.map((item) => <tr key={item.tax}><th scope="row">{item.tax}</th><td><strong>{item.value}</strong></td><td><span className="status-review">Needs verification</span><small>{item.note}</small></td></tr>)}</tbody></table></div></section>;
 }
@@ -169,7 +199,22 @@ function PortalPreview() {
 }
 
 function ContactPanel() {
-  return <section className="contact-panel"><SectionHeading eyebrow="CONTACT DETAILS" title="Reach the right channel" description="The details below are included as a reference only. Confirm the current contact information on URA's official website before use." /><div className="contact-card-grid">{officialContactDetails.map((item) => <a href={item.href} key={item.label}><span>{item.label}</span><strong>{item.value}</strong><ArrowUpRight size={16} /></a>)}</div><div className="contact-address"><strong>Postal and physical address</strong><p>Plot M193/M194, Nakawa Industrial Area<br />P.O. Box 7279, Kampala, Uganda</p></div></section>;
+  return (
+    <section className="contact-panel">
+      <SectionHeading eyebrow="URA SUPPORT CHANNELS" title="Reach the right team through the official route" description="These channels are published by URA. Verify the destination and avoid sending passwords, one-time codes or unnecessary personal information." />
+      <div className="contact-card-grid">
+        {officialContactDetails.map((item) => <a href={item.href} key={item.label} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}><span>{item.label}</span><strong>{item.value}</strong><ArrowUpRight size={16} aria-hidden="true" /></a>)}
+      </div>
+      <div className="contact-address">
+        <strong>Postal and physical address</strong>
+        <p>Plot M193/M194, Nakawa Industrial Area<br />P.O. Box 7279, Kampala, Uganda</p>
+      </div>
+      <div className="contact-live-directory">
+        <a href="https://ura.go.ug/en/contact-us/" target="_blank" rel="noopener noreferrer">Search URA's current service-station directory <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a href="https://touchpoint.ura.go.ug/" target="_blank" rel="noopener noreferrer">Open TouchPoint for feedback and support <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </section>
+  );
 }
 
 function AboutFacts() {
