@@ -205,11 +205,12 @@ export const contentPages = [
     'Do not enter a TIN, NIN, password, card number or other private information.',
     'For real transactions, navigate independently to a verified official URA address.',
   ], { path: '/digital/portal', keywords: ['web portal', 'dashboard', 'account'], portal: true, caution: 'Demo mode only. No real login or account access is available.' }),
-  createPage('Electronic Fiscal Receipting and Invoicing Solution (EFRIS)', 'DIGITAL SERVICES', 'An introduction to electronic fiscal receipting and invoicing and the related support channels.', [
-    'Check whether EFRIS applies to your business and the current registration or integration requirements.',
-    'Use the official EFRIS portal or app reached through a trusted official URA source.',
-    'The project brief identifies efris.ura.go.ug as the portal address; verify the destination independently before signing in.',
-  ], { path: '/digital/efris', keywords: ['EFRIS', 'invoice', 'receipt', 'fiscal'] }),
+  createPage('Electronic Fiscal Receipting and Invoicing Solution (EFRIS)', 'DIGITAL SERVICES', 'Understand EFRIS obligations, supported platforms, integration options and fiscal document verification.', [
+    'URA requires VAT-registered taxpayers to use EFRIS and has also gazetted designated sectors in which some non-VAT businesses must use it. Check the current sector list and any published exceptions.',
+    'Available options include the URA web portal, mobile app, desktop client, Electronic Fiscal Devices and system-to-system integration for businesses with an existing billing or accounting system.',
+    'URA states that supported non-web platforms can work offline for up to five days before synchronising. The web-portal option requires an internet connection.',
+    'Fiscal documents include an FDN, verification code and QR code. Customers can validate an e-invoice or e-receipt through the EFRIS app or web validation facility.',
+  ], { path: '/digital/efris', keywords: ['EFRIS', 'invoice', 'receipt', 'fiscal', 'e-invoicing', 'e-receipts', 'API integration', 'system to system'], sections: ['Digital services', 'VAT', 'Taxpayer support'], officialUrl: 'https://ura.go.ug/en/efris/', sourceLabel: 'URA · EFRIS service guidance', sourceChecked: '30 December 2026' }),
   createPage('AskURA', 'DIGITAL SERVICES', 'Information about digital self-service and taxpayer assistance.', [
     'Prepare a short description of the issue without including passwords or unnecessary identity information.',
     'Use the contact route published on the verified official URA website.',
