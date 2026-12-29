@@ -6,6 +6,8 @@ import AccessibilityToolbar from './AccessibilityToolbar.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CookieConsent from './CookieConsent.jsx';
 import ScrollEffects from './ScrollEffects.jsx';
+import SeoMetadata from './SeoMetadata.jsx';
+import BackToTop from './BackToTop.jsx';
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -19,6 +21,7 @@ export default function SiteLayout() {
   return (
     <>
       <ScrollToTop />
+      <SeoMetadata />
       <ScrollEffects />
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <div id="top" />
@@ -28,6 +31,7 @@ export default function SiteLayout() {
       <main id="main-content" tabIndex="-1"><Outlet /></main>
       <SiteFooter />
       <CookieConsent />
+      <BackToTop />
     </>
   );
 }
