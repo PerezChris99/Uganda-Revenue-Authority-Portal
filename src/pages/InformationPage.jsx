@@ -8,6 +8,21 @@ import { briefSuppliedRates, officialContactDetails } from '../data/fixtures.js'
 import { getTopicVisual } from '../data/visuals.js';
 import { mockAdapter } from '../data/mockAdapter.js';
 
+function relatedTopicPath(section) {
+  const label = section.toLocaleLowerCase();
+  if (label.includes('tin') || label.includes('registration')) return '/services/tin';
+  if (label.includes('return') || label.includes('filing')) return '/services/file';
+  if (label.includes('payment')) return '/services/pay';
+  if (label.includes('vat')) return '/taxes/vat';
+  if (label.includes('income') || label.includes('paye')) return '/taxes/income';
+  if (label.includes('customs') || label.includes('import') || label.includes('export')) return '/customs';
+  if (label.includes('digital') || label.includes('online') || label.includes('invoicing')) return '/digital';
+  if (label.includes('support') || label.includes('faq') || label.includes('help')) return '/services/faqs';
+  if (label.includes('publication') || label.includes('learning') || label.includes('education')) return '/learn';
+  if (label.includes('privacy') || label.includes('legal') || label.includes('accessibility')) return '/legal';
+  return '/services';
+}
+
 function makeBreadcrumbs(path, title) {
   const parts = path.split('/').filter(Boolean);
   const items = [];
@@ -61,11 +76,11 @@ export default function InformationPage() {
           <section className="content-section topic-section civic-content-section">
             <SectionHeading eyebrow="EXPLORE FURTHER" title="Related topics" description="Continue to the most relevant guidance and service pages." />
             <div className="topic-grid">{page.sections.map((section, index) => (
-              <article className="topic-tile civic-topic-tile" key={section}>
+              <Link to={relatedTopicPath(section)} className="topic-tile civic-topic-tile" key={section}>
                 <span>{String(index + 1).padStart(2, '0')}</span><h3>{section}</h3>
                 <p>Read the overview and confirm the current process through official URA guidance.</p>
                 <ArrowUpRight size={17} aria-hidden="true" />
-              </article>
+              </Link>
             ))}</div>
           </section>
         )}
