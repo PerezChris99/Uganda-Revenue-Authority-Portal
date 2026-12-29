@@ -85,3 +85,32 @@ test('desktop navigation returns above the content and hides the mobile dock', a
     expect(overflow, `unexpected horizontal overflow at ${width}px`).toBe(false);
   }
 });
+
+test('route metadata, canonical URL and discoverability metadata are present', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/Uganda Tax, Customs & Revenue Information/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ura-revenue-authority-portal.netlify.app/');
+  await expect(page.locator('script#page-structured-data')).toHaveAttribute('type', 'application/ld+json');
+  await page.goto('/customs/import');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Importing goods into Uganda/);
+  await expect(page.locator('.topic-photo img')).toHaveAttribute('src', /markets01pix/);
+});
+
+test('customs and EFRIS routes have subject-matched topic images', async ({ page }) => {
+  await page.goto('/customs/osbp');
+  await expect(page.locator('.topic-photo img')).toHaveAttribute('src', /F8ju0EcXcAAyfN6/);
+  await page.goto('/digital/efris');
+  await expect(page.locator('.topic-photo img')).toHaveAttribute('src', /Fxgq7QhWcAEUMXx/);
+});
+
+test('search results are excluded from indexing', async ({ page }) => {
+  await page.goto('/search?q=customs');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('.civic-search-result img').first()).toBeVisible();
+});
+
+test('footer credits the portfolio creator', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: /Built by Perez.*kweeziperez.com/i })).toHaveAttribute('href', 'https://kweeziperez.com/');
+});
