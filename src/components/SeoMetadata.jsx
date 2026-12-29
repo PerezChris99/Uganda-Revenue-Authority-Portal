@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { contentPages } from '../data/content.js';
-import { getTopicVisual } from '../data/visuals.js';
+import { getTopicVisual, visualStories } from '../data/visuals.js';
 
 const SITE_URL = 'https://ura-revenue-authority-portal.netlify.app';
 const SITE_NAME = 'Uganda Revenue Information Concept';
@@ -43,7 +43,7 @@ export default function SeoMetadata() {
     const isHome = pathname === '/';
     const isSearch = pathname === '/search';
     const isNotFound = !isHome && !page && pathname !== '/sitemap';
-    const visual = getTopicVisual(pathname);
+    const visual = isHome ? visualStories[0] : getTopicVisual(pathname);
     const title = isHome
       ? 'Uganda Tax, Customs & Revenue Information | Independent Concept'
       : page
