@@ -8,6 +8,7 @@ import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
 import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
 import TaskFinder from '../components/TaskFinder.jsx';
 import ServiceArchitectureDiagram from '../components/ServiceArchitectureDiagram.jsx';
+import TinRouteSelector from '../components/TinRouteSelector.jsx';
 import VatCalculator from '../components/VatCalculator.jsx';
 import { officialContactDetails } from '../data/fixtures.js';
 import { getTopicVisual } from '../data/visuals.js';
@@ -127,6 +128,7 @@ export default function InformationPage() {
             <TopicPhoto visual={getTopicVisual(pathname)} />
       <div className="page-content wrap civic-page-content">
         {(pathname === '/services/nin-as-tin' || pathname === '/services/tin' || pathname === '/services/tin/individual') && <NinErnTransitionNotice />}
+        {(pathname === '/services/tin' || pathname === '/services/group-tin') && <TinRouteSelector />}
         {page.points?.length > 0 && (
           <JourneyDiagram
             title={'Key checkpoints for ' + page.title.toLocaleLowerCase()}
@@ -168,7 +170,7 @@ export default function InformationPage() {
         {page.calculator && <VatCalculator />}
         {page.portal && <PortalPreview />}
         {page.contact && <ContactPanel />}
-        {page.path === '/about' && <AboutFacts />}
+        {page.path === '/about' && <><AboutFacts /><ServiceArchitectureDiagram compact /></>}
 
         <section className="next-step-panel civic-next-step">
           <div className="next-step-icon"><ShieldCheck size={22} /></div>
