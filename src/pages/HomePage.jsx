@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck,
+  ArrowLeft, ArrowRight, ArrowUpRight,
   ChevronDown, Globe2, Landmark, Pause, Play,
   ShieldCheck, Truck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ServiceCard from '../components/ServiceCard.jsx';
-import { illustrativeCalendar, illustrativeNotices } from '../data/fixtures.js';
 import { serviceVisuals, visualStories } from '../data/visuals.js';
+import TaskFinder from '../components/TaskFinder.jsx';
+import JourneyDiagram from '../components/JourneyDiagram.jsx';
+import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
+import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
+import ServiceArchitectureDiagram from '../components/ServiceArchitectureDiagram.jsx';
+import { useUiStore } from '../store/uiStore.js';
 
 const services = [
   { title: 'Get or update a TIN', description: 'Registration guidance for individuals and organisations.', to: '/services/tin', tag: 'Registration', imageSrc: serviceVisuals.tin.src, imageAlt: serviceVisuals.tin.alt },
@@ -24,15 +29,16 @@ const pillars = [
 ];
 
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  const userPreference = useUiStore((state) => state.reduceMotion);
+  const [systemPreference, setSystemPreference] = useState(false);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(media.matches);
+    const update = () => setSystemPreference(media.matches);
     update();
     media.addEventListener?.('change', update);
     return () => media.removeEventListener?.('change', update);
   }, []);
-  return reduced;
+  return userPreference || systemPreference;
 }
 
 function HeroSlideshow() {
@@ -48,9 +54,10 @@ function HeroSlideshow() {
   const current = visualStories[active];
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || document.documentElement.dataset.reduceMotion === 'true';
-    if (reduceMotion) return undefined;
+    if (reducedMotion) {
+      mediaRef.current?.style.removeProperty('--hero-parallax-y');
+      return undefined;
+    }
 
     let frame = 0;
     const updateParallax = () => {
@@ -75,7 +82,7 @@ function HeroSlideshow() {
       if (frame) window.cancelAnimationFrame(frame);
       mediaRef.current?.style.removeProperty('--hero-parallax-y');
     };
-  }, []);
+  }, [reducedMotion]);
 
   useEffect(() => {
     setPreparedSlides((loaded) => {
@@ -226,29 +233,34 @@ function OutreachFeature() {
   );
 }
 
-function InsightStrip() {
+function CompliancePriorities() {
+  const priorities = [
+    { number: '01', title: 'Accurate registration', summary: 'Keep taxpayer identity and registration records current, including the NIN / ERN transition.', path: '/services/nin-as-tin' },
+    { number: '02', title: 'Complete filing and reporting', summary: 'Use the correct return, period and supporting records for the taxpayer category.', path: '/services/file' },
+    { number: '03', title: 'Fiscal documents and stamps', summary: 'Understand EFRIS and Digital Tax Stamp obligations where they apply.', path: '/digital/efris' },
+    { number: '04', title: 'Practical help before a mistake', summary: 'Find tax education, support and the right official channel before acting.', path: '/learn' },
+  ];
+
   return (
     <section className="civic-insight-section">
       <div className="wrap civic-insight-grid">
         <div className="civic-insight-copy">
-          <span className="civic-eyebrow">PUBLIC INFORMATION</span>
-          <h2>Clarity is part of good service.</h2>
-          <p>Use this concept to explore information architecture and service content. Notices and dates shown here are illustrative, not live URA announcements.</p>
-          <Link to="/media" className="civic-text-link">Browse media and notices <ArrowRight size={16} /></Link>
+          <span className="civic-eyebrow">FY 2026/27 · PUBLISHED PRIORITIES</span>
+          <h2>Help people get the right step right the first time.</h2>
+          <p>URA’s published Compliance Improvement Plan focuses on registration, timely filing, accurate reporting, payments, EFRIS, Digital Tax Stamps and targeted taxpayer education.</p>
+          <a className="civic-text-link" href="https://ura.go.ug/en/implementation-of-the-domestic-taxes-taxpayer-compliance-risk-management-strategy-and-compliance-improvement-plan-for-fy-2026-27/" target="_blank" rel="noopener noreferrer">
+            Read the official FY 2026/27 plan <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <small className="civic-source-date">URA publication · 7 September 2026</small>
         </div>
         <div className="civic-insight-list">
-          {illustrativeNotices.map((notice, index) => (
-            <article className="civic-insight-row" key={notice.title}>
-              <span>0{index + 1}</span>
-              <div><small>{notice.tag}</small><strong>{notice.title}</strong><p>{notice.summary}</p><em>{notice.date}</em></div>
+          {priorities.map((item) => (
+            <Link className="civic-insight-row" key={item.number} to={item.path}>
+              <span>{item.number}</span>
+              <div><small>COMPLIANCE PRIORITY</small><strong>{item.title}</strong><p>{item.summary}</p></div>
               <ArrowUpRight size={16} aria-hidden="true" />
-            </article>
+            </Link>
           ))}
-          <div className="civic-calendar-row">
-            <div className="civic-calendar-icon"><BookOpenCheck size={19} /></div>
-            <div><small>PLANNING AHEAD</small><strong>Check current filing dates with URA</strong><p>{illustrativeCalendar[0].detail}</p></div>
-            <Link to="/services/faqs" aria-label="Read common questions"><ArrowUpRight size={16} /></Link>
-          </div>
         </div>
       </div>
     </section>
@@ -283,10 +295,26 @@ export default function HomePage() {
         <div><strong>{t('officialOnly')}</strong><p>This independent concept does not accept applications, payments or taxpayer information.</p></div>
         <a href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener">Verify official URA <ArrowUpRight size={15} /></a>
       </section>
+      <div className="wrap civic-home-priority"><NinErnTransitionNotice compact /></div>
+      <div className="wrap civic-home-finder">
+        <TaskFinder />
+        <JourneyDiagram
+          title="A clearer route from question to completed service"
+          items={[
+            'Find the service that matches your situation.',
+            'Check eligibility, documents, costs and the service standard before starting.',
+            'Continue to the verified official URA or government system.',
+            'Keep your reference and use the published support route if you need help.',
+          ]}
+          note="This is the proposed information journey for the concept. Actual decisions, processing and service standards remain within the responsible URA systems and teams."
+        />
+      </div>
       <ServiceHighlights />
       <ServicePillars />
+      <div className="wrap civic-home-systems"><OfficialSystemsDirectory /></div>
+      <div className="wrap civic-home-architecture"><ServiceArchitectureDiagram /></div>
       <OutreachFeature />
-      <InsightStrip />
+      <CompliancePriorities />
       <InstitutionFeature />
       <section className="civic-closing">
         <div className="wrap civic-closing-inner">

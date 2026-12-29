@@ -1,22 +1,34 @@
 {
-  "notices": [
-    { "tag": "DEMO NOTICE", "title": "Example service notice", "summary": "This sample card demonstrates how a verified public notice could be presented.", "date": "Illustrative — no publication date" },
-    { "tag": "DEMO UPDATE", "title": "Example digital services update", "summary": "Replace this placeholder only with an approved notice carrying a source and publication date.", "date": "Illustrative — no publication date" }
-  ],
-  "calendar": [
-    { "label": "Filing reminder", "detail": "Example only — check your actual filing obligation and due date.", "date": "Illustrative" },
-    { "label": "Tax education session", "detail": "Example event card. No real event is scheduled by this concept.", "date": "Illustrative" }
-  ],
-  "rates": [
-    { "tax": "Standard VAT", "value": "18%", "note": "Supplied in the project brief; verify current law." },
-    { "tax": "Corporate income tax", "value": "30%", "note": "Supplied in the project brief; verify current law and taxpayer category." },
-    { "tax": "Top PAYE rate", "value": "40%", "note": "Supplied in the project brief; verify current bands and effective date." },
-    { "tax": "Individual rental tax", "value": "12%", "note": "Supplied in the project brief; verify current law and threshold." }
-  ],
   "contact": [
-    { "label": "Toll-free", "value": "0800 117 000 / 0800 217 000", "href": "tel:0800117000" },
-    { "label": "Telephone", "value": "0417 444 602 / 0417 444 603", "href": "tel:+256417444602" },
-    { "label": "WhatsApp", "value": "0772 140 000", "href": "tel:+256772140000" },
-    { "label": "Email", "value": "services@ura.go.ug", "href": "mailto:services@ura.go.ug" }
+    {
+      "label": "Toll-free",
+      "value": "0800 117 000 / 0800 217 000",
+      "href": "tel:0800117000"
+    },
+    {
+      "label": "Telephone",
+      "value": "0323 444 602 / 0323 444 603",
+      "href": "tel:+256323444602"
+    },
+    {
+      "label": "Alternative telephone",
+      "value": "0417 444 602 / 0417 444 603",
+      "href": "tel:+256417444602"
+    },
+    {
+      "label": "WhatsApp",
+      "value": "+256 772 140 000",
+      "href": "https://wa.me/256772140000"
+    },
+    {
+      "label": "Email",
+      "value": "services@ura.go.ug",
+      "href": "mailto:services@ura.go.ug"
+    },
+    {
+      "label": "TouchPoint",
+      "value": "URA customer support and feedback",
+      "href": "https://touchpoint.ura.go.ug/"
+    }
   ]
 }

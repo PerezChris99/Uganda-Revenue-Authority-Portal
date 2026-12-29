@@ -16,22 +16,34 @@ test('VAT inclusive calculation extracts the tax portion', () => {
   assert.equal(result.gross, 118_000);
 });
 
-test('VAT calculation rejects invalid values', () => {
+test('VAT calculation rejects invalid values, rates and modes', () => {
   assert.throws(() => calculateVat(-1), TypeError);
   assert.throws(() => calculateVat('not money'), TypeError);
   assert.throws(() => calculateVat(10, 'exclusive', 1.5), TypeError);
+  assert.throws(() => calculateVat(10, 'invalid', 0.18), TypeError);
 });
 
-test('search is case-insensitive and searches service metadata', () => {
+test('search is case-insensitive and ranks title matches above broad matches', () => {
   const pages = [
     { path: '/services/tin', title: 'Get a TIN', description: 'Tax registration', keywords: ['individual'] },
+    { path: '/taxes/income', title: 'Income tax', description: 'TIN is used for taxpayer registration', keywords: ['tax'] },
     { path: '/customs/import', title: 'Import goods', description: 'Customs guidance', keywords: ['declaration'] },
   ];
-  assert.deepEqual(searchPages(pages, 'tin').map((page) => page.path), ['/services/tin']);
+  assert.deepEqual(searchPages(pages, 'tin').map((page) => page.path), ['/services/tin', '/taxes/income']);
   assert.deepEqual(searchPages(pages, 'DECLARATION').map((page) => page.path), ['/customs/import']);
   assert.deepEqual(searchPages(pages, '  '), []);
 });
 
-test('UGX formatter emits a currency string', () => {
+test('search includes page checklists, related subjects and multi-word phrases', () => {
+  const pages = [
+    { path: '/services/nin-as-tin', title: 'NIN and ERN transition', description: 'Taxpayer identifiers', keywords: ['NIN', 'BRN'], points: ['Update your national identity details'] },
+    { path: '/services/file', title: 'File a tax return', description: 'Tax reporting', sections: ['Return filing'], points: ['Submit returns and keep records'] },
+  ];
+  assert.equal(searchPages(pages, 'national identity details')[0].path, '/services/nin-as-tin');
+  assert.equal(searchPages(pages, 'return filing')[0].path, '/services/file');
+});
+
+test('UGX formatter emits a currency string and rejects invalid input', () => {
   assert.match(formatUgx(1000), /UGX/);
+  assert.throws(() => formatUgx('not-money'), TypeError);
 });

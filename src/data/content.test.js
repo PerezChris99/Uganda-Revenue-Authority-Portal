@@ -27,3 +27,16 @@ test('legal safeguard routes are present', () => {
     '/legal/whistleblowing', '/legal/access-to-information', '/verify-official-site',
   ]) assert.ok(pageByPath[path], `Missing legal page: ${path}`);
 });
+
+test('new high-priority taxpayer service routes are registered', () => {
+  for (const path of ['/services/nin-as-tin', '/services/instant-tin', '/services/group-tin', '/services/tax-agent-registration', '/customs/uesw', '/customs/valuation']) {
+    assert.ok(pageByPath[path], 'Missing service route: ' + path);
+  }
+});
+
+test('no duplicate menu labels point to the same destination in a section', () => {
+  for (const group of navigation) {
+    const paths = group.links.map((link) => link.path);
+    assert.equal(new Set(paths).size, paths.length, 'Duplicate navigation destination in ' + group.label);
+  }
+});
