@@ -27,7 +27,7 @@
 
 | Check | Status | Evidence / limitation |
 |---|---|---|
-| Branch / source changes | In review | Visual refresh committed to `perez-futuristic`; compare against `main`. |
+| Branch / source changes | In review | Visual refresh committed to `perez-futuristic`; branch starts from current `main`. |
 | Node unit tests | Pending re-run | Execute `npm run check` and `npm test` after dependencies install. |
 | JSX syntax and relative imports | Pending re-run | Repeat parser/import scan after the visual refresh. |
 | CSS syntax | Pending re-run | Parse new `experience.css` and existing styles. |
