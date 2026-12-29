@@ -30,10 +30,9 @@ test('route changes return the viewport to the top', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.getByRole('contentinfo').getByRole('link', { name: 'Taxpayer services' }).click();
-    await expect(page).toHaveURL((url) => url.pathname === '/services');
+  await expect(page).toHaveURL((url) => url.pathname === '/services');
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(80);
 });
-
 
 test('home navigation and photo slideshow controls are available', async ({ page }) => {
   await page.goto('/');
@@ -53,9 +52,36 @@ test('topic page shows a relevant editorial image', async ({ page }) => {
   await expect(photo).toHaveAttribute('alt', /customs officers|cargo truck/i);
 });
 
-test('mobile navigation is operable', async ({ page }) => {
+test('mobile bottom dock opens a keyboard-accessible navigation sheet', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('button', { name: /Open navigation/i }).click();
-  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Mobile primary navigation' })).toBeVisible();
+  await page.getByRole('button', { name: 'More navigation' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Explore the portal' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole('link', { name: 'Digital services overview' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+});
+
+test('mobile breakpoints fit the viewport without horizontal overflow', async ({ page }) => {
+  for (const width of [320, 360, 390, 430, 540, 768, 844, 900]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('.civic-mobile-dock')).toBeVisible();
+    await expect(page.locator('.civic-nav-band')).toBeHidden();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow, `unexpected horizontal overflow at ${width}px`).toBe(false);
+  }
+});
+
+test('desktop navigation returns above the content and hides the mobile dock', async ({ page }) => {
+  for (const width of [901, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.civic-nav-band')).toBeVisible();
+    await expect(page.locator('.civic-mobile-dock')).toBeHidden();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow, `unexpected horizontal overflow at ${width}px`).toBe(false);
+  }
 });
