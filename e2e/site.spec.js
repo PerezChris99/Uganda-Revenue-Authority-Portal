@@ -65,7 +65,7 @@ test('mobile bottom dock opens a keyboard-accessible navigation sheet', async ({
 });
 
 test('mobile breakpoints fit the viewport without horizontal overflow', async ({ page }) => {
-  for (const width of [320, 360, 390, 430, 540, 768]) {
+  for (const width of [320, 360, 390, 430, 540, 768, 844, 900]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
     await expect(page.locator('.civic-mobile-dock')).toBeVisible();
@@ -76,7 +76,7 @@ test('mobile breakpoints fit the viewport without horizontal overflow', async ({
 });
 
 test('desktop navigation returns above the content and hides the mobile dock', async ({ page }) => {
-  for (const width of [781, 1024, 1280, 1440]) {
+  for (const width of [901, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.locator('.civic-nav-band')).toBeVisible();
