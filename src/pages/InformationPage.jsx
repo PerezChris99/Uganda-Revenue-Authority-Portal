@@ -145,6 +145,7 @@ export default function InformationPage() {
         )}
         {page.caution && <div className="caution-panel"><AlertTriangle size={19} /><div><strong>Verify this before relying on it</strong><p>{page.caution}</p></div></div>}
         {page.illustrative && <div className="caution-panel"><Info size={19} /><div><strong>Illustrative content</strong><p>No live notice, recruitment or procurement opportunity is published on this concept site.</p></div></div>}
+                {page.path === '/taxes/paye' && <PayeReference />}
         {page.path === '/taxes' && <TaxRateReference />}
         {page.sections?.length > 0 && (
           <section className="content-section topic-section civic-content-section">
@@ -188,6 +189,33 @@ function ServiceCharterPanel() {
         <a href="https://ura.go.ug/en/contact-us/" target="_blank" rel="noopener noreferrer">Find current support channels <ArrowUpRight size={16} aria-hidden="true" /></a>
       </div>
       <p className="service-charter-note">Exact service times and fees are not reproduced here. Use the current official charter for the applicable service.</p>
+    </section>
+  );
+}
+
+function PayeReference() {
+  const bands = [
+    ['Not exceeding UGX 335,000', 'Nil'],
+    ['UGX 335,001–410,000', '20% of the amount above UGX 335,000'],
+    ['UGX 410,001–485,000', 'UGX 15,000 + 25% of the amount above UGX 410,000'],
+    ['UGX 485,001–10,000,000', 'UGX 33,750 + 30% of the amount above UGX 485,000'],
+    ['Above UGX 10,000,000', 'UGX 33,750 + 30% above UGX 485,000, plus an additional 10% above UGX 10,000,000'],
+  ];
+
+  return (
+    <section className="paye-reference">
+      <div className="paye-reference-heading">
+        <span className="eyebrow">FY 2026/27 · EFFECTIVE 1 JULY 2026</span>
+        <h2>Resident employee PAYE bands</h2>
+        <p>This is the resident monthly schedule published by URA. Non-resident employee rates are different. Apply the rules for the employee category and payroll month.</p>
+      </div>
+      <div className="paye-reference-table-wrap">
+        <table className="paye-reference-table">
+          <thead><tr><th scope="col">Monthly chargeable income</th><th scope="col">Resident PAYE calculation</th></tr></thead>
+          <tbody>{bands.map(([income, calculation]) => <tr key={income}><th scope="row">{income}</th><td>{calculation}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <a href="https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/" target="_blank" rel="noopener noreferrer">Check URA’s current PAYE return guidance <ArrowUpRight size={15} aria-hidden="true" /></a>
     </section>
   );
 }
