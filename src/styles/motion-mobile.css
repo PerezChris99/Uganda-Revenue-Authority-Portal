@@ -35,7 +35,7 @@ button, a { transition: color .18s ease, background-color .18s ease, border-colo
 .civic-mobile-sheet-group ul { margin: 0; padding: 0; list-style: none; }
 
 /* A compact, thumb-reachable dock replaces the desktop nav on touch-sized screens. */
-@media (max-width: 780px) {
+@media (max-width: 780px), (hover: none) and (pointer: coarse) {
   :root { scroll-padding-top: 5rem; }
   body { padding-bottom: calc(75px + env(safe-area-inset-bottom)); }
   .civic-header .civic-menu-button { display: none !important; }
@@ -144,7 +144,7 @@ button, a { transition: color .18s ease, background-color .18s ease, border-colo
   .civic-mobile-official { display: inline-flex; align-items: center; gap: 6px; margin-top: 17px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.16); color: var(--civic-yellow); font-size: .72rem; font-weight: 700; text-decoration: none; }
   .civic-mobile-sheet a:focus-visible, .civic-mobile-sheet button:focus-visible, .civic-mobile-dock a:focus-visible, .civic-mobile-dock button:focus-visible { outline-color: #ffe96a; outline-offset: 3px; }
   .accessibility-panel { right: 0; max-width: calc(100vw - 30px); }
-  .cookie-banner { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .cookie-banner { z-index: 109; bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 540px) {
