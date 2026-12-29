@@ -195,3 +195,63 @@ html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; 
   .full-sitemap-group { padding: 17px; }
   .full-sitemap-links { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Proposed integration architecture — explanatory diagram only. */
+.service-architecture { width: 100%; margin: 0 0 36px; padding: clamp(22px, 3vw, 38px); border: 1px solid var(--civic-line); background: #fff; }
+.service-architecture.is-compact { margin-top: 26px; }
+.service-architecture-heading { max-width: 1050px; margin-bottom: 25px; }
+.service-architecture-heading h2 { margin: 7px 0 9px; color: var(--civic-deep); font-family: var(--civic-serif); font-size: clamp(1.8rem,3vw,2.65rem); font-weight: 500; line-height: 1.08; }
+.service-architecture-heading p { margin: 0; color: var(--civic-muted); font-size: .8rem; line-height: 1.7; }
+.architecture-flow { display: grid; gap: 7px; }
+.architecture-layer { min-width: 0; padding: 17px 19px; border: 1px solid var(--civic-line); background: var(--civic-paper); }
+.architecture-layer-title { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--civic-deep); }
+.architecture-layer-title > span { display: grid; place-items: center; width: 30px; height: 30px; color: var(--civic-deep); background: var(--civic-yellow); font-size: .65rem; font-weight: 850; }
+.architecture-layer-title strong { font-family: var(--civic-serif); font-size: 1.15rem; font-weight: 600; }
+.architecture-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.architecture-chip-row span { padding: 7px 11px; color: var(--civic-deep); background: #fff; border: 1px solid var(--civic-line); font-size: .68rem; font-weight: 650; }
+.architecture-connector { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 36px; color: var(--civic-blue); }
+.architecture-connector span { color: var(--civic-muted); font-size: .66rem; font-weight: 700; text-align: center; }
+.architecture-experience { border-color: #9fb9ca; background: #eff5f8; }
+.architecture-module-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.architecture-module-grid span { display: flex; align-items: center; min-height: 45px; padding: 9px 11px; color: #173d5b; background: #fff; border: 1px solid #d8e3ea; font-size: .7rem; line-height: 1.4; }
+.architecture-experience > small { display: block; margin-top: 10px; color: #536e81; font-size: .63rem; }
+.architecture-gateway { border: 1px dashed #7f9eb2; background: #f7f9fa; }
+.architecture-gateway > p { max-width: 1050px; margin: 0; color: var(--civic-muted); font-size: .73rem; line-height: 1.65; }
+.architecture-gateway-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+.architecture-gateway-controls span { display: inline-flex; align-items: center; gap: 6px; color: #315a70; font-size: .65rem; font-weight: 700; }
+.architecture-system-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.architecture-system-grid article { display: flex; flex-direction: column; gap: 5px; padding: 12px; border: 1px solid var(--civic-line); background: #fff; }
+.architecture-system-grid article strong { color: var(--civic-deep); font-size: .72rem; }
+.architecture-system-grid article small { color: var(--civic-muted); font-size: .63rem; line-height: 1.45; }
+.architecture-outcomes { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding: 17px 19px; color: #fff; background: var(--civic-deep); }
+.architecture-outcomes > strong { flex: 1 1 100%; color: var(--civic-yellow); font-size: .68rem; letter-spacing: .04em; }
+.architecture-outcomes > span { color: #fff; font-size: .7rem; font-weight: 700; }
+.architecture-disclaimer { margin: 13px 0 0; color: var(--civic-muted); font-size: .65rem; line-height: 1.65; }
+.civic-home-architecture { padding-bottom: 84px; }
+.paye-reference { margin: 0 0 28px; padding: 22px; border: 1px solid var(--civic-line); background: #fff; }
+.paye-reference-heading { max-width: 950px; margin-bottom: 18px; }
+.paye-reference-heading h2 { margin: 6px 0; color: var(--civic-deep); font-family: var(--civic-serif); font-size: 1.7rem; font-weight: 500; }
+.paye-reference-heading p { margin: 0; color: var(--civic-muted); font-size: .76rem; line-height: 1.6; }
+.paye-reference-table-wrap { overflow-x: auto; }
+.paye-reference-table { width: 100%; border-collapse: collapse; }
+.paye-reference-table th, .paye-reference-table td { padding: 13px 14px; border-bottom: 1px solid var(--civic-line); color: var(--civic-ink); font-size: .74rem; text-align: left; vertical-align: top; }
+.paye-reference-table thead th { color: var(--civic-deep); background: var(--civic-paper); font-size: .67rem; }
+.paye-reference-table tbody th { width: 40%; font-weight: 700; }
+.paye-reference > a { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--civic-blue); font-size: .72rem; font-weight: 750; text-decoration: none; }
+.paye-reference > a:hover { text-decoration: underline; }
+
+@media (max-width: 780px) {
+  .architecture-module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .architecture-system-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .architecture-outcomes { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .service-architecture { padding: 17px; }
+  .architecture-layer { padding: 14px; }
+  .architecture-module-grid, .architecture-system-grid { grid-template-columns: minmax(0,1fr); }
+  .architecture-outcomes { display: grid; grid-template-columns: minmax(0,1fr); }
+  .architecture-outcomes > svg { display: none; }
+  .paye-reference { padding: 15px; }
+  .paye-reference-table th, .paye-reference-table td { padding: 10px 9px; font-size: .68rem; }
+}
