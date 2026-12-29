@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { contentPages, pageByPath } from './content.js';
+import { navigation } from './navigation.js';
+
+test('content routes are unique and have complete basic metadata', () => {
+  assert.equal(Object.keys(pageByPath).length, contentPages.length);
+  for (const page of contentPages) {
+    assert.ok(page.path.startsWith('/'));
+    assert.ok(page.title);
+    assert.ok(page.description);
+    assert.ok(Array.isArray(page.points));
+  }
+});
+
+test('all primary navigation destinations resolve to a content page', () => {
+  const paths = navigation.flatMap((group) => [group.path, ...group.links.map((link) => link.path)]);
+  for (const path of paths) {
+    assert.ok(path === '/' || pageByPath[path], `Missing navigation destination: ${path}`);
+  }
+});
+
+test('legal safeguard routes are present', () => {
+  for (const path of [
+    '/legal/privacy', '/legal/terms', '/legal/cookies', '/legal/accessibility',
+    '/legal/copyright', '/legal/disclaimer', '/legal/data-protection',
+    '/legal/whistleblowing', '/legal/access-to-information', '/verify-official-site',
+  ]) assert.ok(pageByPath[path], `Missing legal page: ${path}`);
+});
