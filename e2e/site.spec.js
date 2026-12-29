@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('home renders a permanent non-official notice and primary services', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText(/Concept redesign — demonstration only/i)).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Developing Uganda/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Bringing services closer to people/i })).toBeVisible();
   await expect(page.getByRole('link', { name: /Get a TIN/i }).first()).toBeVisible();
 });
 
@@ -32,6 +32,25 @@ test('route changes return the viewport to the top', async ({ page }) => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'Taxpayer services' }).click();
     await expect(page).toHaveURL((url) => url.pathname === '/services');
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(80);
+});
+
+
+test('home navigation and photo slideshow controls are available', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Home' })).toBeVisible();
+  const heroImage = page.locator('.civic-hero-image.is-active img');
+  await expect(heroImage).toBeVisible();
+  await page.getByRole('button', { name: 'Next featured story' }).click();
+  await expect(page.locator('.civic-slide-count')).toContainText('02');
+  await page.getByRole('button', { name: 'Pause slideshow' }).click();
+  await expect(page.getByRole('button', { name: 'Play slideshow' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('topic page shows a relevant editorial image', async ({ page }) => {
+  await page.goto('/customs/import');
+  const photo = page.locator('.topic-photo img');
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute('alt', /customs officers|cargo truck/i);
 });
 
 test('mobile navigation is operable', async ({ page }) => {
