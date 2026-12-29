@@ -6,6 +6,7 @@ import TopicPhoto from '../components/TopicPhoto.jsx';
 import JourneyDiagram from '../components/JourneyDiagram.jsx';
 import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
 import OfficialSystemsDirectory from '../components/OfficialSystemsDirectory.jsx';
+import TaskFinder from '../components/TaskFinder.jsx';
 import VatCalculator from '../components/VatCalculator.jsx';
 import { officialContactDetails } from '../data/fixtures.js';
 import { getTopicVisual } from '../data/visuals.js';
@@ -132,7 +133,8 @@ export default function InformationPage() {
             note="This visual summarises the information on this page. It is not an official approval, eligibility decision or transaction workflow."
           />
         )}
-        {pathname === '/digital' && <OfficialSystemsDirectory filter="digital" />}
+        {pathname === '/services' && <TaskFinder />}
+        {pathname === '/digital' && <OfficialSystemsDirectory filter="digital" />
         {(pathname === '/customs' || pathname === '/customs/uesw') && <OfficialSystemsDirectory filter="customs" />}
         {pathname === '/services/charter' && <ServiceCharterPanel />}
         {page.officialUrl && (
@@ -235,5 +237,14 @@ function AboutFacts() {
 }
 
 export function NotFoundPage() {
-  return <section className="not-found wrap"><span className="eyebrow">404 · PAGE NOT FOUND</span><h1>This page is not in the concept.</h1><p>The link may have changed or the page may not have been included in this demonstration.</p><Link to="/" className="button button-primary">Return home <ArrowRight size={16} /></Link></section>;
+  return (
+    <section className="not-found wrap">
+      <span className="eyebrow">404 · PAGE NOT FOUND</span>
+      <h1>This page is not in the concept.</h1>
+      <p>The link may have changed or the page may not have been included in this demonstration.</p>
+      <JourneyDiagram title="Find your way back" items={['Browse the service family.', 'Search by the task you need to complete.', 'Use a verified official URA channel for real transactions.']} />
+      <TaskFinder />
+      <Link to="/" className="button button-primary">Return home <ArrowRight size={16} /></Link>
+    </section>
+  );
 }
