@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck,
-  ChevronDown, Globe2, Landmark, Pause, Play, ReceiptText,
-  ShieldCheck, Truck, UserRoundSearch,
+  ChevronDown, Globe2, Landmark, Pause, Play,
+  ShieldCheck, Truck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import SectionHeading from '../components/SectionHeading.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
 import { illustrativeCalendar, illustrativeNotices } from '../data/fixtures.js';
 import { serviceVisuals, visualStories } from '../data/visuals.js';
