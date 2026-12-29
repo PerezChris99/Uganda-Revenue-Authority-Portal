@@ -18,6 +18,7 @@
 
 - Photo-led five-slide homepage hero with automatic rotation, pause, next, previous and direct slide controls.
 - Real photography selected for Tujenge/mobile outreach, tax education, customs/border processing, digital services and institutional context.
+- A Node test checks HTTPS image sources, source credits, alternative text and topic-to-image mapping.
 - Photo-feature blocks added to topic pages.
 - New editorial visual system: dark civic header, clean type hierarchy, yellow/blue brand accents, restrained transitions and responsive image-led service cards.
 - Explicit Home link in the main navigation and footer.
@@ -28,11 +29,11 @@
 | Check | Status | Evidence / limitation |
 |---|---|---|
 | Branch / source changes | In review | Visual refresh committed to `perez-futuristic`; branch starts from current `main`. |
-| Node unit tests | Pending re-run | Execute `npm run check` and `npm test` after dependencies install. |
+| Node unit tests | Pending re-run | Run `npm run check` and `npm test`; a dedicated visual-asset metadata test has been added. |
 | JSX syntax and relative imports | Pending re-run | Repeat parser/import scan after the visual refresh. |
 | CSS syntax | Pending re-run | Parse new `experience.css` and existing styles. |
 | Vite production build | Not verified | Dependencies must be installed in a network-enabled environment or Netlify. |
-| Playwright desktop/mobile | Not verified | Run against a built preview; confirm slideshow controls, reduced-motion behaviour, direct routes and image loading. |
+| Playwright desktop/mobile | Not verified | Eight browser scenarios are authored; run against a built preview to confirm slideshow controls, reduced-motion behaviour, direct routes, mobile navigation and image loading. |
 | WCAG 2.2 AA | Not certified | Manual keyboard, screen-reader, contrast, zoom and focus review remains required. |
 | Lighthouse 95+ | Not measured | Measure after successful Netlify deploy; external image host latency may affect performance. |
 | Photo reuse rights | Pending | Asset register records each source; rights/permissions must be cleared before production. |
