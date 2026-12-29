@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck,
   ChevronDown, Globe2, Landmark, Pause, Play,
@@ -37,13 +37,13 @@ function useReducedMotion() {
 
 function HeroSlideshow() {
   const { t } = useTranslation();
-  const [active, setActive] = useState(0);
+  const sectionRef = useRef(null);\n  const mediaRef = useRef(null);\n  const [active, setActive] = useState(0);
   const [preparedSlides, setPreparedSlides] = useState(() => new Set([0, 1]));
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = useReducedMotion();
-  const current = visualStories[active];
+  const current = visualStories[active];\n\n  useEffect(() => {\n    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches\n      || document.documentElement.dataset.reduceMotion === 'true';\n    if (reduceMotion) return undefined;\n\n    let frame = 0;\n    const updateParallax = () => {\n      if (frame) return;\n      frame = window.requestAnimationFrame(() => {\n        const bounds = sectionRef.current?.getBoundingClientRect();\n        if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) {\n          const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);\n          const offset = (progress - 0.5) * 42;\n          mediaRef.current?.style.setProperty('--hero-parallax-y', `${offset.toFixed(1)}px`);\n        }\n        frame = 0;\n      });\n    };\n\n    window.addEventListener('scroll', updateParallax, { passive: true });\n    window.addEventListener('resize', updateParallax, { passive: true });\n    updateParallax();\n    return () => {\n      window.removeEventListener('scroll', updateParallax);\n      window.removeEventListener('resize', updateParallax);\n      if (frame) window.cancelAnimationFrame(frame);\n      mediaRef.current?.style.removeProperty('--hero-parallax-y');\n    };\n  }, []);
 
   useEffect(() => {
     setPreparedSlides((loaded) => {
@@ -67,8 +67,8 @@ function HeroSlideshow() {
   };
 
   return (
-    <section className="civic-hero" role="region" aria-roledescription="carousel" aria-label="Featured public service stories" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}> 
-      <div className="civic-hero-media" aria-hidden="true">
+    <section ref={sectionRef} className="civic-hero" role="region" aria-roledescription="carousel" aria-label="Featured public service stories" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}> 
+      <div ref={mediaRef} className="civic-hero-media" aria-hidden="true">
         {visualStories.map((slide, index) => (
           <div className={`civic-hero-image ${active === index ? 'is-active' : ''}`} key={slide.id}>
             {preparedSlides.has(index) && <img
