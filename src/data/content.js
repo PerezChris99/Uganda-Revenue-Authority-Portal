@@ -9,17 +9,17 @@ export const contentPages = [
     'Start with the task you need to complete and check the guidance and documents before visiting an official channel.',
     'Keep your tax records accurate and up to date. Use a verified URA channel for any real taxpayer account activity.',
     'Where a deadline or fee applies, confirm the current requirement directly with URA before acting.',
-  ], { path: '/services', keywords: ['taxpayer', 'tin', 'registration', 'returns', 'payments'], sections: ['Registration and identity', 'Returns and payments', 'Support and resolution'] }),
+  ], { path: '/services', keywords: ['taxpayer', 'tin', 'registration', 'returns', 'payments'], sections: ['NIN as TIN and ERN transition', 'Registration and identity', 'Returns and payments', 'Support and resolution'] }),
   createPage('Get or update a Tax Identification Number', 'TAXPAYER SERVICES', 'Understand the TIN journey for an individual or a non-individual taxpayer.', [
     'Prepare the identity and supporting documents specified in the current URA guidance.',
     'Choose the correct application route for an individual, business or other non-individual entity.',
     'Use the official URA web portal or a verified service point to submit an application or update.',
-  ], { path: '/services/tin', keywords: ['TIN', 'tax identification number', 'individual', 'business'], sections: ['Individual TIN', 'Non-individual TIN', 'Amend or update details'] }),
-  createPage('Individual TIN registration', 'TAXPAYER SERVICES', 'A practical checklist for an individual who needs a Tax Identification Number.', [
-    'Confirm the identity-document requirements on the current official URA guidance.',
-    'The project brief states that a National Identification Number may serve as a TIN for individuals under the FY 2025/26 amendment. This statement has not been independently verified here.',
-    'Do not enter a real NIN, TIN or identity document into this demonstration.',
-  ], { path: '/services/tin/individual', keywords: ['individual', 'NIN', 'identity'], caution: 'The NIN/TIN policy note is brief-supplied and unverified. Confirm the current law and application process with URA.' }),
+  ], { path: '/services/tin', keywords: ['TIN', 'tax identification number', 'individual', 'business'], sections: ['NIN as TIN and ERN transition', 'Individual TIN', 'Non-individual TIN', 'Amend or update details'] }),
+  createPage('Individual TIN registration', 'TAXPAYER SERVICES', 'Understand the individual registration route and the move to using NIN as the taxpayer identifier.', [
+    'Check that your identity and taxpayer registration details are current and consistent with the information held by the relevant authority.',
+    'URA’s published plan schedules full NIN-as-TIN rollout from January 2027. Confirm whether your registration update or login action is due now.',
+    'The historic TIN record is retained; this concept does not collect identity numbers or change a taxpayer record.',
+  ], { path: '/services/tin/individual', keywords: ['individual', 'NIN', 'identity', 'NIN as TIN'], caution: 'URA’s published transition plan is time-sensitive. Confirm the latest implementation position directly with URA.', officialUrl: 'https://ura.go.ug/en/nin-is-tin/', sourceLabel: 'URA · NIN is TIN', sourceChecked: '30 December 2026' }),
   createPage('Non-individual TIN registration', 'TAXPAYER SERVICES', 'Guidance for organisations and other entities seeking tax registration.', [
     'Identify the legal form of the organisation and gather its current registration evidence.',
     'Check which responsible-person and entity documents URA currently requires.',
@@ -126,7 +126,7 @@ export const contentPages = [
     'Confirm the tariff classification, customs value, origin and procedure before moving goods.',
     'Check current forms, permits, taxes and documentary requirements for the specific goods.',
     'Use a licensed customs agent where required and verify any payment through official channels.',
-  ], { path: '/customs', keywords: ['customs', 'import', 'export', 'trade'], sections: ['Import and export', 'Transit and warehousing', 'Trade facilitation'] }),
+  ], { path: '/customs', keywords: ['customs', 'import', 'export', 'trade'], sections: ['Import and export', 'Uganda Electronic Single Window (UESW)', 'Customs valuation', 'Transit and warehousing'] }),
   createPage('Importing goods into Uganda', 'CUSTOMS', 'A high-level checklist for planning an import consignment.', [
     'Establish the correct tariff classification, customs value and country of origin.',
     'Check whether permits, standards approvals or restricted-goods controls apply.',
@@ -346,6 +346,78 @@ export const contentPages = [
     'Do not submit an information request through this demonstration.',
     'A production page should explain the process, response expectations, exemptions and review options.',
   ], { path: '/legal/access-to-information', keywords: ['access to information', 'public records'] }),
+
+  createPage('NIN as TIN and ERN transition', 'TAXPAYER IDENTIFICATION', 'Understand URA’s published transition from separate taxpayer identifiers to NIN for individuals and ERN for eligible non-individual taxpayers.', [
+    'URA’s implementation plan schedules full rollout from January 2027: individuals use NIN for login, while eligible non-individual entities use ERN.',
+    'URA states that historic TIN records are retained. Check that your registration details, contact information and identifiers are up to date before using the portal.',
+    'Non-citizens may follow a different identifier route. Confirm the current requirements with URA rather than assuming the local NIN process applies.',
+    'This concept does not collect or verify identity numbers. Complete account changes only through a verified URA channel.',
+  ], { path: '/services/nin-as-tin', keywords: ['NIN as TIN', 'ERN', 'NIN', 'taxpayer identity', 'January 2027', 'identity transition'], sections: ['Individual TIN registration', 'Non-individual TIN registration', 'Track an application'], officialUrl: 'https://ura.go.ug/en/nin-is-tin/', sourceLabel: 'URA · NIN is TIN', sourceChecked: '30 December 2026' }),
+  createPage('Instant TIN application', 'TAXPAYER SERVICES', 'Find the official route for starting a taxpayer registration application and preparing the information needed before you begin.', [
+    'Select the correct applicant category before opening the registration service.',
+    'Prepare the current identity, entity and contact details required by URA for the selected category.',
+    'Submit only through the official URA portal and keep the application reference for follow-up.',
+  ], { path: '/services/instant-tin', keywords: ['instant TIN', 'TIN application', 'tax registration'], sections: ['Individual TIN registration', 'Non-individual TIN registration', 'Track an application'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Track a registration application', 'TAXPAYER SERVICES', 'Understand how to follow up on a submitted URA registration or service application using its official reference.', [
+    'Keep the acknowledgement or application reference issued when the request was submitted.',
+    'Use the status-tracking option in the official URA portal and enter the reference only on the verified government domain.',
+    'If the status is unclear or the reference is unavailable, contact URA through its published support channels.',
+  ], { path: '/services/track-application', keywords: ['track application', 'application status', 'TIN status'], sections: ['Get or update a TIN', 'Contact URA', 'Client Service Charter'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Non-resident digital service providers', 'TAXPAYER SERVICES', 'A starting point for non-resident businesses supplying digital services to customers in Uganda.', [
+    'Confirm whether the business and services fall within the current Uganda tax registration rules for non-resident digital service providers.',
+    'Review the current registration, return and payment instructions published by URA for the relevant tax period.',
+    'Keep the evidence of registration and filings. Do not rely on this concept for a tax-residence or liability determination.',
+  ], { path: '/services/non-resident-digital-service-providers', keywords: ['non-resident digital service providers', 'digital services tax', 'foreign supplier', 'international business'], sections: ['Income tax', 'Register for a tax obligation', 'File a tax return'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Voluntary disclosure', 'TAXPAYER SERVICES', 'Understand the purpose of voluntary disclosure and the need to use URA’s current process before correcting a tax position.', [
+    'Identify the tax period, return or transaction that may require correction and gather the supporting records.',
+    'Read the current eligibility conditions, disclosure steps and consequences published by URA before making a submission.',
+    'Use the official portal or contact a qualified tax adviser where the facts or legal position are uncertain.',
+  ], { path: '/services/voluntary-disclosure', keywords: ['voluntary disclosure', 'correct return', 'tax compliance', 'taxpayer disclosure'], sections: ['File a tax return', 'Objections and appeals', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Motor vehicle tax services', 'DOMESTIC TAXES', 'Find the official URA information relevant to motor vehicle taxes, registration-related payments and associated taxpayer services.', [
+    'Identify the service you need and the vehicle or ownership category involved.',
+    'Check the current fee, tax treatment, documents and payment instructions on the official URA service page.',
+    'Keep the official payment or transaction reference and confirm the final status with the responsible authority.',
+  ], { path: '/services/motor-vehicle', keywords: ['motor vehicle tax', 'vehicle services', 'motor vehicle registration', 'vehicle payment'], sections: ['Make a tax payment', 'Contact URA', 'Verify the official website'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Stamp duty', 'DOMESTIC TAXES', 'An introduction to stamp duty and the need to identify the instrument, transaction and applicable legal treatment.', [
+    'Identify the document or instrument and the transaction for which stamping is required.',
+    'Check the current Stamp Duty Act, applicable rate or fixed duty, exemptions and submission process.',
+    'Use the official URA payment and stamping channels and retain the acknowledgement.',
+  ], { path: '/taxes/stamp-duty', keywords: ['stamp duty', 'instrument', 'property transfer', 'agreement'], sections: ['Tax exemptions and incentives', 'Make a tax payment', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Digital Tax Stamps (DTS)', 'DOMESTIC TAXES', 'Understand the role of digital tax stamps and where manufacturers and importers can find current URA guidance.', [
+    'Check whether the product category is covered by the current Digital Tax Stamp requirements.',
+    'Review the official registration, ordering, affixing, activation and reporting instructions for the product and premises.',
+    'Keep the transaction and stock records needed to reconcile stamps with goods released or sold.',
+  ], { path: '/taxes/digital-tax-stamps', keywords: ['Digital Tax Stamps', 'DTS', 'tax stamps', 'excise goods', 'stamps activation'], sections: ['Excise duty', 'File a tax return', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Tax incentives and exemptions', 'DOMESTIC TAXES', 'Explore the different tax incentive and exemption routes, while checking the specific legal conditions that apply to the applicant and activity.', [
+    'Identify the exact incentive, exemption or relief provision and the taxpayer or investment category it covers.',
+    'Check the eligibility criteria, evidence, approval process, validity period and ongoing compliance duties.',
+    'Obtain confirmation from URA before applying an incentive to a return, import or transaction.',
+  ], { path: '/taxes/incentives', keywords: ['tax incentives', 'tax exemption', 'investment guide', 'withholding tax exemption', 'tax holiday'], sections: ['Tax exemptions and incentives', 'Customs exemptions', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Uganda Electronic Single Window (UESW)', 'CUSTOMS · TRADE FACILITATION', 'Understand how the Uganda Electronic Single Window brings import, export and transit documentation into a shared trade-processing route.', [
+    'Identify the goods movement and the regulatory agencies whose permits or certificates are required.',
+    'Use the official UESW process to lodge the relevant standardized information and supporting documents at the designated point.',
+    'Follow the application and agency responses through the official system. This concept does not submit trade declarations or permits.',
+  ], { path: '/customs/uesw', keywords: ['Uganda Electronic Single Window', 'UESW', 'single window', 'trade permits', 'import export transit'], sections: ['Importing goods into Uganda', 'Exporting goods from Uganda', 'Single Customs Territory'], officialUrl: 'https://ura.go.ug/en/uesw/', sourceLabel: 'URA · Uganda Electronic Single Window', sourceChecked: '30 December 2026' }),
+  createPage('Customs valuation', 'CUSTOMS', 'Understand why customs value matters and which supporting commercial documents may be needed for an import declaration.', [
+    'Establish the transaction details and the valuation method applicable under the current customs rules.',
+    'Gather the commercial invoice, freight, insurance, payment and related documents relevant to the consignment.',
+    'Resolve valuation questions with URA or an authorised customs agent before finalising the declaration.',
+  ], { path: '/customs/valuation', keywords: ['customs valuation', 'customs value', 'transaction value', 'import duty'], sections: ['Importing goods into Uganda', 'Customs agents', 'Customs forms and documents'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Customs audits and refunds', 'CUSTOMS', 'A guide to the records, review routes and official channels relevant to customs audits and refund requests.', [
+    'Keep the customs declaration, supporting documents, payment evidence and correspondence associated with the consignment.',
+    'Read the audit or refund notice carefully and identify the deadline, responsible office and evidence requested.',
+    'Submit documents and follow up only through the official customs procedure. Obtain professional assistance when a dispute arises.',
+  ], { path: '/customs/audits-refunds', keywords: ['customs audit', 'customs refund', 'post clearance audit', 'duty refund'], sections: ['Customs valuation', 'Objections and appeals', 'Contact URA'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Customs enforcement', 'CUSTOMS', 'Understand the importance of accurate customs declarations, lawful inspections and the records required to resolve an enforcement query.', [
+    'Keep declarations, invoices, transport documents, permits and correspondence complete and accessible.',
+    'Read any enforcement communication and verify the issuing office and reference using an official URA contact.',
+    'Respond within the stated period and seek qualified legal or customs advice where goods, penalties or appeal rights are affected.',
+  ], { path: '/customs/enforcement', keywords: ['customs enforcement', 'customs offences', 'inspection', 'seizure', 'customs penalty'], sections: ['Customs offences and enforcement', 'Customs forms and documents', 'Objections and appeals'], officialUrl: 'https://ura.go.ug/' }),
+  createPage('Search or verify a TIN', 'TAXPAYER SERVICES', 'Understand the official routes for checking taxpayer registration details or verifying a submitted TIN reference.', [
+    'Confirm whether you need to search your own registration, verify a business record or authenticate a document.',
+    'Use only the relevant official URA facility and provide information only where the site is verified and the task requires it.',
+    'Do not send another person’s identity or taxpayer information through this demonstration.',
+  ], { path: '/services/search-tin', keywords: ['search TIN', 'verify TIN', 'taxpayer identity', 'document authentication'], sections: ['NIN as TIN and ERN transition', 'Get or update a Tax Identification Number', 'Verify the official website'], officialUrl: 'https://ura.go.ug/' }),
   createPage('Verify the official website', 'SAFETY', 'A reminder to independently verify the destination before entering personal or taxpayer information.', [
     'Check the domain carefully and use a trusted bookmark or official government directory.',
     'Do not trust links sent unexpectedly by SMS, email or social media.',
