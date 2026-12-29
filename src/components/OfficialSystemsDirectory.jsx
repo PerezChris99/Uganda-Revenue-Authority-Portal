@@ -55,7 +55,7 @@ const systems = [
 export default function OfficialSystemsDirectory({ filter = 'all' }) {
   const visible = systems.filter((system) => {
     if (filter === 'customs') return ['ASYCUDA World', 'Uganda Electronic Single Window', 'URA web portal'].includes(system.title);
-    if (filter === 'digital') return ['URA web portal', 'EFRIS', 'TouchPoint'].includes(system.title);
+    if (filter === 'digital') return ['URA web portal', 'EFRIS', 'TouchPoint', 'Digital Tax Stamps'].includes(system.title);
     if (filter === 'support') return ['TouchPoint', 'Client Service Charter', 'URA web portal'].includes(system.title);
     return true;
   });
