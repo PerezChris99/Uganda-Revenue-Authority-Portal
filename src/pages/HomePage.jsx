@@ -40,23 +40,25 @@ function HeroSlideshow() {
   const { t } = useTranslation();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const reducedMotion = useReducedMotion();
   const current = visualStories[active];
 
   useEffect(() => {
-    if (paused || reducedMotion) return undefined;
+    if (paused || hovered || focused || reducedMotion) return undefined;
     const timer = window.setInterval(() => {
       setActive((index) => (index + 1) % visualStories.length);
     }, 7200);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, active]);
+  }, [paused, hovered, focused, reducedMotion, active]);
 
   const move = (direction) => {
     setActive((index) => (index + direction + visualStories.length) % visualStories.length);
   };
 
   return (
-    <section className="civic-hero" aria-label="Featured public service stories">
+    <section className="civic-hero" role="region" aria-roledescription="carousel" aria-label="Featured public service stories" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}> 
       <div className="civic-hero-media" aria-hidden="true">
         {visualStories.map((slide, index) => (
           <div className={`civic-hero-image ${active === index ? 'is-active' : ''}`} key={slide.id}>
@@ -109,7 +111,7 @@ function HeroSlideshow() {
             </div>
             <button type="button" className="civic-control-button" onClick={() => move(-1)} aria-label="Previous featured story"><ArrowLeft size={16} /></button>
             <button type="button" className="civic-control-button" onClick={() => move(1)} aria-label="Next featured story"><ArrowRight size={16} /></button>
-            <button type="button" className="civic-control-button civic-play-button" onClick={() => setPaused((value) => !value)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
+            <button type="button" className="civic-control-button civic-play-button" onClick={() => setPaused((value) => !value)} aria-pressed={paused} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
               {paused ? <Play size={15} /> : <Pause size={15} />}
             </button>
           </div>
