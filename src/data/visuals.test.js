@@ -14,7 +14,7 @@ test('every editorial photo has a secure source, attribution and descriptive alt
 });
 
 test('all registered information pages resolve to a subject image and visual pathway', () => {
-  assert.equal(contentPages.length, 81);
+  assert.equal(contentPages.length, 83);
   for (const page of contentPages) {
     const visual = getTopicVisual(page.path);
     assert.ok(visual?.src, `No image assigned to ${page.path}`);
