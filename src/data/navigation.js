@@ -15,7 +15,7 @@ export const navigation = [
       { label: 'Tax clearance certificate', path: '/services/clearance' },
       { label: 'Refunds and objections', path: '/services/refunds' },
       { label: 'Voluntary disclosure', path: '/services/voluntary-disclosure' },
-      { label: 'Motor vehicle services', path: '/services/motor-vehicle' },
+      { label: 'Vehicle registration — other agency', path: '/services/motor-vehicle' },
       { label: 'Taxpayer charter and FAQs', path: '/services/charter' },
     ],
   },
