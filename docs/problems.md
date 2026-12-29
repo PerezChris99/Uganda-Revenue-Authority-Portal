@@ -16,3 +16,11 @@ This register records issues identified during the first implementation and the 
 | P-010 | P2 | Font files are not bundled; the UI uses system font fallbacks. | Open / accepted: avoid an external font request and preserve fast rendering; licensed local fonts can be added later. |
 | P-011 | P2 | “Public notices”, tenders, careers and dates must not look like live announcements. | Resolved in copy: explicit illustrative/sample labels; no fake live vacancies or tender details. |
 | P-012 | P1 | Consent dialog and keyboard interaction require manual focus/assistive technology validation. | Open: consent controls and labels present; focus trapping and full screen-reader test should be checked before release. |
+
+## Visual refresh findings
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| P-013 | P1 | Hero and topic photography depends on third-party hosts and published image rights. | Mitigated: source credits and exact origins are documented in docs/asset-register.md; commercial reuse permission and resilient local/CDN hosting remain pre-launch gates. |
+| P-014 | P1 | The user requested the official URA logo, but no approved original asset or written permission is provided. | Open: do not recreate or substitute the protected logo. A distinct concept identity and concept favicon are used until URA supplies/approves authentic artwork. |
+| P-015 | P2 | Remote image sources may change URLs or restrict hotlinking. | Open: verify each image in the Netlify preview, then move approved/licensed images to local assets or a permitted media CDN. |
