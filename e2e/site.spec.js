@@ -114,3 +114,28 @@ test('footer credits the portfolio creator', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('contentinfo').getByRole('link', { name: /Built by Perez.*kweeziperez.com/i })).toHaveAttribute('href', 'https://kweeziperez.com/');
 });
+
+test('homepage parallax responds to scroll and back-to-top control is keyboard operable', async ({ page }) => {
+  await page.goto('/');
+  const media = page.locator('.civic-hero-media');
+  await expect(media).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 640));
+  await expect.poll(() => media.evaluate((node) => node.style.getPropertyValue('--hero-parallax-y'))).not.toBe('');
+  const backToTop = page.getByRole('button', { name: 'Back to top' });
+  await expect(backToTop).toBeVisible();
+  await backToTop.focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(20);
+});
+
+test('sitemap and robots rules are published', async ({ page }) => {
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  const xml = await sitemap.text();
+  expect(xml).toContain('<urlset');
+  expect(xml).toContain('/customs/import');
+  expect(xml).toContain('/digital/efris');
+  const robots = await page.request.get('/robots.txt');
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain('Sitemap: https://ura-revenue-authority-portal.netlify.app/sitemap.xml');
+});
