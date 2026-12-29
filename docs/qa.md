@@ -28,16 +28,16 @@
 
 | Check | Status | Evidence / limitation |
 |---|---|---|
-| Branch / source changes | In review | Visual refresh committed to `perez-futuristic`; branch starts from current `main`. |
+| Branch / source changes | In review | Visual refresh committed to `perez-futuristic`; draft PR #2 targets current `main`. |
 | Node unit tests | Pending re-run | Run `npm run check` and `npm test`; a dedicated visual-asset metadata test has been added. |
 | JSX syntax and relative imports | Pending re-run | Repeat parser/import scan after the visual refresh. |
 | CSS syntax | Pending re-run | Parse new `experience.css` and existing styles. |
-| Vite production build | Not verified | Dependencies must be installed in a network-enabled environment or Netlify. |
-| Playwright desktop/mobile | Not verified | Eight browser scenarios are authored; run against a built preview to confirm slideshow controls, reduced-motion behaviour, direct routes, mobile navigation and image loading. |
+| Vite production build | Netlify deploy ready | Netlify Deploy Preview #2 reports `ready` for commit `3eccaac1c209f7c1b1a38f932ea74de30a40e778`, using Vite. This confirms Netlify completed the build and publish step; it does not replace browser or source-level tests. |
+| Playwright desktop/mobile | Not run | Eight browser scenarios are authored; execution remains outstanding. Netlify deployment readiness does not execute the Playwright suite. |
 | WCAG 2.2 AA | Not certified | Manual keyboard, screen-reader, contrast, zoom and focus review remains required. |
 | Lighthouse 95+ | Not measured | Measure after successful Netlify deploy; external image host latency may affect performance. |
 | Photo reuse rights | Pending | Asset register records each source; rights/permissions must be cleared before production. |
-| Official URA logo | Not included | Requires approved authentic artwork and written permission. |
+| Official URA logo | Not included | Requires approved authentic artwork and written permission. The favicon is a concept mark, not the URA logo. |
 
 ## Release decision
 
