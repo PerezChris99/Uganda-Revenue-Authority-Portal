@@ -6,12 +6,12 @@
   "description": "Independent Uganda revenue information concept by Perez: taxpayer services, domestic taxes, customs, EFRIS, digital channels and tax education.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "node scripts/generate-sitemap.mjs && vite build",
+    "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/generate-route-pages.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test",
     "test:unit": "node --test",
     "test:e2e": "playwright test",
-    "check": "node --check vite.config.js && node --check playwright.config.js && node --check scripts/generate-sitemap.mjs && node --test"
+    "check": "node --check vite.config.js && node --check playwright.config.js && node --check scripts/generate-sitemap.mjs && node --check scripts/generate-route-pages.mjs && node --test"
   },
   "dependencies": {
     "i18next": "24.2.2",
