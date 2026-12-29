@@ -60,4 +60,4 @@ Do not use `netlify deploy --prod` as a shortcut on a Git-connected site without
 
 ## Current limitation
 
-The Netlify project can be provisioned in this account, but GitHub repository linking is not exposed by the available Netlify actions. No deployment is considered successful until Netlify reports a ready deploy for commit `perez`.
+Netlify project created: `ura-revenue-authority-portal` (site ID `0d05ae15-25f7-4a93-85de-6d64392eeab8`). Its dashboard is https://app.netlify.com/projects/ura-revenue-authority-portal and its reserved primary URL is https://ura-revenue-authority-portal.netlify.app. The site currently has no deploy and no live content. GitHub repository linking is not exposed by the available Netlify actions, so complete the one-time GitHub connection described above. No deployment is considered successful until Netlify reports a ready deploy for commit `perez`.
