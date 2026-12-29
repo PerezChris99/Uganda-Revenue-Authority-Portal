@@ -29,7 +29,8 @@ test('VAT calculator performs local arithmetic and warns that it is illustrative
 test('route changes return the viewport to the top', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await page.goto('/services');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Taxpayer services' }).click();
+  await expect(page).toHaveURL(/\\/services$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(80);
 });
 
