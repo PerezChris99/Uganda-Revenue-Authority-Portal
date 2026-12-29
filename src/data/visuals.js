@@ -131,6 +131,8 @@ export function getTopicVisual(path) {
   }
 
   if (path.startsWith('/services')) {
+    if (path === '/services/non-resident-digital-service-providers') return visualStories[3];
+    if (path === '/services/motor-vehicle') return visualStories[5];
     if (/^\/services\/(file|pay|refunds|clearance|voluntary-disclosure)/.test(path)) return visualStories[7];
     return visualStories[0];
   }
