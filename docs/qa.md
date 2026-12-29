@@ -33,6 +33,7 @@
 | Node syntax check for configuration modules | Passed | `npm run check` completed successfully using the built-in Node syntax checker. |
 | Unit tests | Passed | `npm run check` and `npm test`: 8 tests passed, 0 failed. |
 | JSX syntax parse | Passed | 18 JSX files parsed with the globally installed TypeScript compiler API; 0 syntax errors. |
+| Relative import resolution | Passed | Static scan of 27 JS/JSX modules found 0 missing relative imports. |
 | Vite production build | Not verified | Vite and React packages are declared but not installed; npm registry access is unavailable in this execution environment. |
 | Playwright desktop/mobile | Not verified | E2E cases are authored; execution requires installed project dependencies and browser binaries. |
 | WCAG 2.2 AA | Not certified | Manual keyboard, screen-reader, zoom, focus, contrast and automated checks remain mandatory. |
@@ -45,6 +46,7 @@
 - `npm run check`: passed; 8 unit tests passed.
 - `npm test`: passed; 8 unit tests passed.
 - JSX syntax parse: passed; 18 JSX files, 0 syntax errors.
+- Relative import resolution: passed; 27 JS/JSX modules, 0 missing relative imports.
 - Build, browser, accessibility and performance checks: still open; do not infer success from syntax/unit tests.
 
 ## Local verification commands
