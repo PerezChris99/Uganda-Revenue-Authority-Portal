@@ -73,6 +73,10 @@ The UI dependencies and browser binaries must be installed before build and Play
 - `docs/content-register.md` — supplied facts, confidence and verification requirements.
 - `docs/work-plan.md` — staged block coverage and acceptance gates.
 
+## Netlify
+
+A dedicated Netlify project has been created: [ura-revenue-authority-portal](https://app.netlify.com/projects/ura-revenue-authority-portal). The repository includes `netlify.toml`, SPA route fallback, security headers and noindex controls. Connect this repository to the Netlify project and deploy branch `perez` for the first preview. See `docs/netlify-deployment.md`.
+
 ## Status
 
-The first implementation pass establishes the public-site structure and major route families. Node tests and a JSX syntax parse pass locally. The Vite production build, Playwright browser checks, formal accessibility audit and Lighthouse measurements remain unverified in the current environment. The prototype is not approved for public launch. See `docs/qa.md`.
+The complete first-pass route structure and frontend interactions are in place. Node tests pass locally (8/8). The Vite production build, Playwright browser checks, formal accessibility audit and Lighthouse measurements remain unverified in the current environment. The Netlify project exists but has no successful deploy yet. The prototype is not approved for public launch. See `docs/qa.md`.
