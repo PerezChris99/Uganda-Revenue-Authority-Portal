@@ -4,6 +4,8 @@ export const navigation = [
     links: [
       { label: 'Taxpayer services', path: '/services' },
       { label: 'Get or update a TIN', path: '/services/tin' },
+      { label: 'Group TIN registration', path: '/services/group-tin' },
+      { label: 'Register as a tax agent', path: '/services/tax-agent-registration' },
       { label: 'NIN as TIN / ERN transition', path: '/services/nin-as-tin' },
       { label: 'Instant TIN application', path: '/services/instant-tin' },
       { label: 'Search or verify a TIN', path: '/services/search-tin' },
@@ -27,7 +29,6 @@ export const navigation = [
       { label: 'PAYE', path: '/taxes/paye' },
       { label: 'Corporate income tax', path: '/taxes/corporate' },
       { label: 'Value Added Tax', path: '/taxes/vat' },
-      { label: 'Rental tax', path: '/taxes/rental' },
       { label: 'Rental tax', path: '/taxes/rental' },
       { label: 'Excise duty', path: '/taxes/excise' },
       { label: 'Digital Tax Stamps', path: '/taxes/digital-tax-stamps' },
