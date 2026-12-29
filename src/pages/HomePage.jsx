@@ -37,13 +37,45 @@ function useReducedMotion() {
 
 function HeroSlideshow() {
   const { t } = useTranslation();
-  const sectionRef = useRef(null);\n  const mediaRef = useRef(null);\n  const [active, setActive] = useState(0);
+  const sectionRef = useRef(null);
+  const mediaRef = useRef(null);
+  const [active, setActive] = useState(0);
   const [preparedSlides, setPreparedSlides] = useState(() => new Set([0, 1]));
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = useReducedMotion();
-  const current = visualStories[active];\n\n  useEffect(() => {\n    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches\n      || document.documentElement.dataset.reduceMotion === 'true';\n    if (reduceMotion) return undefined;\n\n    let frame = 0;\n    const updateParallax = () => {\n      if (frame) return;\n      frame = window.requestAnimationFrame(() => {\n        const bounds = sectionRef.current?.getBoundingClientRect();\n        if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) {\n          const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);\n          const offset = (progress - 0.5) * 42;\n          mediaRef.current?.style.setProperty('--hero-parallax-y', `${offset.toFixed(1)}px`);\n        }\n        frame = 0;\n      });\n    };\n\n    window.addEventListener('scroll', updateParallax, { passive: true });\n    window.addEventListener('resize', updateParallax, { passive: true });\n    updateParallax();\n    return () => {\n      window.removeEventListener('scroll', updateParallax);\n      window.removeEventListener('resize', updateParallax);\n      if (frame) window.cancelAnimationFrame(frame);\n      mediaRef.current?.style.removeProperty('--hero-parallax-y');\n    };\n  }, []);
+  const current = visualStories[active];
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || document.documentElement.dataset.reduceMotion === 'true';
+    if (reduceMotion) return undefined;
+
+    let frame = 0;
+    const updateParallax = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const bounds = sectionRef.current?.getBoundingClientRect();
+        if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
+          const offset = (progress - 0.5) * 42;
+          mediaRef.current?.style.setProperty('--hero-parallax-y', `${offset.toFixed(1)}px`);
+        }
+        frame = 0;
+      });
+    };
+
+    window.addEventListener('scroll', updateParallax, { passive: true });
+    window.addEventListener('resize', updateParallax, { passive: true });
+    updateParallax();
+    return () => {
+      window.removeEventListener('scroll', updateParallax);
+      window.removeEventListener('resize', updateParallax);
+      if (frame) window.cancelAnimationFrame(frame);
+      mediaRef.current?.style.removeProperty('--hero-parallax-y');
+    };
+  }, []);
 
   useEffect(() => {
     setPreparedSlides((loaded) => {
