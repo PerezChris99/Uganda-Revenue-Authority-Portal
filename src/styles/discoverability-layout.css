@@ -544,3 +544,94 @@ html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; 
   .civic-mega-menu { animation: none; }
   .civic-home-nav > a::after, .civic-nav-menu summary::after { transition: none; }
 }
+
+
+/* Wide-screen layout: use the available canvas; constrain text, not the page. */
+.page-content.wrap.civic-page-content,
+.page-hero.wrap.civic-page-hero,
+.search-page.wrap,
+.system-page.wrap,
+.not-found.wrap {
+  width: min(1880px, calc(100% - clamp(32px, 4vw, 88px)));
+}
+.civic-page-content { min-width: 0; }
+.civic-page-content > * { min-width: 0; }
+.civic-page-content .content-section { width: 100%; }
+.civic-page-content .topic-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(12px, 1.25vw, 22px); }
+.civic-page-content .guidance-list { width: 100%; }
+.civic-page-content .contact-card-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.civic-page-content .values-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.civic-page-content .service-architecture,
+.civic-page-content .official-systems,
+.civic-page-content .task-finder,
+.civic-page-content .journey-diagram { max-width: none; }
+.civic-section > .wrap,
+.civic-institution.wrap,
+.civic-home-finder.wrap,
+.civic-home-systems.wrap,
+.civic-home-architecture.wrap { max-width: 1880px; }
+.civic-section-intro { grid-template-columns: minmax(0,1fr) minmax(330px,.72fr); }
+.civic-section-intro p { max-width: 720px; }
+.civic-service-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,1.4vw,24px); }
+.civic-pillar-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.civic-home-systems .official-systems-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.civic-home-finder { grid-template-columns: minmax(0,1.15fr) minmax(400px,.85fr); gap: clamp(24px,3vw,54px); }
+.civic-home-finder .task-finder { grid-template-columns: minmax(0,1fr) minmax(300px,.9fr); }
+.civic-home-finder .journey-diagram-flow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.civic-search-result { grid-template-columns: minmax(180px,250px) minmax(0,1fr); }
+.page-hero.civic-page-hero { grid-template-columns: minmax(0,1fr) minmax(260px,340px); gap: clamp(30px,4vw,70px); }
+.page-hero-copy { max-width: 1120px; }
+.page-hero-copy > p { max-width: 1050px; }
+.civic-page-content .content-section .section-heading { max-width: none; }
+.civic-page-content .content-section .section-heading > p { max-width: 950px; }
+.civic-page-content .official-reference-card,
+.civic-page-content .service-charter-panel,
+.civic-page-content .tax-rate-reference,
+.civic-page-content .paye-reference { width: 100%; }
+
+@media (max-width: 1250px) and (min-width: 901px) {
+  .civic-page-content .topic-grid,
+  .civic-home-systems .official-systems-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .civic-home-finder { grid-template-columns: minmax(0,1fr); }
+  .civic-home-finder .journey-diagram-flow { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .page-content.wrap.civic-page-content,
+  .page-hero.wrap.civic-page-hero,
+  .search-page.wrap,
+  .system-page.wrap,
+  .not-found.wrap { width: calc(100% - 36px); }
+  .civic-page-content .topic-grid,
+  .civic-home-systems .official-systems-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .civic-page-content .contact-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .civic-home-finder { grid-template-columns: minmax(0,1fr); }
+  .civic-home-finder .journey-diagram-flow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .civic-service-grid, .civic-pillar-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .civic-section-intro { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .civic-section-intro .civic-eyebrow { grid-column: auto; margin-bottom: 0; }
+  .page-hero.civic-page-hero { grid-template-columns: minmax(0,1fr) 240px; gap: 24px; }
+}
+@media (max-width: 780px) {
+  .page-content.wrap.civic-page-content,
+  .page-hero.wrap.civic-page-hero,
+  .search-page.wrap,
+  .system-page.wrap,
+  .not-found.wrap { width: calc(100% - 34px); }
+  .page-hero.civic-page-hero { grid-template-columns: minmax(0,1fr); }
+  .civic-page-content .topic-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .civic-page-content .contact-card-grid { grid-template-columns: minmax(0,1fr); }
+  .civic-home-finder .task-finder { grid-template-columns: minmax(0,1fr); }
+  .civic-home-systems .official-systems-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .page-content.wrap.civic-page-content,
+  .page-hero.wrap.civic-page-hero,
+  .search-page.wrap,
+  .system-page.wrap,
+  .not-found.wrap { width: calc(100% - 28px); }
+  .civic-page-content .topic-grid,
+  .civic-home-systems .official-systems-grid,
+  .civic-service-grid,
+  .civic-pillar-grid { grid-template-columns: minmax(0,1fr); }
+  .civic-home-finder .journey-diagram-flow { grid-template-columns: minmax(0,1fr); }
+}
