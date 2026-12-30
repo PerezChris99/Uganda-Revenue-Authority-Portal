@@ -93,6 +93,7 @@ test('route metadata, canonical URL and discoverability metadata are present', a
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Uganda Revenue Information Concept | Independent Redesign');
   await expect(page.locator('meta[property="og:title"]')).not.toContainText('Kweezi');
   await expect(page.locator('meta[name="twitter:title"]')).not.toContainText('Kweezi');
+  await expect(page.locator('meta[name="author"]')).toHaveAttribute('content', 'Kweezi Perez Christopher');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ura-revenue-authority-portal.netlify.app/');
   await expect(page.locator('script#page-structured-data')).toHaveAttribute('type', 'application/ld+json');
