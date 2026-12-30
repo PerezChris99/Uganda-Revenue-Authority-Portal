@@ -152,7 +152,7 @@ export default function SiteHeader() {
                         aria-label={group.label + ' menu'}
                         onClick={(event) => {
                           const currentMenu = event.currentTarget.parentElement;
-                          currentMenu?.parentElement?.querySelectorAll('.civic-nav-menu[open]').forEach((menu) => {
+                          currentMenu?.parentElement?.parentElement?.querySelectorAll('.civic-nav-menu[open]').forEach((menu) => {
                             if (menu !== currentMenu) menu.open = false;
                           });
                         }}
