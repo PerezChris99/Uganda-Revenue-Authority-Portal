@@ -30,7 +30,7 @@ function addMeta(html, attribute, key, value) {
 }
 
 function routeTitle(page, route) {
-  if (route === '/') return 'Uganda Revenue Information Concept | Kweezi Perez Christopher';
+  if (route === '/') return 'Uganda Revenue Information Concept | Independent Redesign';
   if (route === '/sitemap') return 'Service directory and site map | ' + SITE_NAME;
   if (route === '/search') return 'Search | ' + SITE_NAME;
   if (route === '/500') return 'Service temporarily unavailable | ' + SITE_NAME;
