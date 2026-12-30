@@ -148,7 +148,15 @@ export default function SiteHeader() {
                 {navigation.map((group) => (
                   <li key={group.path} className={'nav-item civic-nav-item' + (pathname === group.path || pathname.startsWith(group.path + '/') ? ' is-active' : '')}>
                     <details className="nav-menu civic-nav-menu">
-                      <summary aria-label={group.label + ' menu'}>
+                      <summary
+                        aria-label={group.label + ' menu'}
+                        onClick={(event) => {
+                          const currentMenu = event.currentTarget.parentElement;
+                          currentMenu?.parentElement?.querySelectorAll('.civic-nav-menu[open]').forEach((menu) => {
+                            if (menu !== currentMenu) menu.open = false;
+                          });
+                        }}
+                      >
                         <span>{t(labels[group.label] || group.label)}</span>
                         <ChevronDown size={14} aria-hidden="true" />
                       </summary>
