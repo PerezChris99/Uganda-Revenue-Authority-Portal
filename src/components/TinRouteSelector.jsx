@@ -50,8 +50,8 @@ const routes = {
   },
 };
 
-export default function TinRouteSelector() {
-  const [selection, setSelection] = useState('individualNin');
+export default function TinRouteSelector({ initialSelection = 'individualNin' }) {
+  const [selection, setSelection] = useState(initialSelection);
   const route = routes[selection] || routes.individualNin;
 
   return (

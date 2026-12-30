@@ -10,11 +10,12 @@ An independently built, responsive public-service information concept exploring 
 
 ## What is in the project
 
-- 67 registered topic routes spanning TIN registration, tax obligations, returns, payments, VAT, PAYE, corporate and rental tax, customs, imports, exports, border procedures, EFRIS, digital channels, taxpayer education, procurement, careers, institutional information and legal notices.
+- 83 registered topic routes spanning TIN registration, tax obligations, returns, payments, VAT, PAYE, corporate and rental tax, customs, imports, exports, border procedures, EFRIS, digital channels, taxpayer education, procurement, careers, institutional information and legal notices.
 - A photographic homepage carousel and topic-specific image selection for customs logistics, border inspection, EFRIS, taxpayer outreach, digital services and institutional information.
-- Responsive navigation, including an iPhone-inspired mobile bottom dock, and a searchable navigation sheet.
-- Contextual service links, a local illustrative VAT calculator, a route-aware search experience and accessible page structure.
-- Route-specific SEO titles, descriptions, canonical URLs, Open Graph metadata, JSON-LD, robots.txt and a sitemap generated from the content registry.
+- Modern full-width desktop navigation with multi-column dropdowns, top-row search, responsive mobile bottom dock and an accessible searchable navigation sheet.
+- Role-based task finder, TIN route selector, service-pathway diagrams on all 83 topics, an official-systems directory, proposed target architecture, local illustrative VAT calculator and relevance-ranked search.
+- Route-specific static SEO titles, descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD, robots.txt and a sitemap generated from the content registry.
+- Expanded desktop content canvas (up to 1,880px), fluid gutters and responsive full-width grids across all page families.
 - Smooth homepage parallax, reduced-motion support and a piggy-bank back-to-top control.
 
 ## Project boundaries
@@ -44,7 +45,7 @@ npm run build
 npm run test:e2e
 ```
 
-The build generates `public/sitemap.xml` from the registered page data before Vite packages the site.
+The build generates `public/sitemap.xml`, builds the Vite application, then writes route-specific static HTML metadata (title, description, canonical, robots, Open Graph, Twitter and JSON-LD) for crawler and social-preview requests.
 
 ## Branch policy
 
@@ -54,9 +55,9 @@ The build generates `public/sitemap.xml` from the registered page data before Vi
 
 ## Search and content quality
 
-The public site is configured for indexing and provides a sitemap for 69 canonical routes (home, 67 topic pages and the site index). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
+The public site is configured for indexing and provides a sitemap for 85 sitemap URLs (home, 83 topic pages, search, error and site-index routes). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
 
-Tax rates, thresholds, deadlines and legal references that came from the original project brief remain marked for authoritative review. No fabricated statistics, live notices, vacancies or procurement opportunities are presented as current facts.
+The interface includes source-linked FY 2026/27 PAYE, VAT and rental-income guidance. Legal/tax policy owners must still approve the full text before public adoption; any content without an authoritative source is labelled for verification.
 
 ## Brand and photography safeguards
 

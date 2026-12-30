@@ -139,3 +139,44 @@ test('sitemap and robots rules are published', async ({ page }) => {
   expect(robots.ok()).toBeTruthy();
   expect(await robots.text()).toContain('Sitemap: https://ura-revenue-authority-portal.netlify.app/sitemap.xml');
 });
+
+
+test('desktop navigation uses the full-width modern dropdown system', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto('/');
+  const navBand = page.locator('.civic-nav-band');
+  const navInner = page.locator('.civic-nav-inner');
+  await expect(navBand).toBeVisible();
+  const bandBox = await navBand.boundingBox();
+  const innerBox = await navInner.boundingBox();
+  expect(bandBox.width).toBeGreaterThan(1590);
+  expect(innerBox.width).toBeGreaterThan(1450);
+
+  await page.locator('.civic-nav-menu summary').filter({ hasText: 'Services' }).click();
+  const megaMenu = page.locator('.civic-nav-menu').filter({ has: page.locator('summary', { hasText: 'Services' }) }).locator('.civic-mega-menu');
+  await expect(megaMenu).toBeVisible();
+  await expect(megaMenu.getByRole('link', { name: /Group TIN registration/ })).toBeVisible();
+  await expect(megaMenu.getByRole('link', { name: /Register as a tax agent/ })).toBeVisible();
+
+  await page.locator('.civic-nav-menu summary').filter({ hasText: 'Taxes' }).click();
+  await expect(page.locator('.civic-nav-menu[open]')).toHaveCount(1);
+  await expect(page.locator('.civic-nav-menu').filter({ has: page.locator('summary', { hasText: 'Taxes' }) }).locator('.civic-mega-menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.civic-nav-menu[open]')).toHaveCount(0);
+});
+
+test('all page content uses the expanded desktop canvas', async ({ page }) => {
+  await page.setViewportSize({ width: 1720, height: 1000 });
+  for (const path of ['/', '/services', '/taxes/paye', '/customs/import', '/digital/efris', '/about']) {
+    await page.goto(path);
+    const canvas = page.locator(path === '/' ? '.civic-home-finder' : '.civic-page-content').first();
+    const box = await canvas.boundingBox();
+    expect(box.width, 'page canvas too narrow for ' + path).toBeGreaterThan(1500);
+  }
+});
+
+test('group TIN route preselects its own application path', async ({ page }) => {
+  await page.goto('/services/group-tin');
+  await expect(page.getByRole('combobox', { name: /Which situation applies/ })).toHaveValue('group');
+  await expect(page.getByRole('heading', { name: /Group TIN registration/ })).toBeVisible();
+});

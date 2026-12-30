@@ -87,9 +87,38 @@ export default function SiteHeader() {
 
   const closeMobile = () => setMobileOpen(false);
 
+  const closeDesktopMenus = () => {
+    document.querySelectorAll('.civic-nav-menu[open]').forEach((menu) => { menu.open = false; });
+  };
+
+  useEffect(() => {
+    closeDesktopMenus();
+  }, [pathname]);
+
+  useEffect(() => {
+    const onPointerDown = (event) => {
+      if (!event.target.closest('.civic-header')) closeDesktopMenus();
+    };
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      const openMenus = [...document.querySelectorAll('.civic-nav-menu[open]')];
+      if (!openMenus.length) return;
+      event.preventDefault();
+      const lastOpen = openMenus[openMenus.length - 1];
+      closeDesktopMenus();
+      lastOpen.querySelector('summary')?.focus();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
   return (
     <>
-      <header className="site-header civic-header">
+      <header className="site-header civic-header" data-navigation="modern">
         <div className="header-top wrap civic-header-top">
           <Link className="brand-lockup civic-brand" to="/" aria-label="Concept home">
             <span className="brand-mark civic-brand-mark" aria-hidden="true"><span>R</span><i /></span>
@@ -98,6 +127,12 @@ export default function SiteHeader() {
               <small>UGANDA · INDEPENDENT CONCEPT</small>
             </span>
           </Link>
+          <form className="header-search civic-search" onSubmit={submitSearch} role="search">
+            <label className="sr-only" htmlFor="site-search">{t('search')}</label>
+            <Search size={17} aria-hidden="true" />
+            <input id="site-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('searchPlaceholder')} />
+            <button type="submit" aria-label={t('searchButton')}><ArrowUpRight size={16} /></button>
+          </form>
           <div className="header-tools civic-header-tools">
             <LanguageSwitcher />
             <a className="official-link civic-official-link" href="https://ura.go.ug/" target="_blank" rel="noreferrer noopener">
@@ -111,26 +146,36 @@ export default function SiteHeader() {
               <ul className="nav-list civic-nav-list">
                 <li className="civic-home-nav"><NavLink to="/" end>Home</NavLink></li>
                 {navigation.map((group) => (
-                  <li key={group.path} className="nav-item">
+                  <li key={group.path} className={'nav-item civic-nav-item' + (pathname === group.path || pathname.startsWith(group.path + '/') ? ' is-active' : '')}>
                     <details className="nav-menu civic-nav-menu">
-                      <summary><span>{t(labels[group.label] || group.label)}</span><ChevronDown size={13} aria-hidden="true" /></summary>
+                      <summary
+                        aria-label={group.label + ' menu'}
+                        onClick={(event) => {
+                          const currentMenu = event.currentTarget.parentElement;
+                          currentMenu?.parentElement?.parentElement?.querySelectorAll('.civic-nav-menu[open]').forEach((menu) => {
+                            if (menu !== currentMenu) menu.open = false;
+                          });
+                        }}
+                      >
+                        <span>{t(labels[group.label] || group.label)}</span>
+                        <ChevronDown size={14} aria-hidden="true" />
+                      </summary>
                       <div className="mega-menu civic-mega-menu">
                         <div className="mega-intro">
-                          <span className="eyebrow">Explore</span>
-                          <Link to={group.path}>{group.label}<ArrowUpRight size={15} /></Link>
+                          <span className="eyebrow">SERVICE DIRECTORY · {String(group.links.length).padStart(2, '0')} ROUTES</span>
+                          <Link to={group.path} onClick={closeDesktopMenus}>{group.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>
+                          <p>{group.description}</p>
+                          <Link className="mega-all-link" to={group.path} onClick={closeDesktopMenus}>View all {group.label.toLowerCase()} <ArrowUpRight size={14} aria-hidden="true" /></Link>
                         </div>
-                        <ul>{group.links.map((item) => <li key={item.path}><Link to={item.path}>{item.label}</Link></li>)}</ul>
+                        <ul className="civic-mega-links">
+                          {group.links.map((item) => <li key={item.path}><Link to={item.path} onClick={closeDesktopMenus}>{item.label}<ArrowUpRight size={13} aria-hidden="true" /></Link></li>)}
+                        </ul>
                       </div>
                     </details>
                   </li>
                 ))}
               </ul>
             </nav>
-            <form className="header-search civic-search" onSubmit={submitSearch} role="search">
-              <label className="sr-only" htmlFor="site-search">{t('search')}</label>
-              <input id="site-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('searchPlaceholder')} />
-              <button type="submit" aria-label={t('searchButton')}><Search size={16} /></button>
-            </form>
           </div>
         </div>
       </header>

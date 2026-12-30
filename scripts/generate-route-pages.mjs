@@ -39,7 +39,7 @@ function routeTitle(page, route) {
 
 function routeDescription(page, route) {
   if (route === '/') return 'Explore an independent Uganda revenue information concept covering taxpayer services, TIN registration, domestic taxes, VAT, PAYE, customs, imports, exports, EFRIS, Digital Tax Stamps and service guidance. Not the official URA website.';
-  if (route === '/sitemap') return 'Browse 81 independent concept topics across taxpayer services, domestic taxes, customs, digital channels, education and institutional information.';
+  if (route === '/sitemap') return 'Browse ' + contentPages.length + ' independent concept topics across taxpayer services, domestic taxes, customs, digital channels, education and institutional information.';
   if (route === '/search') return 'Search taxpayer, tax, customs and digital service topics in this independent Uganda revenue information concept.';
   if (route === '/500') return 'The concept page is temporarily unavailable. No taxpayer transaction is being processed.';
   return page.description + ' Independent concept only; confirm current requirements through official URA channels.';
