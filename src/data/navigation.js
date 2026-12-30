@@ -86,4 +86,41 @@ export const navigation = [
       { label: 'Whistleblowing', path: '/whistleblowing' },
     ],
   },
+
+  {
+    label: 'Legal & Policy', path: '/legal-policy', description: 'Find legislation, legal publications, treaty information and policy references.',
+    links: [
+      { label: 'Legal and policy overview', path: '/legal-policy' },
+      { label: 'Laws, Acts and Regulations', path: '/legal-policy/laws-acts-regulations' },
+      { label: 'Case Summary Reports', path: '/legal-policy/case-summary-reports' },
+      { label: 'Debt Collections', path: '/legal-policy/debt-collections' },
+      { label: 'Financial Intelligence Authority', path: '/legal-policy/financial-intelligence-authority' },
+      { label: 'Double Taxation Agreements', path: '/legal-policy/double-taxation-agreements' },
+      { label: 'Delegated Competent Authority', path: '/legal-policy/delegated-competent-authority' },
+    ],
+  },
+  {
+    label: 'Opportunities', path: '/opportunities', description: 'Browse recruitment, learning, procurement and public auction routes.',
+    links: [
+      { label: 'Opportunities overview', path: '/opportunities' },
+      { label: 'Careers', path: '/careers' },
+      { label: 'URA e-Learning', path: '/learn' },
+      { label: 'Tenders and procurement', path: '/tenders' },
+      { label: 'Public customs auctions', path: '/customs/auctions' },
+    ],
+  },
+  {
+    label: 'Research & Publications', path: '/research-publications', description: 'Explore research, corporate planning, revenue performance, statistics and trade publications.',
+    links: [
+      { label: 'Research and publications overview', path: '/research-publications' },
+      { label: 'Research Lab', path: '/research-publications/research-lab' },
+      { label: 'Corporate Plans', path: '/research-publications/corporate-plans' },
+      { label: 'Research Bulletins', path: '/research-publications/research-bulletins' },
+      { label: 'Revenue Performance Reports', path: '/research-publications/revenue-performance' },
+      { label: 'URA Statistics', path: '/research-publications/statistics' },
+      { label: 'Strategic Documents', path: '/research-publications/strategic-documents' },
+      { label: 'Innovations', path: '/research-publications/innovations' },
+      { label: 'Trade Reports', path: '/research-publications/trade-reports' },
+    ],
+  },
 ];

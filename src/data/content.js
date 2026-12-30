@@ -437,6 +437,93 @@ export const contentPages = [
     'Do not trust links sent unexpectedly by SMS, email or social media.',
     'This concept deliberately does not imitate an official government domain and must never be presented as the real URA portal.',
   ], { path: '/verify-official-site', keywords: ['verify', 'official website', 'fraud', 'security'] }),
+
+  createPage('Legal and policy', 'LEGAL · POLICY · GOVERNANCE', 'Browse the legislation, policy references, legal publications and treaty information linked from the public URA website.', [
+    'Select the legal or policy subject that matches the question or document you need.',
+    'Open the official URA publication and verify its date, legal status and any later amendments.',
+    'For a legal interpretation, enforcement matter or binding decision, obtain qualified advice and refer to the current law.',
+  ], { path: '/legal-policy', keywords: ['URA legal policy', 'Uganda tax laws', 'tax regulations', 'double taxation agreements'], sections: ['Laws, Acts and Regulations', 'Case Summary Reports', 'Debt Collections', 'Financial Intelligence Authority', 'Double Taxation Agreements', 'Delegated Competent Authority'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Laws, Acts and Regulations', 'LEGAL · POLICY', 'Find legislation and regulatory instruments relevant to tax and customs administration in Uganda.', [
+    'Identify the Act, regulation, statutory instrument or amendment relevant to the subject.',
+    'Check the official Gazette and current consolidated legislation for commencement, amendments and transitional provisions.',
+    'Do not treat this summary as a substitute for the authoritative legal text or legal advice.',
+  ], { path: '/legal-policy/laws-acts-regulations', keywords: ['Uganda tax acts', 'tax regulations', 'customs legislation', 'statutory instruments'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Case Summary Reports', 'LEGAL · POLICY', 'A directory entry for public case summaries and decisions referenced in the URA legal and policy section.', [
+    'Search by the case name, subject, court or publication period where the official resource supports it.',
+    'Read the full judgment or official record before relying on a summary.',
+    'Confirm whether a decision has been appealed, distinguished or affected by later law.',
+  ], { path: '/legal-policy/case-summary-reports', keywords: ['URA case summaries', 'tax case reports', 'customs case law'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Debt Collections', 'LEGAL · POLICY', 'Public information about tax debt collection, recovery and the need to follow current statutory procedures.', [
+    'Read the notice issued to the taxpayer and verify the issuing office and reference through an official URA channel.',
+    'Check the applicable law, due process requirements, response period and available review routes.',
+    'Seek qualified legal or tax advice before taking action where a debt, enforcement measure or appeal right is disputed.',
+  ], { path: '/legal-policy/debt-collections', keywords: ['URA debt collection', 'tax debt recovery', 'tax arrears'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Financial Intelligence Authority', 'LEGAL · POLICY · PARTNER AGENCIES', 'A reference page for the Financial Intelligence Authority and its relationship to Uganda’s public financial integrity framework.', [
+    'Identify whether the enquiry belongs to URA, the Financial Intelligence Authority or another competent authority.',
+    'Use the responsible authority’s official publication for current duties, reporting routes and guidance.',
+    'Do not submit confidential taxpayer, customer or suspicious-transaction details through this concept.',
+  ], { path: '/legal-policy/financial-intelligence-authority', keywords: ['Financial Intelligence Authority Uganda', 'FIA Uganda', 'financial intelligence'], officialUrl: 'https://www.fia.go.ug/' }),
+  createPage('Double Taxation Agreements', 'LEGAL · POLICY · INTERNATIONAL TAX', 'Understand where Uganda’s double taxation agreements and related international tax references fit into cross-border tax questions.', [
+    'Identify the countries, income category, taxpayer status and tax period involved.',
+    'Check the signed agreement, protocol, commencement status and domestic implementing law.',
+    'Treat any relief or treaty claim as fact-specific and obtain professional advice before filing or withholding.',
+  ], { path: '/legal-policy/double-taxation-agreements', keywords: ['Uganda double taxation agreements', 'tax treaties', 'international tax'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Delegated Competent Authority', 'LEGAL · POLICY · INTERNATIONAL TAX', 'A directory entry for competent-authority material and processes referenced in the URA legal and policy section.', [
+    'Read the applicable treaty or international agreement and identify the competent-authority provision.',
+    'Verify the current contact, submission requirements, confidentiality rules and time limits through the official authority.',
+    'Do not send taxpayer records or a mutual-agreement-procedure request through this demonstration.',
+  ], { path: '/legal-policy/delegated-competent-authority', keywords: ['delegated competent authority', 'competent authority Uganda', 'mutual agreement procedure'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Opportunities', 'PUBLIC INFORMATION · OPPORTUNITIES', 'A single directory for career opportunities, learning, procurement notices and public auction information published through official URA channels.', [
+    'Choose the opportunity category and open its official notice or portal.',
+    'Check the publication date, eligibility rules, deadline, supporting documents and any application fee.',
+    'Submit applications or bids only through the verified official channel. This concept does not receive applications or payments.',
+  ], { path: '/opportunities', keywords: ['URA careers', 'URA internships', 'URA tenders', 'URA e-learning', 'URA auctions'], sections: ['Careers at URA', 'Tax education and learning', 'Tenders and procurement', 'Public customs auctions'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Research and Publications', 'RESEARCH · PUBLICATIONS', 'Browse public research, corporate plans, revenue performance, statistics, innovation and trade publications referenced by URA.', [
+    'Choose the publication family and confirm the period and version you need.',
+    'Use the original URA publication for data definitions, methodology, scope and any revisions.',
+    'Check publication dates and notes before comparing figures across years or using them in research.',
+  ], { path: '/research-publications', keywords: ['URA research publications', 'Uganda revenue statistics', 'URA revenue performance', 'trade reports'], sections: ['Research Lab', 'Corporate Plans', 'Research Bulletins', 'Revenue Performance Reports', 'URA Statistics', 'Strategic Documents', 'Innovations', 'Trade Reports'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Research Lab', 'RESEARCH · PUBLICATIONS', 'A directory entry for research and analytical work published through the URA research function.', [
+    'Identify the topic, publication date and research scope.',
+    'Review the original paper and its methodology before quoting findings or data.',
+    'Attribute the original source and check whether the publication has been updated.',
+  ], { path: '/research-publications/research-lab', keywords: ['URA research lab', 'tax research Uganda', 'revenue research'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Corporate Plans', 'RESEARCH · PUBLICATIONS', 'Find corporate planning publications and understand how to interpret their reporting periods and targets.', [
+    'Select the plan by its financial or strategic period.',
+    'Read the scope, objectives, indicators and any published revisions together.',
+    'Distinguish planned targets from achieved performance and independently reported results.',
+  ], { path: '/research-publications/corporate-plans', keywords: ['URA corporate plans', 'URA strategic plan', 'public sector corporate planning'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Research Bulletins', 'RESEARCH · PUBLICATIONS', 'A directory entry for research bulletins and shorter analytical publications.', [
+    'Check the bulletin title, date, topic and the data period it covers.',
+    'Read the full publication and its notes before interpreting a chart or headline.',
+    'Use the original source when citing findings in reports or public commentary.',
+  ], { path: '/research-publications/research-bulletins', keywords: ['URA research bulletins', 'tax research bulletin'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Revenue Performance Reports', 'RESEARCH · PUBLICATIONS', 'A guide to finding revenue performance reporting and understanding the difference between collections, targets and forecasts.', [
+    'Select the report and identify its financial year, reporting frequency and coverage.',
+    'Check whether figures are provisional, revised, nominal or adjusted and read the accompanying notes.',
+    'Use the published report as the source of record when quoting revenue performance.',
+  ], { path: '/research-publications/revenue-performance', keywords: ['URA revenue performance reports', 'Uganda revenue collections', 'tax revenue reports'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('URA Statistics', 'RESEARCH · PUBLICATIONS', 'A directory for official statistics relating to revenue, domestic taxes, customs, motor vehicles and administrative activity.', [
+    'Choose the statistical series and identify its definition, unit, population and reference period.',
+    'Read the metadata and methodological notes before comparing or reusing figures.',
+    'Do not infer causation from descriptive statistics without supporting analysis.',
+  ], { path: '/research-publications/statistics', keywords: ['URA statistics', 'Uganda tax statistics', 'customs statistics', 'revenue data'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Strategic Documents', 'RESEARCH · PUBLICATIONS', 'A directory for strategic and institutional planning documents published by URA.', [
+    'Check the document title, effective period and version.',
+    'Distinguish an active strategy from a superseded plan or archived consultation document.',
+    'Refer to the official document for institutional commitments and progress reporting.',
+  ], { path: '/research-publications/strategic-documents', keywords: ['URA strategic documents', 'URA strategic plan', 'institutional strategy'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Innovations', 'RESEARCH · PUBLICATIONS', 'A directory for innovation, modernization and service-improvement material published by URA.', [
+    'Read the original publication to understand the scope and status of the innovation.',
+    'Distinguish a proposal, pilot, proof of concept and production service.',
+    'Verify current availability and eligibility from the official URA channel before relying on a described service.',
+  ], { path: '/research-publications/innovations', keywords: ['URA innovations', 'tax administration innovation', 'digital revenue services'], officialUrl: 'https://ura.go.ug/en/' }),
+  createPage('Trade Reports', 'RESEARCH · PUBLICATIONS', 'A directory for trade and customs reports and associated public statistics.', [
+    'Identify the reporting period, goods coverage, geography and trade-flow definitions.',
+    'Check data sources, methodology, revisions and any limitations described in the report.',
+    'Use the official publication for citations and do not treat a summary as a customs ruling.',
+  ], { path: '/research-publications/trade-reports', keywords: ['URA trade reports', 'Uganda trade statistics', 'customs reports'], officialUrl: 'https://ura.go.ug/en/' }),
+
 ];
 
 export const pageByPath = Object.fromEntries(contentPages.map((page) => [page.path, page]));

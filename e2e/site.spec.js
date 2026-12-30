@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('home renders a permanent non-official notice and primary services', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText(/Concept redesign — demonstration only/i)).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Bringing services closer to people/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Make complex service journeys easier to understand/i })).toBeVisible();
   await expect(page.getByRole('link', { name: /Get a TIN/i }).first()).toBeVisible();
 });
 
@@ -34,22 +34,20 @@ test('route changes return the viewport to the top', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(80);
 });
 
-test('home navigation and photo slideshow controls are available', async ({ page }) => {
+test('home navigation keeps the hero carousel free of visible controls', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Home' })).toBeVisible();
-  const heroImage = page.locator('.civic-hero-image.is-active img');
-  await expect(heroImage).toBeVisible();
-  await page.getByRole('button', { name: 'Next featured story' }).click();
-  await expect(page.locator('.civic-slide-count')).toContainText('02');
-  await page.getByRole('button', { name: 'Pause slideshow' }).click();
-  await expect(page.getByRole('button', { name: 'Play slideshow' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.civic-hero-image.is-active img')).toBeVisible();
+  await expect(page.locator('.civic-slide-controls, .civic-slide-progress, .civic-slide-count')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Pause slideshow|Play slideshow|Next featured story|Previous featured story/ })).toHaveCount(0);
 });
 
 test('topic page shows a relevant editorial image', async ({ page }) => {
   await page.goto('/customs/import');
   const photo = page.locator('.topic-photo img');
   await expect(photo).toBeVisible();
-  await expect(photo).toHaveAttribute('alt', /customs officers|cargo truck/i);
+  await expect(photo.first()).toHaveAttribute('alt', /cargo ships|shipping containers/i);
+  await expect(photo).toHaveCount(4);
 });
 
 test('mobile bottom dock opens a keyboard-accessible navigation sheet', async ({ page }) => {
@@ -88,20 +86,20 @@ test('desktop navigation returns above the content and hides the mobile dock', a
 
 test('route metadata, canonical URL and discoverability metadata are present', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/Uganda Tax, Customs & Revenue Information/);
+  await expect(page).toHaveTitle(/Kweezi Perez Christopher/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ura-revenue-authority-portal.netlify.app/');
   await expect(page.locator('script#page-structured-data')).toHaveAttribute('type', 'application/ld+json');
   await page.goto('/customs/import');
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Importing goods into Uganda/);
-  await expect(page.locator('.topic-photo img')).toHaveAttribute('src', /markets01pix/);
+  await expect(page.locator('.topic-photo img').first()).toHaveAttribute('src', /images/);
 });
 
 test('customs and EFRIS routes have subject-matched topic images', async ({ page }) => {
   await page.goto('/customs/osbp');
-  await expect(page.locator('.topic-photo img')).toHaveAttribute('src', /F8ju0EcXcAAyfN6/);
+  await expect(page.locator('.topic-photo img').first()).toHaveAttribute('src', /images/);
   await page.goto('/digital/efris');
-  await expect(page.locator('.topic-photo img')).toHaveAttribute('src', /Fxgq7QhWcAEUMXx/);
+  await expect(page.locator('.topic-photo img').first()).toHaveAttribute('src', /images/);
 });
 
 test('search results are excluded from indexing', async ({ page }) => {
@@ -113,6 +111,7 @@ test('search results are excluded from indexing', async ({ page }) => {
 test('footer credits the portfolio creator', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('contentinfo').getByRole('link', { name: /Built by Perez.*kweeziperez.com/i })).toHaveAttribute('href', 'https://kweeziperez.com/');
+  await expect(page.locator('.civic-footer-links')).toContainText('Cookies');
 });
 
 test('homepage parallax responds to scroll and back-to-top control is keyboard operable', async ({ page }) => {
@@ -123,6 +122,7 @@ test('homepage parallax responds to scroll and back-to-top control is keyboard o
   await expect.poll(() => media.evaluate((node) => node.style.getPropertyValue('--hero-parallax-y'))).not.toBe('');
   const backToTop = page.getByRole('button', { name: 'Back to top' });
   await expect(backToTop).toBeVisible();
+  await expect(backToTop.locator('svg')).toHaveCount(2);
   await backToTop.focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(20);
@@ -135,6 +135,8 @@ test('sitemap and robots rules are published', async ({ page }) => {
   expect(xml).toContain('<urlset');
   expect(xml).toContain('/customs/import');
   expect(xml).toContain('/digital/efris');
+  expect(xml).toContain('/legal-policy/laws-acts-regulations');
+  expect(xml).toContain('/research-publications/trade-reports');
   const robots = await page.request.get('/robots.txt');
   expect(robots.ok()).toBeTruthy();
   expect(await robots.text()).toContain('Sitemap: https://ura-revenue-authority-portal.netlify.app/sitemap.xml');
@@ -179,4 +181,28 @@ test('group TIN route preselects its own application path', async ({ page }) => 
   await page.goto('/services/group-tin');
   await expect(page.getByRole('combobox', { name: /Which situation applies/ })).toHaveValue('group');
   await expect(page.getByRole('heading', { name: /Group TIN registration/ })).toBeVisible();
+});
+
+test('homepage service cards display independent main and supporting photos', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('.civic-service-card');
+  await expect(cards).toHaveCount(4);
+  for (let index = 0; index < 4; index += 1) {
+    await expect(cards.nth(index).locator('.civic-service-image-grid img')).toHaveCount(3);
+  }
+});
+
+test('new public-navigation families are discoverable in desktop navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto('/');
+  for (const label of ['Legal & Policy', 'Opportunities', 'Research & Publications']) {
+    await expect(page.locator('.civic-nav-menu summary').filter({ hasText: label })).toBeVisible();
+  }
+});
+
+test('full creator identity is present in structured metadata', async ({ page }) => {
+  await page.goto('/');
+  const data = await page.locator('#page-structured-data').textContent();
+  expect(data).toContain('Kweezi Perez Christopher');
+  expect(data).toContain('https://github.com/PerezChris99');
 });

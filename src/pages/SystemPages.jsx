@@ -10,7 +10,10 @@ const groups = [
   { title: 'Digital channels', root: '/digital' },
   { title: 'Learning and public information', root: '/learn' },
   { title: 'Institutional information', root: '/about' },
-  { title: 'Legal and safeguards', root: '/legal' },
+  { title: 'Legal and policy', root: '/legal-policy' },
+  { title: 'Opportunities', root: '/opportunities' },
+  { title: 'Research and publications', root: '/research-publications' },
+  { title: 'Project legal and safeguards', root: '/legal' },
 ];
 
 export function ServerErrorPage() {

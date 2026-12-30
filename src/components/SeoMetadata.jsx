@@ -7,8 +7,10 @@ const SITE_URL = 'https://ura-revenue-authority-portal.netlify.app';
 const SITE_NAME = 'Uganda Revenue Information Concept';
 const CREATOR = {
   '@type': 'Person',
-  name: 'Perez',
+  name: 'Kweezi Perez Christopher',
+  alternateName: 'Kweezi Perez',
   url: 'https://kweeziperez.com/',
+  sameAs: ['https://github.com/PerezChris99', 'https://ug.linkedin.com/in/kweezi-perez-christopher'],
 };
 
 function upsertMeta(attribute, key, content) {
@@ -45,7 +47,7 @@ export default function SeoMetadata() {
     const isNotFound = !isHome && !page && pathname !== '/sitemap';
     const visual = isHome ? visualStories[0] : getTopicVisual(pathname);
     const title = isHome
-      ? 'Uganda Tax, Customs & Revenue Information | Independent Concept'
+      ? 'Uganda Revenue Information Concept | Kweezi Perez Christopher'
       : page
         ? `${page.title} | Uganda Revenue Information Concept`
         : pathname === '/sitemap'
@@ -68,7 +70,7 @@ export default function SeoMetadata() {
       ? [
           'Uganda tax information', 'Uganda taxpayer services', 'Uganda TIN registration',
           'Uganda VAT', 'Uganda PAYE', 'Uganda customs', 'import and export Uganda',
-          'EFRIS Uganda', 'Uganda tax education', 'URA portal concept', 'Perez portfolio project',
+          'EFRIS Uganda', 'Uganda tax education', 'URA service delivery concept', 'Kweezi Perez Christopher', 'Kweezi Perez portfolio project',
         ]
       : [
           ...(page?.keywords || []),
@@ -84,7 +86,7 @@ export default function SeoMetadata() {
     document.title = title;
     upsertMeta('name', 'description', description);
     upsertMeta('name', 'keywords', [...new Set(keywords)].join(', '));
-    upsertMeta('name', 'author', 'Perez');
+    upsertMeta('name', 'author', 'Kweezi Perez Christopher');
     upsertMeta('name', 'robots', robots);
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', SITE_NAME);
@@ -104,12 +106,13 @@ export default function SeoMetadata() {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: SITE_NAME,
-          alternateName: 'Uganda tax and customs information concept',
+          alternateName: 'Uganda tax and customs information concept by Kweezi Perez Christopher',
           url: SITE_URL,
           description,
           inLanguage: 'en',
           creator: CREATOR,
           codeRepository: 'https://github.com/PerezChris99/Uganda-Revenue-Authority-Portal',
+          mainEntity: CREATOR,
           isAccessibleForFree: true,
         }
       : {

@@ -1,79 +1,86 @@
 # Uganda Revenue Information Concept
 
-> **Independent project by Perez. This is a design and information-architecture concept only — it is not the official Uganda Revenue Authority website and is not operated, endorsed or approved by URA.**
+**Independent project by [Kweezi Perez Christopher](https://kweeziperez.com/).** This is a public-service information and experience-design concept. It is **not** the official Uganda Revenue Authority (URA) website and is not operated, sponsored, endorsed or approved by URA.
 
-**Live demonstration:** https://ura-revenue-authority-portal.netlify.app/  
-**Source code:** https://github.com/PerezChris99/Uganda-Revenue-Authority-Portal  
-**Creator:** [Perez · kweeziperez.com](https://kweeziperez.com/)
+- **Live concept:** https://ura-revenue-authority-portal.netlify.app/
+- **Source repository:** https://github.com/PerezChris99/Uganda-Revenue-Authority-Portal
+- **Creator portfolio:** https://kweeziperez.com/projects/
 
-An independently built, responsive public-service information concept exploring how people and businesses in Uganda can navigate taxpayer services, domestic tax topics, customs and trade, digital channels, tax education and institutional information.
+## Project overview
 
-## What is in the project
+A responsive service-discovery interface exploring how people and businesses in Uganda could find tax, taxpayer-service, customs, digital-channel, education, legal-policy and institutional information through clearer task-based journeys.
 
-- 83 registered topic routes spanning TIN registration, tax obligations, returns, payments, VAT, PAYE, corporate and rental tax, customs, imports, exports, border procedures, EFRIS, digital channels, taxpayer education, procurement, careers, institutional information and legal notices.
-- A photographic homepage carousel and topic-specific image selection for customs logistics, border inspection, EFRIS, taxpayer outreach, digital services and institutional information.
-- Modern full-width desktop navigation with multi-column dropdowns, top-row search, responsive mobile bottom dock and an accessible searchable navigation sheet.
-- Role-based task finder, TIN route selector, service-pathway diagrams on all 83 topics, an official-systems directory, proposed target architecture, local illustrative VAT calculator and relevance-ranked search.
-- Route-specific static SEO titles, descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD, robots.txt and a sitemap generated from the content registry.
-- Expanded desktop content canvas (up to 1,880px), fluid gutters and responsive full-width grids across all page families.
-- Smooth homepage parallax, reduced-motion support and a piggy-bank back-to-top control.
+The content registry currently contains **100 information routes**. Page families are based on publicly visible URA navigation and service topics reviewed for this concept. This is an independently authored information architecture, not a copy of every URA news article, archived notice, downloadable file or transaction screen. The original URA website remains the authoritative source.
 
-## Project boundaries
+## Experience flow
 
-This repository builds the frontend only. It does not include a backend, database, real authentication, live URA APIs, taxpayer account information, payment processing, filing submissions or customs declarations. Interactive data is local and synthetic.
-
-Never enter a real TIN, NIN, password, one-time code, payment-card number, bank information or other confidential taxpayer data into this prototype.
-
-## Technology
-
-React 18, JSX, Vite, React Router 6, Zustand, i18next/react-i18next, CSS Modules and custom CSS, local JSON fixtures and a frontend mock adapter. No backend services are included.
-
-## Run locally
-
-Requires Node.js 22+ and npm.
-
-```bash
-npm install
-npm run dev
+```mermaid
+flowchart TD
+  A[Visitor arrives] --> B[Choose a task or audience]
+  B --> C[Read plain-language guidance]
+  C --> D[Review checklist and illustrative steps]
+  D --> E[Open the linked official URA source]
+  E --> F[Complete any real action on an official government system]
+  F --> G[Retain the official receipt or acknowledgement]
+  style A fill:#e8f0f5,stroke:#42647c,color:#132b3c
+  style F fill:#e8f0f5,stroke:#42647c,color:#132b3c
 ```
 
-## Quality checks
+## What the concept demonstrates
 
-```bash
-npm run check
-npm run build
-npm run test:e2e
+- A task-oriented home page for TIN registration, tax returns, payments and import/export.
+- Four-image, route-specific visual collections: one main image with three different supporting images for the relevant service family.
+- A simplified navigation structure covering domestic taxes, import/export, digital services, tax education, legal and policy, opportunities, research and publications, and institutional information.
+- Search, audience-based task discovery, topic cross-links, TIN route guidance and illustrative service checklists.
+- Direct links to authoritative government systems and source publications where available.
+- Responsive layouts, keyboard-aware navigation and reduced-motion support.
+- Route-level metadata, canonical URLs, structured data, robots rules and XML sitemap generation.
+
+## Architecture and boundaries
+
+```mermaid
+flowchart LR
+  V[Visitor browser] --> UI[React and Vite static frontend]
+  UI --> C[Local content registry and illustrative UI state]
+  UI --> O[Outbound link to official URA or MDA system]
+  O --> S[Authoritative government service]
+  UI -. no connection .-> DB[(No taxpayer database)]
+  UI -. no connection .-> API[No URA API or transaction backend]
+  UI -. no connection .-> PAY[No payment processor]
 ```
 
-The build generates `public/sitemap.xml`, builds the Vite application, then writes route-specific static HTML metadata (title, description, canonical, robots, Open Graph, Twitter and JSON-LD) for crawler and social-preview requests.
+The repository contains a static frontend only. There is no backend, account authentication, taxpayer database, live application status, identity verification, filing submission, payment processing, customs declaration or live URA/MDA API. Local examples and interactions are illustrative and do not create an official record.
 
-## Branch policy
+**Never enter a real TIN, NIN, password, one-time code, identity document, bank detail, payment-card detail or confidential taxpayer information into this concept.** Use verified official URA channels for real tasks.
 
-- `main`: reviewed and deployed baseline.
-- `perez`: active implementation branch; changes are reviewed and merged into `main`.
-- No new working branches should be created.
+## Legal and safety position
 
-## Search and content quality
+The interface deliberately uses independent concept branding and does not reproduce the URA logo, national coat of arms or an official government identity. It states its independent status and routes users to official channels for real transactions. No claim of URA approval, integration, procurement, adoption or endorsement is made.
 
-The public site is configured for indexing and provides a sitemap for 85 sitemap URLs (home, 83 topic pages, search, error and site-index routes). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
+Tax, customs and legal content must be checked against the latest legislation and official publications. This concept is not tax advice, legal advice, an official notice or a substitute for professional advice. Photo copyright licensing and any separate model, property, trademark or endorsement rights must be considered before commercial promotion or handover.
 
-The interface includes source-linked FY 2026/27 PAYE, VAT and rental-income guidance. Legal/tax policy owners must still approve the full text before public adoption; any content without an authoritative source is labelled for verification.
+The detailed controls, exclusions and pre-launch approval gates are recorded in [Legal and Safety Guardrails](docs/legal-and-safety-guardrails.md).
 
-## Brand and photography safeguards
+## Visual assets
 
-- The concept-only disclosure remains visible on every information route.
-- The official URA logo, Coat of Arms and National Flag are not reproduced as standalone brand assets without authentic approved artwork and written permission.
-- Image sources, credits and reuse status are listed in `docs/asset-register.md`. Public availability is not a commercial reuse licence.
-- Keep this concept clearly independent unless URA formally authorises a different status.
+The photo collections use Unsplash images under the Unsplash License, with source links and creator credits recorded in [the asset register](docs/asset-register.md). Photos are generic illustrative imagery and do not depict official URA premises, staff, systems or customers. The Unsplash copyright licence does not itself grant rights to trademarks, artwork or recognizable people shown in an image; check those separately before a commercial deployment.
+
+## Search visibility and creator attribution
+
+Page metadata and JSON-LD identify **Kweezi Perez Christopher** as the independent project creator and reference the public source repository. This improves clarity for search crawlers but cannot guarantee indexing, a knowledge panel or any particular Google ranking. Search engines control crawling, indexing and ranking. The project owner should verify the deployed domain in Google Search Console and keep a direct project entry and backlink on the creator portfolio.
 
 ## Documentation
 
-- `docs/decisions.md` — architectural and product decisions.
-- `docs/problems.md` — discovered issues and status.
-- `docs/backlog.md` — pre-launch dependencies.
-- `docs/qa.md` — acceptance and verification record.
-- `docs/content-register.md` — source and fact verification.
-- `docs/asset-register.md` — image sources, attribution and permissions.
-- `docs/performance-security.md` — performance and browser security boundaries.
-- `docs/seo-strategy.md` — indexing, metadata and content discoverability.
-- `docs/netlify-deployment.md` — hosting setup.
+- [Legal and Safety Guardrails](docs/legal-and-safety-guardrails.md) — IP, privacy, safety, data and approval boundaries.
+- [Legacy Navigation Coverage](docs/legacy-navigation-coverage.md) — observed public navigation families and concept route mapping.
+- [Service Delivery Proposal](docs/ura-service-delivery-proposal.md) — the proposed experience layer and integration concept.
+- [Audit Findings](docs/audit-findings.md) — implementation assessment and open release gates.
+- [Asset Register](docs/asset-register.md) — photo sources, credits and rights notes.
+- [Content Register](docs/content-register.md) — authoritative source references and verification status.
+- [Performance and Security](docs/performance-security.md) — client-side protections and production security gates.
+- [SEO Strategy](docs/seo-strategy.md) — creator identity, indexing and discoverability.
+- [QA and Acceptance](docs/qa.md) — test coverage and what remains unverified.
+
+---
+
+© Kweezi Perez Christopher. Independent demonstration project. URA and other referenced government names remain the property of their respective owners.
