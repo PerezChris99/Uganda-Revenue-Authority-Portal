@@ -725,3 +725,279 @@ html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; 
   .civic-home-nav > a, .civic-nav-menu summary { padding-inline: 9px; font-size: .68rem; }
   .civic-nav-band, .civic-nav-inner { min-height: 58px; }
 }
+
+
+/* Homepage editorial gallery repair.
+   The homepage now renders multiple images inside each card/row. Keep those
+   galleries in normal layout flow instead of inheriting the legacy single-image
+   absolute-position rules. These selectors live here because this stylesheet is
+   loaded last and owns the final responsive layout overrides. */
+
+/* Explore the service landscape: number, compact photo mosaic, readable copy, arrow. */
+.civic-pillar {
+  grid-template-columns: 34px minmax(104px, 132px) minmax(0, 1fr) 20px;
+  align-items: center;
+}
+
+.civic-pillar-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.35;
+  gap: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .08);
+}
+
+.civic-pillar-gallery > img {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.civic-pillar-gallery > span {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+  gap: 4px;
+}
+
+.civic-pillar-gallery > span img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* Published priorities: give the newly added gallery its own track. */
+.civic-insight-row {
+  grid-template-columns: 32px minmax(126px, 164px) minmax(0, 1fr) 20px;
+  align-items: center;
+  min-width: 0;
+}
+
+.civic-insight-row > span:first-child {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.civic-insight-row > .civic-insight-gallery {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 2.1;
+  gap: 4px;
+  overflow: hidden;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.civic-insight-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-row: 1;
+  object-fit: cover;
+}
+
+.civic-insight-row > div {
+  grid-column: 3;
+  min-width: 0;
+}
+
+.civic-insight-row > svg {
+  grid-column: 4;
+  justify-self: end;
+}
+
+/* Outreach and public mandate: one large image plus two supporting images.
+   The old .civic-outreach-image img / .civic-institution-image img rules position
+   every image absolutely; reset them for these multi-image gallery components. */
+.civic-outreach-image.civic-feature-gallery,
+.civic-institution-image.civic-feature-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .78fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: clamp(300px, 33vw, 440px);
+  min-height: 0;
+  max-height: 460px;
+  aspect-ratio: 1.5;
+  gap: 6px;
+}
+
+.civic-feature-gallery > img.civic-feature-gallery-main {
+  position: static;
+  inset: auto;
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.civic-feature-gallery > div {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.civic-feature-gallery > div > img {
+  position: static;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .civic-pillar-layout,
+  .civic-insight-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .civic-insight-row {
+    grid-template-columns: 28px minmax(112px, 150px) minmax(0, 1fr) 18px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 780px) {
+  .civic-pillar {
+    grid-template-columns: 26px minmax(84px, 104px) minmax(0, 1fr) 18px;
+    gap: 10px;
+    min-height: 88px;
+  }
+
+  .civic-pillar-gallery {
+    aspect-ratio: 1.2;
+    gap: 3px;
+  }
+
+  .civic-pillar-gallery > span {
+    gap: 3px;
+  }
+
+  .civic-insight-row {
+    grid-template-columns: 26px minmax(0, 1fr) 18px;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 9px 12px;
+  }
+
+  .civic-insight-row > span:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 3px;
+  }
+
+  .civic-insight-row > .civic-insight-gallery {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 320px);
+    aspect-ratio: 2.5;
+  }
+
+  .civic-insight-row > div {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 1px;
+  }
+
+  .civic-insight-row > svg {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 2px;
+  }
+
+  .civic-outreach-image.civic-feature-gallery,
+  .civic-institution-image.civic-feature-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr);
+    height: 330px;
+    max-height: none;
+    aspect-ratio: auto;
+    gap: 6px;
+  }
+
+  .civic-feature-gallery > img.civic-feature-gallery-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .civic-feature-gallery > div {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (max-width: 540px) {
+  .civic-pillar {
+    grid-template-columns: 25px minmax(78px, 92px) minmax(0, 1fr) 18px;
+    gap: 8px;
+    min-height: 82px;
+  }
+
+  .civic-pillar-copy strong {
+    font-size: .96rem;
+  }
+
+  .civic-pillar-copy small {
+    font-size: .65rem;
+  }
+
+  .civic-insight-row {
+    gap: 8px 10px;
+    padding-block: 16px;
+  }
+
+  .civic-insight-row > .civic-insight-gallery {
+    width: min(100%, 280px);
+    aspect-ratio: 2.6;
+    gap: 3px;
+  }
+
+  .civic-outreach-image.civic-feature-gallery,
+  .civic-institution-image.civic-feature-gallery {
+    height: 285px;
+    grid-template-rows: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .civic-feature-gallery > div {
+    gap: 5px;
+  }
+}
