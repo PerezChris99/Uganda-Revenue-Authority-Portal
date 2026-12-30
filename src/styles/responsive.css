@@ -1,0 +1,246 @@
+/*
+ * Mobile-first responsive guardrails.
+ * This file is imported last so older component and breakpoint rules cannot
+ * hide the navigation dock or reintroduce viewport overflow.
+ */
+
+:root {
+  --civic-mobile-dock-height: 72px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body {
+  min-width: 320px;
+}
+
+#root,
+main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+main {
+  width: 100%;
+  overflow-x: clip;
+}
+
+img,
+picture,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+@supports not (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Touch and compact viewports use a persistent top header and bottom dock. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  body {
+    padding-bottom: calc(var(--civic-mobile-dock-height) + env(safe-area-inset-bottom));
+  }
+
+  .site-header.civic-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 150;
+    isolation: isolate;
+    background: rgba(255, 255, 255, .97);
+  }
+
+  .civic-header-top {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: calc(100% - 28px);
+    max-width: 100%;
+    min-width: 0;
+    min-height: 68px;
+  }
+
+  .civic-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .civic-brand-copy {
+    min-width: 0;
+  }
+
+  .civic-brand-copy strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .civic-brand-copy small {
+    display: block;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .civic-header-tools {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .civic-nav-band {
+    display: none !important;
+  }
+
+  .civic-mobile-dock {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    max-width: 100%;
+    min-height: calc(var(--civic-mobile-dock-height) + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    z-index: 160 !important;
+  }
+
+  .civic-dock-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    gap: 3px;
+    padding-inline: 1px;
+  }
+
+  .civic-dock-item svg {
+    flex: none;
+    width: 19px;
+    height: 19px;
+  }
+
+  .civic-dock-item span {
+    max-width: 100%;
+    font-size: clamp(.52rem, 1.9vw, .62rem);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .civic-mobile-sheet {
+    max-width: calc(100% - 16px);
+    max-height: min(76dvh, calc(100dvh - 112px - env(safe-area-inset-bottom)));
+  }
+
+  .civic-page-content,
+  .civic-page-hero,
+  .search-page,
+  .system-page,
+  .not-found {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .civic-page-content .topic-grid,
+  .civic-home-systems .official-systems-grid,
+  .civic-service-grid,
+  .civic-pillar-grid {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .civic-header-top {
+    width: calc(100% - 24px);
+    min-height: 64px;
+    gap: 7px;
+  }
+
+  .civic-brand {
+    gap: 8px;
+  }
+
+  .civic-brand-mark {
+    flex: none;
+    width: 35px;
+    height: 35px;
+  }
+
+  .civic-brand-copy strong {
+    max-width: 145px;
+    font-size: .78rem;
+  }
+
+  .civic-brand-copy small {
+    font-size: .46rem;
+    letter-spacing: .08em;
+  }
+
+  .civic-header-tools {
+    gap: 6px;
+  }
+
+  .language-switcher {
+    gap: 3px;
+  }
+
+  .language-switcher select {
+    max-width: 62px;
+    padding-inline: 0;
+  }
+
+  .page-content.wrap.civic-page-content,
+  .page-hero.wrap.civic-page-hero,
+  .search-page.wrap,
+  .system-page.wrap,
+  .not-found.wrap {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+
+  .civic-mobile-sheet {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: calc(100% - 16px);
+  }
+}
+
+@media (max-width: 360px) {
+  .civic-brand-copy strong {
+    max-width: 126px;
+  }
+
+  .civic-brand-copy small {
+    letter-spacing: .05em;
+  }
+
+  .civic-dock-item span {
+    font-size: .5rem;
+  }
+}
