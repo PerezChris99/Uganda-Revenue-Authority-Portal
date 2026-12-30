@@ -9,7 +9,7 @@ The current branch contains the photo-led civic concept, responsive mobile navig
 - Route metadata is generated from the registered content data: page title, description, keywords, canonical URL, Open Graph, Twitter and JSON-LD.
 - The independent author is identified as Perez and linked to https://kweeziperez.com/.
 - Robots.txt allows public content crawling and excludes search-result and error routes.
-- The sitemap is generated at build time from 83 content pages plus the home and site-index routes.
+- The sitemap is generated at build time for 85 public URLs (home, 83 topic pages and the site index); static HTML is written for 87 routes including search and error pages.
 - The README describes the live project and the two-branch workflow.
 - All 83 registered pages receive an image selected by subject area; customs, border scanning and EFRIS now have distinct imagery.
 - Homepage parallax and the piggy-bank back-to-top control are added with reduced-motion support.
