@@ -128,7 +128,7 @@ export default function InformationPage() {
             <TopicPhoto visual={getTopicVisual(pathname)} />
       <div className="page-content wrap civic-page-content">
         {(pathname === '/services/nin-as-tin' || pathname === '/services/tin' || pathname === '/services/tin/individual') && <NinErnTransitionNotice />}
-        {(pathname === '/services/tin' || pathname === '/services/group-tin') && <TinRouteSelector />}
+        {(pathname === '/services/tin' || pathname === '/services/group-tin') && <TinRouteSelector initialSelection={pathname === '/services/group-tin' ? 'group' : 'individualNin'} />}
         {page.points?.length > 0 && (
           <JourneyDiagram
             title={'Key checkpoints for ' + page.title.toLocaleLowerCase()}
