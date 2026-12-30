@@ -1,6 +1,6 @@
 # Visual asset register
 
-The concept uses source-attributed photography and public-service graphics rather than synthetic government scenes. Images remain embedded from their publishers and are not re-hosted here. Each route in the 67-page content registry resolves to a relevant image subject; customs import/export routes use freight imagery, border-control routes use scanner imagery, and EFRIS/VAT pages use a fiscalised-receipt explainer.
+The concept uses source-attributed photography and public-service graphics rather than synthetic government scenes. Images remain embedded from their publishers and are not re-hosted here. Each route in the 83-page content registry resolves to a relevant image subject; customs import/export routes use freight imagery, border-control routes use scanner imagery, and EFRIS/VAT pages use a fiscalised-receipt explainer.
 
 | Use | Asset / source | Credit | Rights status |
 |---|---|---|---|
