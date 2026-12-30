@@ -19,7 +19,7 @@
 | Visual asset metadata | Implemented | Node tests check secure URLs, credit labels, alt text and topic mapping. |
 | Route-to-image coverage | Implemented | Node test iterates every page in the 83-route content registry. |
 | SEO metadata | Implemented | Playwright assertions added for page title, robots, canonical, Open Graph and JSON-LD. |
-| Sitemap generation | Implemented | Build script generates 86 canonical URLs from the content registry. |
+| Sitemap generation | Implemented | Build script generates 85 public sitemap URLs from the content registry. |
 | Modern dropdown navigation | Implemented | E2E coverage verifies full-width navigation, single-open dropdown, keyboard Escape and 1,600px canvas use. |
 | Unit checks | Pending PR preview build | Netlify runs `npm run check` before production build. |
 | Production Vite build | Pending PR preview build | Must pass after this change set. |
