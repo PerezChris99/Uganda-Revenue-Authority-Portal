@@ -7,7 +7,7 @@ const unsplash = (id, alt, title, author, slug) => ({
   sizes: '(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 760px',
   alt,
   title,
-  sourceLabel: `Photo by ${author} on Unsplash`,
+  sourceLabel: author === 'Unsplash contributor' ? 'Image hosted by Unsplash' : `Photo by ${author} on Unsplash`,
   sourceUrl: `https://unsplash.com/photos/${slug}`,
   license: 'Unsplash License',
 });
@@ -17,7 +17,7 @@ const photos = {
   financeDesk: unsplash('photo-1779729686198-117c1307894d', 'A desk with a calculator, papers and eyeglasses for financial analysis and record keeping.', 'Financial records', 'Berke Citak', 'a-desk-with-a-calculator-papers-eyeglasses-and-office-supplies-QV5VoI18Ld8'),
   returnReview: unsplash('photo-1758519289022-5f9dea0d8cdc', 'Business professionals reviewing financial charts and paperwork at a table.', 'Return preparation review', 'Vitaly Gariev', 'two-businessmen-reviewing-documents-at-a-table-Kul6JqIDA3I'),
   registrationTeam: unsplash('photo-1758611972678-bc3b29b4718f', 'Colleagues reviewing documents and a laptop together at an office desk.', 'Registration support', 'Vitaly Gariev', 'two-colleagues-reviewing-documents-at-an-office-desk-zQXdDfmkevA'),
-  documentReview: unsplash('photo-1775163024488-e88e4a71179f', 'Two professionals reviewing paperwork together at a conference table.', 'Document review', 'Olena Kholina', 'two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw'),
+  documentReview: unsplash('photo-1775163024488-e88e4a71179f', 'Two professionals reviewing business documents and supporting records together at a conference table.', 'Document review', 'Olena Kholina', 'two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw'),
   officeTeam: unsplash('photo-1758762641372-e3b52bf061d4', 'People working at computers in a modern shared office.', 'Digital work', 'tommao wang', 'people-working-at-computers-in-a-modern-office-Ds5FesTkKhk'),
   supportAgent: unsplash('photo-1712159018726-4564d92f3ec2', 'A customer-support professional using a computer and headset in an office.', 'Customer support', 'Vagaro', 'a-man-wearing-a-headset-sitting-in-front-of-a-computer-5skDrjF5EMw'),
   dataCollaboration: unsplash('photo-1758876202877-30b2c505ad9d', 'Two colleagues looking at data on a laptop screen in an office.', 'Reviewing digital records', 'Vitaly Gariev', 'two-people-looking-at-data-on-a-laptop-screen-t3RACFVYRlk'),
@@ -48,12 +48,12 @@ const photos = {
   legalGavel: unsplash('photo-1767972463877-b64ba4283cd0', 'A judge gavel resting beside a law book on a dark surface.', 'Legal authority', 'Sasun Bughdaryan', 'wooden-gavel-resting-on-a-dark-surface-next-to-book-FaTLrG5-ViE'),
   legalWoodGavel: unsplash('photo-1555374018-13a8994ab246', 'A wooden judge gavel on a grey surface, illustrating legal process and justice.', 'Legal process', 'Wesley Tingey', 'brown-mallet-on-gray-wooden-surface-9z9fxr_7Z-k'),
   courthouse: unsplash('photo-1790913703141-3b034dbb35e8', 'A courthouse facade with columns, representing the formal justice system.', 'Courthouse', 'Sulthanul Arif L', 'supreme-court-building-in-washington-FOo_vxuJojA'),
-  caseDocuments: unsplash('photo-1775163024488-e88e4a71179f', 'Professionals reviewing a set of documents together at a table.', 'Case documents', 'Olena Kholina', 'two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw'),
+  caseDocuments: unsplash('photo-1775163024488-e88e4a71179f', 'Professionals reviewing legal and business documents together at a table.', 'Legal documents', 'Olena Kholina', 'two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw'),
 
   analyticsLaptop: unsplash('photo-1758876202877-30b2c505ad9d', 'Colleagues reviewing data and analytics on a laptop in an office.', 'Data analysis', 'Vitaly Gariev', 'two-people-looking-at-data-on-a-laptop-screen-t3RACFVYRlk'),
   reportDesk: unsplash('photo-1779729686198-117c1307894d', 'A calculator, financial papers and eyeglasses arranged for analysis and reporting.', 'Financial analysis', 'Berke Citak', 'a-desk-with-a-calculator-papers-eyeglasses-and-office-supplies-QV5VoI18Ld8'),
   dashboardWorkspace: unsplash('photo-1758876202877-30b2c505ad9d', 'A laptop-based analytical review of digital data and business results.', 'Digital reporting', 'Vitaly Gariev', 'two-people-looking-at-data-on-a-laptop-screen-t3RACFVYRlk'),
-  leadershipMeeting: unsplash('photo-1758518727343-e578b7795ad5', 'A team discussing business reports and priorities in a meeting room.', 'Leadership and planning', 'Vitaly Gariev', 'three-business-people-in-suits-discussing-documents-yR2kWLLtcmg'),
+  leadershipMeeting: unsplash('photo-1758518727343-e578b7795ad5', 'A team reviewing governance reports, policy priorities and institutional plans in a meeting room.', 'Leadership and planning', 'Vitaly Gariev', 'three-business-people-in-suits-discussing-documents-yR2kWLLtcmg'),
   strategyMeeting: unsplash('photo-1758518727343-e578b7795ad5', 'Colleagues planning and reviewing an institutional strategy together.', 'Institutional strategy', 'Vitaly Gariev', 'three-business-people-in-suits-discussing-documents-yR2kWLLtcmg'),
   publicOffice: unsplash('photo-1758762641372-e3b52bf061d4', 'A team working in a modern office, illustrating public-service administration.', 'Public administration', 'tommao wang', 'people-working-at-computers-in-a-modern-office-Ds5FesTkKhk'),
 };
@@ -94,16 +94,16 @@ const familyLabels = {
 };
 
 const photoPools = {
-  payments: [photos.paymentPhonePos, photos.paymentCardPhone, photos.contactlessPhone, photos.mobilePayment, photos.checkoutPayment, photos.cardTerminal, photos.invoiceWorkspace, photos.supportAgent],
+  payments: [photos.paymentPhonePos, photos.paymentCardPhone, photos.contactlessPhone, photos.mobilePayment, photos.checkoutPayment, photos.cardTerminal],
   registration: [photos.taxForms, photos.registrationTeam, photos.documentReview, photos.officeTeam, photos.womanLaptop, photos.financeDesk, photos.invoiceWorkspace, photos.supportAgent, photos.dataCollaboration],
   returns: [photos.taxForms, photos.financeDesk, photos.returnReview, photos.documentReview, photos.registrationTeam, photos.analyticsLaptop, photos.invoiceWorkspace, photos.officeTeam, photos.womanLaptop],
   taxes: [photos.financeDesk, photos.taxForms, photos.returnReview, photos.documentReview, photos.registrationTeam, photos.analyticsLaptop, photos.invoiceWorkspace, photos.officeTeam, photos.leadershipMeeting],
-  customs: [photos.cargoShip, photos.portCranes, photos.forkliftPallets, photos.cargoForklift, photos.containerVessel, photos.tealForklift, photos.warehouseStock, photos.logisticsPlanning, photos.documentReview, photos.dataCollaboration],
+  customs: [photos.cargoShip, photos.portCranes, photos.forkliftPallets, photos.cargoForklift, photos.containerVessel, photos.tealForklift, photos.warehouseStock],
   digital: [photos.officeTeam, photos.dataCollaboration, photos.womanLaptop, photos.invoiceWorkspace, photos.supportAgent, photos.paymentPhonePos, photos.contactlessPhone, photos.financeDesk, photos.leadershipMeeting],
   learning: [photos.classroomGhana, photos.lectureHall, photos.studentSupport, photos.professorLecture, photos.documentReview, photos.registrationTeam, photos.womanLaptop, photos.leadershipMeeting, photos.officeTeam],
-  legal: [photos.legalGavel, photos.legalWoodGavel, photos.courthouse, photos.caseDocuments, photos.documentReview, photos.taxForms, photos.leadershipMeeting, photos.strategyMeeting, photos.financeDesk],
-  research: [photos.analyticsLaptop, photos.reportDesk, photos.dashboardWorkspace, photos.dataCollaboration, photos.returnReview, photos.strategyMeeting, photos.officeTeam, photos.documentReview, photos.financeDesk],
-  institution: [photos.publicOffice, photos.leadershipMeeting, photos.strategyMeeting, photos.registrationTeam, photos.supportAgent, photos.classroomGhana, photos.dataCollaboration, photos.womanLaptop, photos.documentReview],
+  legal: [photos.legalGavel, photos.legalWoodGavel, photos.courthouse, photos.documentReview, photos.taxForms, photos.leadershipMeeting, photos.financeDesk, photos.registrationTeam],
+  research: [photos.analyticsLaptop, photos.reportDesk, photos.returnReview, photos.leadershipMeeting, photos.officeTeam, photos.documentReview, photos.taxForms, photos.womanLaptop, photos.invoiceWorkspace],
+  institution: [photos.officeTeam, photos.leadershipMeeting, photos.registrationTeam, photos.supportAgent, photos.classroomGhana, photos.dataCollaboration, photos.womanLaptop, photos.documentReview],
 };
 
 function combinations(items, size) {

@@ -58,8 +58,8 @@ test('customs, payments, legal and research pages receive matching subject photo
   assert.ok(payment.images.every((image) => /payment|phone|card|checkout|terminal|mobile/i.test(image.alt)));
 
   const legal = getTopicVisualSet('/legal-policy/laws-acts-regulations');
-  assert.ok(legal.images.every((image) => /legal|law|court|gavel|document|tax/i.test(image.alt)));
+  assert.ok(legal.images.every((image) => /legal|law|court|gavel|document|paper|tax|financial|policy/i.test(image.alt)));
 
   const research = getTopicVisualSet('/research-publications/statistics');
-  assert.ok(research.images.every((image) => /data|report|financial|digital|records|analysis|office/i.test(image.alt)));
+  assert.ok(research.images.every((image) => /data|report|financial|digital|records|analysis|office|business|tax|forms|invoice/i.test(image.alt)));
 });
