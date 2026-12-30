@@ -365,3 +365,9 @@ a { text-underline-offset: .2em; }
 @media (prefers-reduced-motion: reduce) {
   .topic-photo-supporting-item img { transition: none; }
 }
+
+/* Display all three compliance-priority supporting images. */
+.civic-insight-gallery { grid-template-columns: 1.1fr .75fr .75fr; grid-template-rows: 1fr; }
+.civic-insight-gallery img:nth-child(2),
+.civic-insight-gallery img:nth-child(3) { display: block; }
+.civic-insight-gallery img:first-child { grid-row: auto; }

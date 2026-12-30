@@ -46,8 +46,10 @@ test('topic page shows a relevant editorial image', async ({ page }) => {
   await page.goto('/customs/import');
   const photo = page.locator('.topic-photo img');
   await expect(photo).toBeVisible();
-  await expect(photo.first()).toHaveAttribute('alt', /cargo ships|shipping containers/i);
+  await expect(photo.first()).toHaveAttribute('alt', /cargo|port|freight|forklift|warehouse|container/i);
   await expect(photo).toHaveCount(4);
+  const sources = await photo.evaluateAll((images) => images.map((image) => new URL(image.currentSrc || image.src).pathname));
+  expect(new Set(sources).size).toBe(4);
 });
 
 test('mobile bottom dock opens a keyboard-accessible navigation sheet', async ({ page }) => {
@@ -110,7 +112,11 @@ test('search results are excluded from indexing', async ({ page }) => {
 
 test('footer credits the portfolio creator', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('contentinfo').getByRole('link', { name: /Built by Perez.*kweeziperez.com/i })).toHaveAttribute('href', 'https://kweeziperez.com/');
+  const creatorLink = page.getByRole('contentinfo').getByRole('link', { name: /Built by Perez/i });
+  await expect(creatorLink).toHaveAttribute('href', 'https://kweeziperez.com/');
+  await expect(creatorLink).toHaveAttribute('target', '_blank');
+  await expect(creatorLink).toHaveText('Built by Perez');
+  await expect(creatorLink).not.toContainText('kweeziperez.com');
   await expect(page.locator('.civic-footer-links')).toContainText('Cookies');
 });
 
@@ -205,4 +211,42 @@ test('full creator identity is present in structured metadata', async ({ page })
   const data = await page.locator('#page-structured-data').textContent();
   expect(data).toContain('Kweezi Perez Christopher');
   expect(data).toContain('https://github.com/PerezChris99');
+});
+test('homepage image-led categories include supporting photos', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.civic-service-card .civic-service-image-grid img')).toHaveCount(12);
+  await expect(page.locator('.civic-pillar-gallery img')).toHaveCount(9);
+  await expect(page.locator('.civic-outreach-image img')).toHaveCount(3);
+  await expect(page.locator('.civic-institution-image img')).toHaveCount(3);
+  await expect(page.locator('.civic-insight-gallery img')).toHaveCount(12);
+});
+
+test('navigation subpages use four different images per page', async ({ page }) => {
+  const routes = [
+    '/services/tin/individual',
+    '/services/tin/non-individual',
+    '/services/group-tin',
+    '/services/file',
+    '/services/pay',
+    '/taxes/vat',
+    '/taxes/paye',
+    '/taxes/rental',
+    '/customs/import',
+    '/customs/export',
+    '/customs/warehousing',
+    '/digital/efris',
+    '/digital/askura',
+    '/learn/publications',
+    '/legal-policy/laws-acts-regulations',
+    '/legal-policy/case-summary-reports',
+    '/research-publications/statistics',
+    '/research-publications/revenue-performance',
+  ];
+  for (const route of routes) {
+    await page.goto(route);
+    const photos = page.locator('.topic-photo-gallery img');
+    await expect(photos, route + ' should show four topic photos').toHaveCount(4);
+    const ids = await photos.evaluateAll((items) => items.map((image) => new URL(image.src).pathname));
+    expect(new Set(ids).size, route + ' should not repeat a photo inside the gallery').toBe(4);
+  }
 });

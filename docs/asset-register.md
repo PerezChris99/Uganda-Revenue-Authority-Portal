@@ -51,3 +51,31 @@ The Unsplash License is published at https://unsplash.com/license. It permits br
 - Recheck each source page and licence if an image is replaced.
 - If a controlled deployment is required, obtain rights-cleared assets and serve optimized copies from an approved first-party or CDN asset store.
 - Do not suggest the images show actual URA offices, operations, staff or customers.
+
+## Expanded route-gallery assets
+
+The December 2026 route-gallery expansion added distinct imagery for online payments, classroom learning, legal/policy topics, cargo handling, financial records and digital research. The current source map is maintained in `src/data/visuals.js`; each route receives one main photograph and three additional photographs. Source-page URLs below are the image references retained by the implementation.
+
+| Subject | Photographer / source | Source page | Copyright licence |
+|---|---|---|---|
+| Tax forms and calculator | Kelly Sikkema | https://unsplash.com/photos/tax-forms-and-calculator-on-a-desk-QDwagaLNco4 | Unsplash License |
+| Financial records and calculator | Berke Citak | https://unsplash.com/photos/a-desk-with-a-calculator-papers-eyeglasses-and-office-supplies-QV5VoI18Ld8 | Unsplash License |
+| Smartphone beside payment terminal | Vagaro | https://unsplash.com/photos/a-man-holding-a-smart-phone-next-to-a-computer-monitor-PRyjEbXjHcg | Unsplash License |
+| Card and mobile phone | SumUp | https://unsplash.com/photos/a-hand-holding-a-credit-card-next-to-a-cell-phone-PP78vZxCWI0 | Unsplash License |
+| Contactless phone payment | SumUp | https://unsplash.com/photos/a-phone-is-used-for-contactless-payment-JSk0OT2Klac | Unsplash License |
+| Mobile transaction | SumUp | https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-YY3vVdjyx14 | Unsplash License |
+| Retail checkout payment | Blake Wisz | https://unsplash.com/photos/woman-paying-at-salon-checkout-counter-tE6th1h6Bfk | Unsplash License |
+| Payment terminal and card | Unsplash photo page | https://unsplash.com/photos/payment-terminal-with-credit-card-3Phmpk7hiM4 | Unsplash License |
+| Freight forklift and container handling | Solømen | https://unsplash.com/photos/forklift-moving-shipping-containers-at-a-port-EoS4ZFRJCJ4 | Unsplash License |
+| Container vessel | Julia Taubitz | https://unsplash.com/photos/a-large-container-ship-docked-at-a-busy-port-zKc_q0C8wGc | Unsplash License |
+| Forklift and shipping containers | Erica Nicole | https://unsplash.com/photos/a-teal-forklift-parked-in-front-of-shipping-containers-ndruV8kSOfQ | Unsplash License |
+| Classroom in Accra | David Geneugelijk | https://unsplash.com/photos/a-teacher-instructs-students-in-a-classroom-CXa6E3krENE | Unsplash License |
+| Students in lecture hall | Vitaly Gariev | https://unsplash.com/photos/students-listening-attentively-in-a-lecture-hall-YQ1XVkArUck | Unsplash License |
+| Individual learning support | shraga kopstein | https://unsplash.com/photos/a-woman-is-holding-a-pencil-and-looking-at-a-book-iaJ6xi44LTU | Unsplash License |
+| Professor lecturing | Vitaly Gariev | https://unsplash.com/photos/professor-lecturing-to-students-in-a-lecture-hall-LscaHTQsmIY | Unsplash License |
+| Judge gavel and law book | Sasun Bughdaryan | https://unsplash.com/photos/wooden-gavel-resting-on-a-dark-surface-next-to-book-FaTLrG5-ViE | Unsplash License |
+| Wooden judge gavel | Wesley Tingey | https://unsplash.com/photos/brown-mallet-on-gray-wooden-surface-9z9fxr_7Z-k | Unsplash License |
+| Courthouse facade | Sulthanul Arif L | https://unsplash.com/photos/supreme-court-building-in-washington-FOo_vxuJojA | Unsplash License |
+| Online invoicing workspace | SumUp | https://unsplash.com/photos/a-person-sitting-at-a-desk-using-a-laptop-computer-ru18KXzFA4E | Unsplash License |
+
+The imagery is illustrative and does not represent actual URA processes, buildings, staff or service counters. Review the underlying Unsplash source pages and any model/property/trademark rights before commercial use.

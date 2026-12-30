@@ -43,7 +43,7 @@ export default function SiteFooter() {
       <div className="wrap civic-footer-bottom">
         <span>© {new Date().getFullYear()} · Independent concept for evaluation</span>
         <span>Patriotism · Integrity · Professionalism</span>
-        <a className="civic-built-by" href="https://kweeziperez.com/" target="_blank" rel="noreferrer noopener">Built by Perez — kweeziperez.com <ArrowUpRight size={13} aria-hidden="true" /></a>
+        <a className="civic-built-by" href="https://kweeziperez.com/" target="_blank" rel="noopener noreferrer" aria-label="Built by Perez — open creator website in a new tab">Built by Perez <ArrowUpRight size={13} aria-hidden="true" /></a>
         <Link to="/">Home ↑</Link>
       </div>
     </footer>

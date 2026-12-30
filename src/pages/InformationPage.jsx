@@ -11,7 +11,7 @@ import ServiceArchitectureDiagram from '../components/ServiceArchitectureDiagram
 import TinRouteSelector from '../components/TinRouteSelector.jsx';
 import VatCalculator from '../components/VatCalculator.jsx';
 import { officialContactDetails } from '../data/fixtures.js';
-import { getTopicVisual } from '../data/visuals.js';
+import { getTopicVisualSet } from '../data/visuals.js';
 import { mockAdapter } from '../data/mockAdapter.js';
 
 function relatedTopicPath(section, currentPath) {
@@ -125,7 +125,7 @@ export default function InformationPage() {
           <span>Key steps and related topics</span>
         </div>
       </section>
-            <TopicPhoto visual={getTopicVisual(pathname)} />
+            <TopicPhoto visualSet={getTopicVisualSet(pathname, page.title)} />
       <div className="page-content wrap civic-page-content">
         {(pathname === '/services/nin-as-tin' || pathname === '/services/tin' || pathname === '/services/tin/individual') && <NinErnTransitionNotice />}
         {(pathname === '/services/tin' || pathname === '/services/group-tin') && <TinRouteSelector key={pathname} initialSelection={pathname === '/services/group-tin' ? 'group' : 'individualNin'} />}
@@ -155,10 +155,14 @@ export default function InformationPage() {
             <SectionHeading eyebrow="RELATED SUBJECTS" title="Explore connected topics" description="Move to the related service, tax or customs subject that applies to your situation." />
             <div className="topic-grid">{page.sections.map((section, index) => {
               const relatedPath = relatedTopicPath(section, pathname);
-              const relatedVisual = getTopicVisual(relatedPath);
+              const relatedVisualSet = getTopicVisualSet(relatedPath, section);
+              const [relatedMain, ...relatedSupport] = relatedVisualSet.images;
               return (
                 <Link to={relatedPath} className="topic-tile civic-topic-tile" key={section}>
-                  <img className="civic-topic-tile-image" src={relatedVisual.src} srcSet={relatedVisual.srcSet} sizes="(max-width: 780px) 50vw, 320px" width="640" height="420" alt="" loading="lazy" decoding="async" />
+                  <span className="civic-topic-tile-gallery" aria-hidden="true">
+                    <img className="civic-topic-tile-image" src={relatedMain.src} srcSet={relatedMain.srcSet} sizes="(max-width: 780px) 70vw, 250px" width="640" height="420" alt="" loading="lazy" decoding="async" />
+                    <span>{relatedSupport.slice(0, 2).map((visual) => <img key={visual.id} src={visual.src} srcSet={visual.srcSet} sizes="(max-width: 780px) 25vw, 110px" width="320" height="210" alt="" loading="lazy" decoding="async" />)}</span>
+                  </span>
                   <span>{String(index + 1).padStart(2, '0')}</span><h3>{section}</h3>
                   <p>Open the relevant overview and check the current official procedure.</p>
                   <ArrowUpRight size={17} aria-hidden="true" />
