@@ -50,11 +50,12 @@ export const contentPages = [
     'Follow the current URA procedure for lodging and tracking a refund claim.',
     'Do not share bank details or taxpayer credentials with this demonstration.',
   ], { path: '/services/refunds', keywords: ['refund', 'claim', 'repayment'] }),
-  createPage('Objections and appeals', 'TAXPAYER SERVICES', 'Understand the difference between an objection to a tax decision and a later appeal.', [
-    'Read the decision notice and identify the applicable review or objection process.',
-    'The supplied project brief refers to a 45-day objection period and the Tax Appeals Tribunal Act, Cap. 345. Confirm the current deadline and law before relying on this information.',
-    'Keep copies of the decision, grounds and supporting evidence. Obtain professional advice where necessary.',
-  ], { path: '/services/objections', keywords: ['objection', 'appeal', 'tribunal', '45 days'], caution: 'Deadline and statutory references are brief-supplied and unverified. Confirm the current law and exact time limit with URA or a qualified professional.' }),
+  createPage('Objections and appeals', 'TAXPAYER SERVICES', 'Understand the routes for challenging a tax decision and why the applicable notice, legal deadline and appeal forum matter.', [
+    'Read the assessment or decision notice and identify its date, tax type, amount and legal basis.',
+    'The time limit and procedure depend on the applicable law and the kind of decision. Do not rely on an old summary or assume a single objection period applies to every case.',
+    'Gather the return, assessments, correspondence and supporting records, and seek qualified advice where a deadline or amount is disputed.',
+    'Submit through the official URA process and retain the acknowledgement. Further appeal routes may involve the Tax Appeals Tribunal.',
+  ], { path: '/services/objections', keywords: ['objection', 'appeal', 'dispute', 'assessment', 'Tax Appeals Tribunal'], sections: ['Tax refunds', 'Voluntary disclosure', 'Contact URA'], officialUrl: 'https://ura.go.ug/', sourceLabel: 'URA · Taxpayer dispute guidance' }),
   createPage('Tax agents and representatives', 'TAXPAYER SERVICES', 'Information for taxpayers who appoint a tax agent or authorised representative.', [
     'Confirm the agent is properly registered or authorised under the current requirements.',
     'Agree the scope of authority and keep control of your own account credentials.',
@@ -118,7 +119,7 @@ export const contentPages = [
     'Do not rely on a general summary where product-specific law or amendments apply.',
   ], { path: '/taxes/excise', keywords: ['excise', 'goods', 'duty'] }),
   createPage('Illustrative tax calculators', 'TOOLS', 'Simple demonstration calculations that explain tax arithmetic without assessing a real taxpayer.', [
-    'The VAT calculator below uses an illustrative 18% rate from the supplied project brief.',
+    'The VAT calculator uses the published FY 2026/27 standard rate of 18% as its starting example. The user must still identify whether a supply is standard-rated, zero-rated or exempt.',
     'No taxpayer data is stored or transmitted. Calculations run locally in your browser.',
     'Always confirm the applicable rate, tax treatment and rounding rules with current official guidance.',
   ], { path: '/taxes/calculators', keywords: ['calculator', 'VAT', 'estimate'], calculator: true, caution: 'Illustrative only. This calculator is not an official URA tool and is not tax advice.' }),
