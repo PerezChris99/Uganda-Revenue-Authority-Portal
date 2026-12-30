@@ -30,6 +30,19 @@
 | Image permissions | Unsplash copyright licence recorded; model/property/trademark rights remain to be reviewed where relevant |
 | Official URA logo / endorsement | Not used or claimed |
 
+## Mobile-first navigation and viewport regression coverage
+
+| Check | Expected coverage | Status |
+|---|---|---|
+| Persistent bottom dock | Visible at initial page load; fixed to viewport edges; full viewport width; remains pinned after scrolling. | Playwright assertions added; execution pending. |
+| Responsive width matrix | 320, 360, 390, 430, 540, 768, 844 and 900 CSS px. | Playwright assertions added; execution pending. |
+| Route-wide horizontal overflow | Home, services, VAT, customs/import, digital/EFRIS, about and search at 390 CSS px. | Playwright assertions added; execution pending. |
+| No sideways panning | Document/body width does not exceed viewport and horizontal scroll does not move the page. | Playwright assertions added; execution pending. |
+| CSS/metadata invariants | Final stylesheet import order, visible/fixed dock rules, safe-area inset and `viewport-fit=cover`. | Node regression test added to `npm run check`; execution pending. |
+| Production build | Netlify production deployment for the mobile fix. | Netlify reported deployment ready on 30 December 2026. |
+
+See [Mobile-first responsiveness implementation record](mobile-responsiveness.md) and P-017 in `docs/problems.md` for the root cause, code changes and exact acceptance criteria.
+
 ## Explicit release limitations
 
 - Netlify build must pass for the new commit before production readiness is claimed.

@@ -19,6 +19,8 @@ The repository is a static independent frontend concept for clearer discovery of
 - The route metadata identifies the creator as Kweezi Perez Christopher and links to the public portfolio and source repository.
 - Public page metadata and sitemap are generated from the content registry.
 
+- Mobile-first responsive guardrails now keep the mobile header sticky and the bottom dock fixed/visible, constrain root/main widths, prevent horizontal panning and account for device safe areas. The issue and implementation are documented as P-017 in `docs/problems.md` and `docs/mobile-responsiveness.md`.
+
 ## Verification boundaries
 
 The codebase adds automated tests for complete image sets, distinct gallery images, route coverage and navigation destinations. These checks must pass in the PR build before merge. Playwright execution, Lighthouse/Core Web Vitals, WCAG 2.2 AA certification, real-device testing, security assessment and Search Console verification remain separate tasks.

@@ -54,20 +54,59 @@ The prototype's photographs remain illustrative, not official URA photography. T
 
 | ID | Severity | Finding | Status |
 |---|---|---|---|
-| P-017 | P1 | On narrow screens the mobile navigation could be obscured or appear inconsistent, and some pages could extend beyond the viewport, exposing horizontal panning. The prior checks only verified that the dock existed on the homepage; they did not verify its fixed geometry after scrolling or across internal routes. | Resolved in code: introduced a final responsive stylesheet loaded after legacy layout rules, pinned the mobile dock to the viewport from first paint, retained the top header in a sticky position, added safe-area spacing and root-level horizontal overflow containment, and expanded Playwright coverage across screen widths and representative routes. |
+| P-017 | P1 | On mobile, the bottom navigation could appear delayed or inconsistent, the top header did not remain pinned, and some layouts extended beyond the physical viewport so the user could pan horizontally to reveal off-screen content. The old responsive checks confirmed only that the dock was present on the home page; they did not prove its initial visibility, viewport geometry, scroll persistence or route-wide overflow behavior. | Resolved in code and published to production on 30 December 2026. A dedicated mobile-first override stylesheet now owns the final cascade, and regression coverage has been added. Browser execution and physical-device verification remain pending. |
 
-**Correction**
+### User-visible symptoms
 
-- `src/styles/responsive.css` is the final stylesheet in the application import order. It establishes the viewport width constraints and mobile navigation behavior after the older component and breakpoint rules have been applied.
-- The mobile dock is explicitly fixed to the left, right and bottom viewport edges, has no entry animation or hidden initial state, and accounts for the device safe-area inset.
-- The mobile header remains sticky rather than reverting to normal document flow.
-- The document root and main content clip horizontal overflow, with a fallback for browsers that do not support `overflow-x: clip`.
-- The viewport declaration opts into safe-area layout using `viewport-fit=cover`.
+- The bottom navigation dock was not reliably visible as soon as the page opened; its entrance animation began with reduced opacity and a downward translation.
+- The top header scrolled away on narrow screens instead of remaining available.
+- The page could be wider than the device viewport, producing horizontal panning and making the navigation/content appear staggered or off-centre.
+- Existing responsive checks covered a limited home-page scenario and did not assert fixed dock geometry after scrolling or inspect representative internal routes.
 
-**Regression coverage**
+### Root cause
 
-- `e2e/site.spec.js` checks the dock's fixed positioning, full viewport width and bottom alignment at 320–900px, both before and after scrolling.
-- The same suite checks the homepage, service, tax, customs, digital-services, about and search routes at a 390px viewport for document/body overflow and sideways scrolling.
-- `src/data/responsive-layout.test.js` guards stylesheet import order, safe-area support and the persistent dock rules in `npm run check`.
+The issue was caused by conflicting responsive rules and incomplete viewport constraints rather than one isolated navigation component:
+
+1. **CSS cascade conflict on the header.** The earlier mobile breakpoint in `src/styles/discoverability-layout.css` explicitly changed `.site-header.civic-header` back to `position: relative`. That overrode the sticky header behavior defined in the experience styles. On mobile, the header therefore moved with the document.
+2. **Dock had an animated initial state.** `src/styles/motion-mobile.css` already defined the dock as fixed, but its `civic-dock-in` animation started at zero opacity and translated below its final position. That made the dock's initial visibility dependent on the animation completing and did not meet the requirement that it be present immediately.
+3. **Horizontal overflow handling was incomplete.** The earlier rule clipped horizontal overflow on `body` only. It did not establish width constraints and overflow handling consistently across `html`, `body`, the React root and `main`. Flex/grid descendants could also retain intrinsic minimum widths unless explicitly allowed to shrink.
+4. **Safe-area behavior was not fully declared.** The viewport metadata did not opt into `viewport-fit=cover`, so devices with display cut-outs or a home indicator did not have a complete safe-area layout contract.
+
+### How it was fixed
+
+A dedicated `src/styles/responsive.css` was added and imported **after** the other application stylesheets in `src/main.jsx`. This makes it the final authority for responsive behavior and prevents legacy breakpoints from silently undoing the mobile layout.
+
+- **Persistent bottom dock:** the dock is explicitly fixed with `inset: auto 0 0`, uses five equal `minmax(0, 1fr)` columns, and is forced visible with `opacity: 1`, `visibility: visible` and `display: grid`. Its entrance animation and transform are disabled so it does not start hidden or stagger into view.
+- **Sticky top header:** the mobile header is explicitly restored to `position: sticky; top: 0` after older CSS has loaded, with an appropriate stacking context.
+- **Viewport width constraints:** `html`, `body`, `#root` and `main` are constrained to the available width. Main content and media elements cannot expand beyond their containing viewport, and flex/grid layout roots are allowed to shrink with `min-width: 0`.
+- **Horizontal panning prevention:** horizontal overflow is clipped at the document and main-content levels, with an `overflow-x: hidden` fallback for browsers that do not support `overflow-x: clip`. Horizontal overscroll is disabled.
+- **Safe areas and content clearance:** `index.html` now declares `viewport-fit=cover`. The page reserves space for the fixed dock, and the dock's height/padding account for `env(safe-area-inset-bottom)` so it does not cover the phone's home-indicator area or page content.
+- **Narrow-screen fit:** header branding and language controls are allowed to shrink without forcing the viewport wider; dock labels use responsive sizing and cannot widen their grid cells.
+
+### Files changed
+
+| File | Change |
+|---|---|
+| `src/styles/responsive.css` | New final responsive rules for viewport containment, sticky header, persistent dock, safe areas and narrow-screen sizing. |
+| `src/main.jsx` | Imports the responsive stylesheet last, after legacy layout CSS. |
+| `index.html` | Adds `viewport-fit=cover` to the viewport declaration. |
+| `src/data/responsive-layout.test.js` | Adds Node regression assertions for stylesheet order, fixed/visible dock rules, safe-area support and viewport metadata. |
+| `e2e/site.spec.js` | Expands mobile checks across viewport widths and internal routes; verifies dock position/width/bottom alignment before and after scroll and checks document/body overflow. |
+| `docs/qa.md` | Records the responsive acceptance checks and their execution status. |
+
+### Regression coverage and verification status
+
+The following checks are now encoded in the repository:
+
+- The existing mobile-breakpoint Playwright test checks widths **320, 360, 390, 430, 540, 768, 844 and 900 px**. It asserts that the dock is visible, fixed, flush with the viewport bottom and equal to the viewport width, including after scrolling to the bottom of the page.
+- A route-wide Playwright test checks **home, services, VAT, customs/import, digital/EFRIS, about and search** at a 390 px viewport. It asserts that document/body widths do not exceed the viewport and that horizontal scrolling does not move the page.
+- The desktop navigation test continues to check that the mobile dock is hidden at desktop widths.
+- The Node regression test is included in `npm run check`; the browser suite is invoked with `npm run test:e2e`.
+
+**What was actually verified:** the Netlify deploy preview for PR #13 completed successfully, and the production deployment for commit `d2a0803511fb438a9c930252b47699915e6c721f` reached Netlify state `ready` on 30 December 2026. PR #13 was merged, and `main` and `perez` were synchronized.
+
+**What remains unverified:** the Playwright browser suite and `npm run check` were not executed in the available environment, and no physical iOS/Android device matrix was run. The tests are present but must not be described as passed until they are executed.
+
+See [Mobile-first responsiveness incident and implementation record](mobile-responsiveness.md) for the detailed implementation and acceptance specification.
 
 This is a responsive layout correction only. The site remains an independent, non-official URA concept and does not become an official URA service.
