@@ -250,3 +250,60 @@ test('navigation subpages use four different images per page', async ({ page }) 
     expect(new Set(ids).size, route + ' should not repeat a photo inside the gallery').toBe(4);
   }
 });
+
+
+test('homepage editorial galleries keep photos and section copy visible across breakpoints', async ({ page }) => {
+  const gallerySelectors = [
+    '.civic-pillar-gallery',
+    '.civic-insight-gallery',
+    '.civic-feature-gallery',
+  ];
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    await expect(page.getByRole('heading', { name: /One clear route through a wide range of services/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Help people get the right step right the first time/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Mobilising revenue for national development/i })).toBeVisible();
+
+    await expect(page.locator('.civic-pillar-copy')).toHaveCount(3);
+    await expect(page.locator('.civic-pillar-copy').first()).toBeVisible();
+    await expect(page.locator('.civic-insight-row')).toHaveCount(4);
+    await expect(page.locator('.civic-insight-row > div').first()).toBeVisible();
+    await expect(page.locator('.civic-outreach-copy')).toBeVisible();
+    await expect(page.locator('.civic-institution-copy')).toBeVisible();
+
+    for (const selector of gallerySelectors) {
+      const galleries = page.locator(selector);
+      await expect(galleries.first()).toBeVisible();
+      const results = await galleries.evaluateAll((nodes) => nodes.map((gallery) => {
+        const images = [...gallery.querySelectorAll('img')].map((image) => {
+          const rect = image.getBoundingClientRect();
+          return {
+            left: rect.left,
+            right: rect.right,
+            top: rect.top,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height,
+          };
+        });
+        const overlaps = images.some((image, index) => images.slice(index + 1).some((other) => (
+          image.left < other.right - 1
+          && image.right > other.left + 1
+          && image.top < other.bottom - 1
+          && image.bottom > other.top + 1
+        )));
+        return { images, overlaps };
+      }));
+
+      expect(results.length, selector + ' gallery count').toBeGreaterThan(0);
+      for (const result of results) {
+        expect(result.images, selector + ' should render three photos').toHaveLength(3);
+        expect(result.images.every((image) => image.width > 20 && image.height > 20), selector + ' images should have visible dimensions').toBe(true);
+        expect(result.overlaps, selector + ' images should not cover one another').toBe(false);
+      }
+    }
+  }
+});
