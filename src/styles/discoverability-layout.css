@@ -637,4 +637,7 @@ html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; 
 }
 
 .civic-nav-item:nth-child(2) .civic-mega-menu,
-.civic-nav-item:nth-child(3) .civic-mega-menu { left: 0; transform: none; }
+.civic-nav-item:nth-child(3) .civic-mega-menu,
+.civic-nav-item:nth-child(4) .civic-mega-menu { left: 0; transform: none; }
+.civic-nav-item:nth-child(5) .civic-mega-menu,
+.civic-nav-item:nth-child(6) .civic-mega-menu { right: 0; left: auto; transform: none; }
