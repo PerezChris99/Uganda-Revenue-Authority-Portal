@@ -123,12 +123,32 @@ function combinations(items, size) {
 
 const galleriesByPath = new Map();
 const familyCounts = new Map();
+const usedGalleryKeys = new Set();
+
 for (const page of contentPages) {
   const family = familyForPath(page.path);
   const pool = photoPools[family] || photoPools.institution;
   const variants = combinations(pool, 4);
   const ordinal = familyCounts.get(family) || 0;
-  const selected = variants[ordinal % variants.length];
+  const startingIndex = ordinal % variants.length;
+  let selected;
+
+  // Shared imagery can appear in several subject pools. Track chosen combinations
+  // globally so no two navigation pages receive the same four-photo set.
+  for (let offset = 0; offset < variants.length; offset += 1) {
+    const candidate = variants[(startingIndex + offset) % variants.length];
+    const key = candidate.map((photo) => photo.id).sort().join('|');
+    if (!usedGalleryKeys.has(key)) {
+      selected = candidate;
+      usedGalleryKeys.add(key);
+      break;
+    }
+  }
+
+  if (!selected) {
+    throw new Error('No unique four-photo gallery remains for route: ' + page.path);
+  }
+
   const rotation = ordinal % selected.length;
   const ordered = [...selected.slice(rotation), ...selected.slice(0, rotation)];
   galleriesByPath.set(page.path, makeGallery(page.path, page.title, familyLabels[family], ordered));
