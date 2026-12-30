@@ -635,3 +635,6 @@ html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; 
   .civic-pillar-grid { grid-template-columns: minmax(0,1fr); }
   .civic-home-finder .journey-diagram-flow { grid-template-columns: minmax(0,1fr); }
 }
+
+.civic-nav-item:nth-child(2) .civic-mega-menu,
+.civic-nav-item:nth-child(3) .civic-mega-menu { left: 0; transform: none; }
