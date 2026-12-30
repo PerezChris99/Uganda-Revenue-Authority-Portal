@@ -48,3 +48,26 @@ src/styles/discoverability-layout.css now defines the final homepage gallery lay
 - e2e/site.spec.js checks that the service landscape, all four published priorities, outreach and public-mandate copy remain visible and that the three photographs in each gallery have non-zero dimensions without overlapping at desktop and mobile viewport sizes.
 
 The prototype's photographs remain illustrative, not official URA photography. This visual fix does not change the prototype's non-transactional or non-official status.
+
+
+## P-017 — Mobile navigation visibility and viewport overflow
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| P-017 | P1 | On narrow screens the mobile navigation could be obscured or appear inconsistent, and some pages could extend beyond the viewport, exposing horizontal panning. The prior checks only verified that the dock existed on the homepage; they did not verify its fixed geometry after scrolling or across internal routes. | Resolved in code: introduced a final responsive stylesheet loaded after legacy layout rules, pinned the mobile dock to the viewport from first paint, retained the top header in a sticky position, added safe-area spacing and root-level horizontal overflow containment, and expanded Playwright coverage across screen widths and representative routes. |
+
+**Correction**
+
+- `src/styles/responsive.css` is the final stylesheet in the application import order. It establishes the viewport width constraints and mobile navigation behavior after the older component and breakpoint rules have been applied.
+- The mobile dock is explicitly fixed to the left, right and bottom viewport edges, has no entry animation or hidden initial state, and accounts for the device safe-area inset.
+- The mobile header remains sticky rather than reverting to normal document flow.
+- The document root and main content clip horizontal overflow, with a fallback for browsers that do not support `overflow-x: clip`.
+- The viewport declaration opts into safe-area layout using `viewport-fit=cover`.
+
+**Regression coverage**
+
+- `e2e/site.spec.js` checks the dock's fixed positioning, full viewport width and bottom alignment at 320–900px, both before and after scrolling.
+- The same suite checks the homepage, service, tax, customs, digital-services, about and search routes at a 390px viewport for document/body overflow and sideways scrolling.
+- `src/data/responsive-layout.test.js` guards stylesheet import order, safe-area support and the persistent dock rules in `npm run check`.
+
+This is a responsive layout correction only. The site remains an independent, non-official URA concept and does not become an official URA service.

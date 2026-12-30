@@ -70,8 +70,60 @@ test('mobile breakpoints fit the viewport without horizontal overflow', async ({
     await page.goto('/');
     await expect(page.locator('.civic-mobile-dock')).toBeVisible();
     await expect(page.locator('.civic-nav-band')).toBeHidden();
+    const mobileDock = page.locator('.civic-mobile-dock');
+    await expect(mobileDock).toBeVisible();
+    const dockLayout = await mobileDock.evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      return {
+        position: getComputedStyle(node).position,
+        left: rect.left,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+      };
+    });
+    expect(dockLayout.position, 'mobile dock must use fixed positioning').toBe('fixed');
+    expect(Math.abs(dockLayout.left), 'dock must start at the viewport edge').toBeLessThanOrEqual(1);
+    expect(Math.abs(dockLayout.width - width), 'dock must fit the viewport width').toBeLessThanOrEqual(1);
+    expect(Math.abs(dockLayout.bottom - 844), 'dock must stay flush with the viewport bottom').toBeLessThanOrEqual(1);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow, `unexpected horizontal overflow at ${width}px`).toBe(false);
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const dockBottomAfterScroll = await mobileDock.evaluate((node) => node.getBoundingClientRect().bottom);
+    expect(Math.abs(dockBottomAfterScroll - 844), 'dock must remain pinned after scrolling').toBeLessThanOrEqual(1);
+  }
+});
+
+
+test('mobile internal routes stay inside the viewport without horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const routes = [
+    '/',
+    '/services',
+    '/taxes/vat',
+    '/customs/import',
+    '/digital/efris',
+    '/about',
+    '/search?q=EFRIS',
+  ];
+
+  for (const route of routes) {
+    await page.goto(route);
+    const dock = page.locator('.civic-mobile-dock');
+    await expect(dock, route + ' should keep mobile navigation visible').toBeVisible();
+    await expect(dock, route + ' should keep mobile navigation fixed').toHaveCSS('position', 'fixed');
+
+    const layout = await page.evaluate(() => ({
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: document.body.scrollWidth,
+    }));
+    expect(layout.documentWidth, route + ' document width').toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.bodyWidth, route + ' body width').toBeLessThanOrEqual(layout.viewportWidth);
+
+    await page.evaluate(() => window.scrollTo({ left: 10000, top: window.scrollY }));
+    expect(await page.evaluate(() => window.scrollX), route + ' must not scroll sideways').toBe(0);
   }
 });
 
