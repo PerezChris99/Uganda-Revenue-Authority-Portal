@@ -55,7 +55,7 @@ The build generates `public/sitemap.xml`, builds the Vite application, then writ
 
 ## Search and content quality
 
-The public site is configured for indexing and provides a sitemap for 86 canonical routes (home, 83 topic pages, search, error and site-index routes). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
+The public site is configured for indexing and provides a sitemap for 85 sitemap URLs (home, 83 topic pages, search, error and site-index routes). Route metadata identifies the experience as an independent concept; it does not claim official government status. Search-engine discovery and ranking remain controlled by search providers.
 
 The interface includes source-linked FY 2026/27 PAYE, VAT and rental-income guidance. Legal/tax policy owners must still approve the full text before public adoption; any content without an authoritative source is labelled for verification.
 
