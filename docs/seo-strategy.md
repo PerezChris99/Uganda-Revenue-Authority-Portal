@@ -8,7 +8,7 @@ Implemented metadata:
 - Full creator name in the HTML author field and route-level metadata.
 - JSON-LD `Person` identity with the creator's own website, public GitHub profile and public LinkedIn profile.
 - `WebSite` and `WebPage` structured data identify the independent concept and repository.
-- Home-page title: `Uganda Revenue Information Concept | Kweezi Perez Christopher`.
+- Home-page title and social-card title: `Uganda Revenue Information Concept | Independent Redesign`. The creator remains in the author field and structured data, but is intentionally omitted from Open Graph and Twitter/X card titles so shared links describe the project rather than the developer.
 - Canonical URLs, unique titles, descriptions, Open Graph/Twitter data and a topic-specific image are generated per route.
 - The site's robots rules allow public pages and exclude search results and error routes.
 - The XML sitemap is generated from the 100-route concept content registry.
