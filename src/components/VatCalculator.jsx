@@ -33,7 +33,7 @@ export default function VatCalculator() {
       </form>
       {error && <p className="form-error" role="alert">{error}</p>}
       {result && !error && <div className="calculator-result" aria-live="polite"><div><span>Net amount</span><strong>{formatUgx(result.net)}</strong></div><div><span>VAT amount</span><strong>{formatUgx(result.vat)}</strong></div><div className="result-total"><span>Total amount</span><strong>{formatUgx(result.gross)}</strong></div></div>}
-      <p className="calculator-disclaimer">Illustrative arithmetic only. The default 18% is the FY 2026/27 standard-rated VAT rate; zero-rated and exempt supplies are treated differently. This is not an official URA assessment or tax advice. <a href="https://ura.go.ug/wp-content/uploads/2026/11/VALUE-ADDED-TAX-FY-2026-27ENG-2.pdf" target="_blank" rel="noopener noreferrer">Read URA's FY 2026/27 VAT guide <ArrowUpRight size={13} aria-hidden="true" /></a></p>
+      <p className="calculator-disclaimer">Illustrative arithmetic only. The default 18% is the FY 2026/27 standard-rated VAT rate; zero-rated and exempt supplies are treated differently. This is not an official URA calculator or assessment, and it is not tax advice. <a href="https://ura.go.ug/wp-content/uploads/2026/11/VALUE-ADDED-TAX-FY-2026-27ENG-2.pdf" target="_blank" rel="noopener noreferrer">Read URA's FY 2026/27 VAT guide <ArrowUpRight size={13} aria-hidden="true" /></a></p>
     </section>
   );
 }
