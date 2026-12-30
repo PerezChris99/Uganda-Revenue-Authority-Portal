@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight,
-  ChevronDown, Globe2, Landmark, Pause, Play,
-  ShieldCheck, Truck,
+  ArrowRight, ArrowUpRight, ChevronDown, Globe2, Landmark, ShieldCheck, Truck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ServiceCard from '../components/ServiceCard.jsx';
-import { serviceVisuals, visualStories } from '../data/visuals.js';
+import { getTopicVisualSet, serviceVisualSets, visualStories } from '../data/visuals.js';
 import TaskFinder from '../components/TaskFinder.jsx';
 import JourneyDiagram from '../components/JourneyDiagram.jsx';
 import NinErnTransitionNotice from '../components/NinErnTransitionNotice.jsx';
@@ -16,16 +14,16 @@ import ServiceArchitectureDiagram from '../components/ServiceArchitectureDiagram
 import { useUiStore } from '../store/uiStore.js';
 
 const services = [
-  { title: 'Get or update a TIN', description: 'Registration guidance for individuals and organisations.', to: '/services/tin', tag: 'Registration', imageSrc: serviceVisuals.tin.src, imageAlt: serviceVisuals.tin.alt },
-  { title: 'File a tax return', description: 'Understand the preparation and filing journey.', to: '/services/file', tag: 'Returns', imageSrc: serviceVisuals.returns.src, imageAlt: serviceVisuals.returns.alt },
-  { title: 'Make a payment', description: 'Understand references, payment status and receipts.', to: '/services/pay', tag: 'Payments', imageSrc: serviceVisuals.payments.src, imageAlt: serviceVisuals.payments.alt },
-  { title: 'Import and export', description: 'Explore customs procedures and trade facilitation.', to: '/customs', tag: 'Customs', imageSrc: serviceVisuals.customs.src, imageAlt: serviceVisuals.customs.alt },
+  { title: 'Get or update a TIN', description: 'Registration guidance for individuals and organisations.', to: '/services/tin', tag: 'Registration', images: serviceVisualSets.tin.images },
+  { title: 'File a tax return', description: 'Understand the preparation and filing journey.', to: '/services/file', tag: 'Returns', images: serviceVisualSets.returns.images },
+  { title: 'Make a payment', description: 'Understand references, payment status and receipts.', to: '/services/pay', tag: 'Payments', images: serviceVisualSets.payments.images },
+  { title: 'Import and export', description: 'Explore customs procedures and trade facilitation.', to: '/customs', tag: 'Customs', images: serviceVisualSets.customs.images },
 ];
 
 const pillars = [
-  { number: '01', title: 'Domestic taxes', description: 'Understand tax types, responsibilities and the records that matter.', path: '/taxes', icon: Landmark },
-  { number: '02', title: 'Trade and customs', description: 'Find practical information for import, export and transit.', path: '/customs', icon: Truck },
-  { number: '03', title: 'Digital services', description: 'Learn about the online services and support channels available.', path: '/digital', icon: Globe2 },
+  { number: '01', title: 'Domestic taxes', description: 'Understand tax types, responsibilities and the records that matter.', path: '/taxes', icon: Landmark, images: getTopicVisualSet('/taxes').images },
+  { number: '02', title: 'Trade and customs', description: 'Find practical information for import, export and transit.', path: '/customs', icon: Truck, images: getTopicVisualSet('/customs').images },
+  { number: '03', title: 'Digital services', description: 'Learn about the online services and support channels available.', path: '/digital', icon: Globe2, images: getTopicVisualSet('/digital').images },
 ];
 
 function useReducedMotion() {
@@ -47,7 +45,6 @@ function HeroSlideshow() {
   const mediaRef = useRef(null);
   const [active, setActive] = useState(0);
   const [preparedSlides, setPreparedSlides] = useState(() => new Set([0, 1]));
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -94,16 +91,12 @@ function HeroSlideshow() {
   }, [active]);
 
   useEffect(() => {
-    if (paused || hovered || focused || reducedMotion) return undefined;
+    if (hovered || focused || reducedMotion) return undefined;
     const timer = window.setInterval(() => {
       setActive((index) => (index + 1) % visualStories.length);
     }, 7200);
     return () => window.clearInterval(timer);
-  }, [paused, hovered, focused, reducedMotion, active]);
-
-  const move = (direction) => {
-    setActive((index) => (index + direction + visualStories.length) % visualStories.length);
-  };
+  }, [hovered, focused, reducedMotion, active]);
 
   return (
     <section ref={sectionRef} className="civic-hero" role="region" aria-roledescription="carousel" aria-label="Featured public service stories" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}> 
@@ -147,26 +140,7 @@ function HeroSlideshow() {
             <span>FEATURED IMAGE</span>
             <a href={current.sourceUrl} target="_blank" rel="noreferrer noopener">{current.sourceLabel} <ArrowUpRight size={13} aria-hidden="true" /></a>
           </div>
-          <div className="civic-slide-controls" aria-label="Slideshow controls">
-            <span className="civic-slide-count"><strong>{String(active + 1).padStart(2, '0')}</strong> / {String(visualStories.length).padStart(2, '0')}</span>
-            <div className="civic-slide-progress" role="group" aria-label="Choose featured story">
-              {visualStories.map((slide, index) => (
-                <button
-                  type="button"
-                  key={slide.id}
-                  className={active === index ? 'is-active' : ''}
-                  aria-label={`Show story ${index + 1}: ${slide.title}`}
-                  aria-pressed={active === index}
-                  onClick={() => setActive(index)}
-                />
-              ))}
-            </div>
-            <button type="button" className="civic-control-button" onClick={() => move(-1)} aria-label="Previous featured story"><ArrowLeft size={16} /></button>
-            <button type="button" className="civic-control-button" onClick={() => move(1)} aria-label="Next featured story"><ArrowRight size={16} /></button>
-            <button type="button" className="civic-control-button civic-play-button" onClick={() => setPaused((value) => !value)} aria-pressed={paused} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
-              {paused ? <Play size={15} /> : <Pause size={15} />}
-            </button>
-          </div>
+
         </div>
       </div>
       <div className="civic-hero-side-label" aria-hidden="true">UGANDA · PUBLIC REVENUE</div>
@@ -205,10 +179,13 @@ function ServicePillars() {
           <Link to="/sitemap" className="civic-text-link">Explore the full site map <ArrowRight size={16} /></Link>
         </div>
         <div className="civic-pillars">
-          {pillars.map(({ number, title, description, path, icon: Icon }) => (
+          {pillars.map(({ number, title, description, path, icon: Icon, images }) => (
             <Link to={path} className="civic-pillar" key={path}>
               <span className="civic-pillar-number">{number}</span>
-              <span className="civic-pillar-icon"><Icon size={20} aria-hidden="true" /></span>
+              <span className="civic-pillar-gallery" aria-hidden="true">
+                <img className="civic-pillar-gallery-main" src={images[0].src} srcSet={images[0].srcSet} sizes="100px" width="640" height="420" alt="" loading="lazy" decoding="async" />
+                <span>{images.slice(1, 3).map((visual) => <img key={visual.id} src={visual.src} srcSet={visual.srcSet} sizes="60px" width="320" height="210" alt="" loading="lazy" decoding="async" />)}</span>
+              </span>
               <span className="civic-pillar-copy"><strong>{title}</strong><small>{description}</small></span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
@@ -220,11 +197,13 @@ function ServicePillars() {
 }
 
 function OutreachFeature() {
-  const story = visualStories[0];
+  const visualSet = getTopicVisualSet('/digital/tujenge-bus', 'Community service and mobile tax support');
+  const [main, ...supporting] = visualSet.images;
   return (
     <section className="civic-outreach wrap">
-      <div className="civic-outreach-image">
-        <img src={story.src} alt={story.alt} loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
+      <div className="civic-outreach-image civic-feature-gallery">
+        <img className="civic-feature-gallery-main" src={main.src} srcSet={main.srcSet} sizes="(max-width: 780px) 100vw, 55vw" alt={main.alt} width="1280" height="850" loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
+        <div>{supporting.slice(0, 2).map((visual) => <img key={visual.id} src={visual.src} srcSet={visual.srcSet} sizes="(max-width: 780px) 45vw, 24vw" alt={visual.alt} width="640" height="420" loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />)}</div>
         <span>PUBLIC SERVICE · COMMUNITY REACH</span>
       </div>
       <div className="civic-outreach-copy">
@@ -258,13 +237,19 @@ function CompliancePriorities() {
           <small className="civic-source-date">URA publication · 7 September 2026</small>
         </div>
         <div className="civic-insight-list">
-          {priorities.map((item) => (
-            <Link className="civic-insight-row" key={item.number} to={item.path}>
-              <span>{item.number}</span>
-              <div><small>COMPLIANCE PRIORITY</small><strong>{item.title}</strong><p>{item.summary}</p></div>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          ))}
+          {priorities.map((item) => {
+            const images = getTopicVisualSet(item.path, item.title).images;
+            return (
+              <Link className="civic-insight-row" key={item.number} to={item.path}>
+                <span>{item.number}</span>
+                <span className="civic-insight-gallery" aria-hidden="true">
+                  {images.slice(0, 3).map((visual) => <img key={visual.id} src={visual.src} srcSet={visual.srcSet} sizes="72px" width="320" height="210" alt="" loading="lazy" decoding="async" />)}
+                </span>
+                <div><small>COMPLIANCE PRIORITY</small><strong>{item.title}</strong><p>{item.summary}</p></div>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -272,7 +257,8 @@ function CompliancePriorities() {
 }
 
 function InstitutionFeature() {
-  const story = visualStories[4];
+  const visualSet = getTopicVisualSet('/about', 'Institutional leadership and public service');
+  const [main, ...supporting] = visualSet.images;
   return (
     <section className="civic-institution wrap">
       <div className="civic-institution-copy">
@@ -281,9 +267,10 @@ function InstitutionFeature() {
         <p>Explore the mandate, mission, vision and values that frame Uganda Revenue Authority’s public role.</p>
         <Link to="/about" className="civic-text-link">About the institution <ArrowRight size={16} /></Link>
       </div>
-      <div className="civic-institution-image">
-        <img src={story.src} alt={story.alt} loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
-        <a href={story.sourceUrl} target="_blank" rel="noreferrer noopener">Photograph source <ArrowUpRight size={13} /></a>
+      <div className="civic-institution-image civic-feature-gallery">
+        <img className="civic-feature-gallery-main" src={main.src} srcSet={main.srcSet} sizes="(max-width: 780px) 100vw, 55vw" alt={main.alt} width="1280" height="850" loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
+        <div>{supporting.slice(0, 2).map((visual) => <img key={visual.id} src={visual.src} srcSet={visual.srcSet} sizes="(max-width: 780px) 45vw, 24vw" alt={visual.alt} width="640" height="420" loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />)}</div>
+        <a href={main.sourceUrl} target="_blank" rel="noreferrer noopener">Photograph source <ArrowUpRight size={13} /></a>
       </div>
     </section>
   );

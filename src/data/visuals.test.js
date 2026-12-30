@@ -1,60 +1,65 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getTopicVisual, getTopicVisualSet, serviceVisualSets, visualStories } from './visuals.js';
 import { contentPages } from './content.js';
+import { getTopicVisualSet, serviceVisualSets, visualStories } from './visuals.js';
 
-test('hero editorial photos have secure sources, attribution and descriptive alt text', () => {
+test('each registered navigation page receives a route-specific four-image gallery', () => {
+  assert.equal(contentPages.length, 100);
+
+  const routeGalleryKeys = new Set();
+  for (const page of contentPages) {
+    const gallery = getTopicVisualSet(page.path, page.title);
+    assert.equal(gallery.id, page.path, 'Gallery identity must match its page: ' + page.path);
+    assert.equal(gallery.title, page.title, 'Gallery title must match the page topic: ' + page.path);
+    assert.equal(gallery.images.length, 4, 'Each page needs a main photo and three supporting photos: ' + page.path);
+
+    const imageIds = gallery.images.map((image) => image.id);
+    assert.equal(new Set(imageIds).size, 4, 'An image repeats inside the gallery for ' + page.path);
+    for (const image of gallery.images) {
+      assert.match(image.src, /^https:\/\/images\.unsplash\.com\//);
+      assert.match(image.sourceUrl, /^https:\/\/unsplash\.com\/photos\//);
+      assert.ok(image.alt.length > 20, 'Missing descriptive alt text for ' + page.path);
+      assert.ok(image.title.length > 2, 'Missing image title for ' + page.path);
+    }
+
+    const galleryKey = imageIds.slice().sort().join('|');
+    assert.ok(!routeGalleryKeys.has(galleryKey), 'The same four photos are reused on multiple subpages: ' + page.path);
+    routeGalleryKeys.add(galleryKey);
+  }
+  assert.equal(routeGalleryKeys.size, contentPages.length);
+});
+
+test('homepage service cards each have four unique images in a dedicated topic family', () => {
+  for (const [name, gallery] of Object.entries(serviceVisualSets)) {
+    assert.equal(gallery.images.length, 4, name + ' homepage card needs four images');
+    assert.equal(new Set(gallery.images.map((image) => image.id)).size, 4, name + ' card repeats an image');
+  }
+  assert.notEqual(serviceVisualSets.tin.id, serviceVisualSets.returns.id);
+  assert.notEqual(serviceVisualSets.returns.id, serviceVisualSets.payments.id);
+  assert.notEqual(serviceVisualSets.payments.id, serviceVisualSets.customs.id);
+});
+
+test('hero stories use different photographs and retain image credits', () => {
   assert.equal(visualStories.length, 8);
+  assert.equal(new Set(visualStories.map((story) => story.src)).size, visualStories.length);
   for (const story of visualStories) {
     assert.match(story.src, /^https:\/\//);
-    assert.match(story.sourceUrl, /^https:\/\//);
-    assert.ok(story.alt.length > 20, 'Missing descriptive alternative text for ' + story.id);
-    assert.ok(story.sourceLabel.length > 5, 'Missing image credit for ' + story.id);
+    assert.match(story.sourceUrl, /^https:\/\/unsplash\.com\/photos\//);
+    assert.ok(story.alt.length > 20);
+    assert.ok(story.sourceLabel.length > 5);
   }
 });
 
-test('every primary topic gallery has one main photo and three distinct supporting photos', () => {
-  for (const [name, set] of Object.entries(serviceVisualSets)) {
-    assert.equal(set.images.length, 4, name + ' must have four photos');
-    assert.equal(new Set(set.images.map((item) => item.id)).size, 4, name + ' repeats a photo');
-    for (const photo of set.images) {
-      assert.match(photo.src, /^https:\/\/images\.unsplash\.com\//);
-      assert.match(photo.sourceUrl, /^https:\/\/unsplash\.com\/photos\//);
-      assert.ok(photo.alt.length > 20);
-      assert.ok(photo.sourceLabel.length > 5);
-    }
-  }
-});
+test('customs, payments, legal and research pages receive matching subject photography', () => {
+  const customs = getTopicVisualSet('/customs/import');
+  assert.ok(customs.images.every((image) => /cargo|port|freight|forklift|warehouse|container/i.test(image.alt)));
 
-test('all 100 registered pages resolve to a complete, distinct four-photo gallery and journey', () => {
-  assert.equal(contentPages.length, 100);
-  for (const page of contentPages) {
-    const set = getTopicVisualSet(page.path);
-    const visual = getTopicVisual(page.path);
-    assert.equal(set.images.length, 4, 'Missing four-image gallery for ' + page.path);
-    assert.equal(new Set(set.images.map((item) => item.id)).size, 4, 'Repeated photo in ' + page.path);
-    assert.equal(visual.id, set.main.id);
-    assert.ok(Array.isArray(page.points) && page.points.length > 0, 'No pathway steps assigned to ' + page.path);
-  }
-});
+  const payment = getTopicVisualSet('/services/pay');
+  assert.ok(payment.images.every((image) => /payment|phone|card|checkout|terminal|mobile/i.test(image.alt)));
 
-test('import/export uses a separate logistics gallery and border topics use a different gallery', () => {
-  const importGallery = getTopicVisualSet('/customs/import');
-  const exportGallery = getTopicVisualSet('/customs/export');
-  const borderGallery = getTopicVisualSet('/customs/osbp');
-  assert.equal(importGallery.id, 'customs');
-  assert.equal(exportGallery.id, 'customs');
-  assert.equal(importGallery.images[0].id, 'photo-1774929103406-59c8882a9954');
-  assert.notEqual(borderGallery.id, importGallery.id);
-  assert.equal(borderGallery.images[0].id, 'photo-1759216373394-91146ca977c7');
-});
+  const legal = getTopicVisualSet('/legal-policy/laws-acts-regulations');
+  assert.ok(legal.images.every((image) => /legal|law|court|gavel|document|paper|tax|financial|policy/i.test(image.alt)));
 
-test('topic image families remain subject-specific', () => {
-  assert.equal(getTopicVisual('/services/tin').id, serviceVisualSets.tin.main.id);
-  assert.equal(getTopicVisual('/services/file').id, serviceVisualSets.returns.main.id);
-  assert.equal(getTopicVisual('/services/pay').id, serviceVisualSets.payments.main.id);
-  assert.equal(getTopicVisual('/digital/efris').id, serviceVisualSets.efris.main.id);
-  assert.equal(getTopicVisual('/digital/askura').id, serviceVisualSets.digital.main.id);
-  assert.equal(getTopicVisual('/taxes/vat').id, serviceVisualSets.efris.main.id);
-  assert.equal(getTopicVisual('/about').id, serviceVisualSets.institution.main.id);
+  const research = getTopicVisualSet('/research-publications/statistics');
+  assert.ok(research.images.every((image) => /data|report|financial|digital|records|analysis|office|business|tax|forms|invoice/i.test(image.alt)));
 });
