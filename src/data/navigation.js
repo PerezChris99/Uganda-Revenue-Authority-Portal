@@ -1,6 +1,6 @@
 export const navigation = [
   {
-    label: 'Services', path: '/services',
+    label: 'Services', path: '/services', description: 'Find the correct registration, filing, payment, refund and support journey before you start.',
     links: [
       { label: 'Taxpayer services', path: '/services' },
       { label: 'Get or update a TIN', path: '/services/tin' },
@@ -22,7 +22,7 @@ export const navigation = [
     ],
   },
   {
-    label: 'Taxes', path: '/taxes',
+    label: 'Taxes', path: '/taxes', description: 'Understand tax types, current reference guides, filing obligations and illustrative tools.',
     links: [
       { label: 'Domestic taxes overview', path: '/taxes' },
       { label: 'Income tax', path: '/taxes/income' },
@@ -38,7 +38,7 @@ export const navigation = [
     ],
   },
   {
-    label: 'Customs', path: '/customs',
+    label: 'Customs', path: '/customs', description: 'Prepare for import, export, transit, valuation, border and cross-agency trade processes.',
     links: [
       { label: 'Importing goods', path: '/customs/import' },
       { label: 'Exporting goods', path: '/customs/export' },
@@ -54,7 +54,7 @@ export const navigation = [
     ],
   },
   {
-    label: 'Digital services', path: '/digital',
+    label: 'Digital services', path: '/digital', description: 'Choose the right official digital system, understand integration options and find support.',
     links: [
       { label: 'Digital services overview', path: '/digital' },
       { label: 'URA web portal', path: '/digital/portal' },
@@ -65,7 +65,7 @@ export const navigation = [
     ],
   },
   {
-    label: 'Learn', path: '/learn',
+    label: 'Learn', path: '/learn', description: 'Find education, guides, publications, public notices and opportunities.',
     links: [
       { label: 'Tax education', path: '/learn' },
       { label: 'Guides and publications', path: '/learn/publications' },
@@ -77,7 +77,7 @@ export const navigation = [
     ],
   },
   {
-    label: 'About URA', path: '/about',
+    label: 'About URA', path: '/about', description: 'Explore the institution, its service locations, public accountability and contact routes.',
     links: [
       { label: 'Mandate and values', path: '/about' },
       { label: 'Leadership and structure', path: '/about/structure' },
