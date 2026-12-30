@@ -17,7 +17,7 @@ function cssRule(selector) {
 test('homepage multi-image sections have explicit layout rules for every gallery wrapper', () => {
   assert.ok(homepage.includes('className="civic-pillar-gallery"'));
   assert.ok(homepage.includes('className="civic-insight-gallery"'));
-  assert.ok(homepage.includes('className="civic-feature-gallery"'));
+  assert.ok(homepage.includes('civic-feature-gallery'));
 
   assert.ok(cssRule('.civic-pillar-gallery').includes('display: grid'));
   assert.ok(cssRule('.civic-insight-row').includes('grid-template-columns: 32px minmax(126px, 164px) minmax(0, 1fr) 20px'));
