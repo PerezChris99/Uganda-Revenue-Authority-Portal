@@ -708,3 +708,20 @@ html[data-reduce-motion='true'] .civic-hero-media { transform: none !important; 
   .civic-brand-copy small { font-size: .51rem; letter-spacing: .07em; }
   .civic-header-tools { gap: 7px; }
 }
+
+
+/* Expanded information architecture: keep dropdown panels inside the viewport. */
+.civic-nav-item:nth-child(7) .civic-mega-menu,
+.civic-nav-item:nth-child(8) .civic-mega-menu,
+.civic-nav-item:nth-child(9) .civic-mega-menu {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+@media (min-width: 781px) and (max-width: 1000px) {
+  .civic-nav-inner { padding-block: 7px; }
+  .civic-nav-list { flex-wrap: wrap; justify-content: flex-start; gap: 3px; }
+  .civic-home-nav, .civic-nav-item { flex: 0 0 auto; }
+  .civic-home-nav > a, .civic-nav-menu summary { padding-inline: 9px; font-size: .68rem; }
+  .civic-nav-band, .civic-nav-inner { min-height: 58px; }
+}

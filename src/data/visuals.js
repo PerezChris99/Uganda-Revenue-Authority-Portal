@@ -1,146 +1,86 @@
-export const visualStories = [
-  {
-    id: 'mobile-office',
-    eyebrow: 'PUBLIC SERVICE · COMMUNITY REACH',
-    title: 'Bringing services closer to people.',
-    description: 'The Tujenge mobile tax office takes guidance and taxpayer support beyond the main urban centres.',
-    src: 'https://ura.go.ug/storage/2025/01/Maracha-TEO-Slider-scaled.jpg',
-    alt: 'URA outreach officers working from the Tujenge mobile tax office in Maracha.',
-    sourceLabel: 'Uganda Revenue Authority · Maracha tax education outreach',
-    sourceUrl: 'https://ura.go.ug/en/maracha-thirsts-for-more-tax-education/',
-    ctaLabel: 'Explore taxpayer services',
-    ctaPath: '/services',
-    position: 'center 46%',
-  },
-  {
-    id: 'tax-education',
-    eyebrow: 'TAXPAYER EDUCATION',
-    title: 'Confidence begins with clear guidance.',
-    description: 'Practical tax education helps people and businesses understand their obligations and make informed decisions.',
-    src: 'https://ura.go.ug/storage/2024/02/003-scaled.jpg',
-    alt: 'A URA tax education outreach session at an exhibition, with an officer explaining tax information to visitors.',
-    sourceLabel: 'Uganda Revenue Authority · Harvest Money Expo outreach',
-    sourceUrl: 'https://ura.go.ug/en/ura-tips-expo-goers-on-tax-compliance/',
-    ctaLabel: 'Explore tax education',
-    ctaPath: '/learn',
-    position: 'center 43%',
-  },
-  {
-    id: 'customs',
-    eyebrow: 'CUSTOMS · TRADE FACILITATION',
-    title: 'Keeping goods moving across borders.',
-    description: 'Modern customs processes support trade while helping protect the integrity of cross-border movement.',
-    src: 'https://www.monitor.co.ug/resource/image/1832608/landscape_ratio3x2/1620/1080/2f432012ade388008ff48861bf58ea49/lh/latest003pix.jpg',
-    alt: 'Customs officers and a cargo truck at a mobile cargo scanner at the Katuna border crossing.',
-    sourceLabel: 'Daily Monitor · Cargo scanner at Katuna',
-    sourceUrl: 'https://www.monitor.co.ug/uganda/news/national/cargo-scanner-installed-at-katuna-border-post-to-crack-down-on-smuggling--1832606',
-    ctaLabel: 'Explore customs',
-    ctaPath: '/customs',
-    position: 'center 51%',
-  },
-  {
-    id: 'digital-services',
-    eyebrow: 'DIGITAL SERVICES',
-    title: 'Public services built around people.',
-    description: 'Digital channels can make everyday tax information and support easier to reach.',
-    src: 'https://pbs.twimg.com/media/GwH29KlXAAAfMat.jpg',
-    alt: 'URA staff demonstrating AskURA app features to a visitor at a public technology event.',
-    sourceLabel: 'URA Uganda · AskURA app demonstration',
-    sourceUrl: 'https://x.com/URAuganda/status/1946108087078945214',
-    ctaLabel: 'Explore digital services',
-    ctaPath: '/digital',
-    position: 'center 42%',
-  },
-  {
-    id: 'headquarters',
-    eyebrow: 'INSTITUTIONAL INFORMATION',
-    title: 'A national institution with a public mandate.',
-    description: 'Explore the institution, its public-service role and the channels available to taxpayers.',
-    src: 'https://newvision-media.s3.amazonaws.com/cms/5e32501b-0952-4e4c-86ed-1db155fd4955.jpg',
-    alt: 'A modern office building in Nakawa, Kampala, used in reporting about Uganda Revenue Authority.',
-    sourceLabel: 'New Vision · URA headquarters reporting',
-    sourceUrl: 'https://www.newvision.co.ug/category/business/uganda-starts-charging-tax-on-digital-service-NV_174577',
-    ctaLabel: 'About the institution',
-    ctaPath: '/about',
-    position: 'center 42%',
-  },
-  {
-    id: 'regional-cargo',
-    eyebrow: 'IMPORT · EXPORT · LOGISTICS',
-    title: 'Trade connects Uganda to regional markets.',
-    description: 'Container handling and freight logistics are part of the wider import and export journey for Ugandan businesses.',
-    src: 'https://www.monitor.co.ug/resource/image/1544696/portrait_ratio1x1/1600/1600/56b21759c63bec390f22b66a9e0d3bb/eQ/markets01pix.jpg',
-    alt: 'Rows of shipping containers and freight-handling cranes at an East African container freight station in Mombasa.',
-    sourceLabel: 'Daily Monitor · Uganda container freight station reporting',
-    sourceUrl: 'https://www.monitor.co.ug/uganda/business/markets/uganda-acquires-container-freight-station-at-mombasa-1544694',
-    ctaLabel: 'Explore import and export',
-    ctaPath: '/customs/import',
-    position: 'center 50%',
-  },
-  {
-    id: 'border-inspection',
-    eyebrow: 'CUSTOMS · BORDER INSPECTION',
-    title: 'Inspection technology at the border.',
-    description: 'Non-intrusive inspection is one part of the customs control process for cross-border cargo.',
-    src: 'https://pbs.twimg.com/media/F8ju0EcXcAAyfN6.jpg',
-    alt: 'A freight truck approaching a non-intrusive inspection scanner at a Uganda border post.',
-    sourceLabel: 'URA Uganda · Border scanner information',
-    sourceUrl: 'https://ura.go.ug/en/non-intrusive-inspection/',
-    ctaLabel: 'Explore border procedures',
-    ctaPath: '/customs/border-stations',
-    position: 'center 50%',
-  },
-  {
-    id: 'efris-receipt',
-    eyebrow: 'EFRIS · FISCALISED RECEIPTS',
-    title: 'A receipt is part of the transaction record.',
-    description: 'Fiscalised receipts and invoices support record keeping for businesses and their customers.',
-    src: 'https://pbs.twimg.com/media/Fxgq7QhWcAEUMXx.jpg',
-    alt: 'Uganda Revenue Authority educational graphic explaining the verification features of an EFRIS fiscalised receipt.',
-    sourceLabel: 'URA Uganda · EFRIS fiscalised receipt explainer',
-    sourceUrl: 'https://x.com/URAuganda/status/1664128263273193474',
-    ctaLabel: 'Explore EFRIS',
-    ctaPath: '/digital/efris',
-    position: 'center 45%',
-  },
-];
+const unsplash = (id, alt, title, author, slug) => ({
+  id,
+  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1280&q=78`,
+  srcSet: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/${id}?auto=format&fit=crop&w=1280&q=78 1280w`,
+  sizes: '(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 760px',
+  alt,
+  title,
+  sourceLabel: `Photo by ${author} on Unsplash`,
+  sourceUrl: `https://unsplash.com/photos/${slug}`,
+  license: 'Unsplash License',
+});
 
-export const serviceVisuals = {
-  tin: visualStories[0],
-  returns: visualStories[1],
-  payments: visualStories[7],
-  customs: visualStories[2],
-  taxes: visualStories[1],
-  digital: visualStories[3],
-  learning: visualStories[1],
+const photos = {
+  tinForm: unsplash('photo-1772588627488-cd80adbe891d', 'Tax forms, a calculator and a pen arranged for an illustrative registration or record-keeping task.', 'Forms and records', 'Kelly Sikkema', 'tax-forms-with-calculator-and-pen-on-dark-surface-7edddu99-8Q'),
+  tinSupport: unsplash('photo-1758611972678-bc3b29b4718f', 'Two colleagues reviewing documents and a laptop at an office desk; illustrative service support.', 'Registration support', 'Vitaly Gariev', 'two-colleagues-reviewing-documents-at-an-office-desk-zQXdDfmkevA'),
+  tinReview: unsplash('photo-1775163024488-e88e4a71179f', 'Two professionals reviewing paperwork at a conference table; illustrative document review.', 'Document review', 'Olena Kholina', 'two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw'),
+  officeTeam: unsplash('photo-1758762641372-e3b52bf061d4', 'People working at computers in a modern office; illustrative digital service setting, not URA premises.', 'Digital work', 'tommao wang', 'people-working-at-computers-in-a-modern-office-Ds5FesTkKhk'),
+  returnReview: unsplash('photo-1758519289022-5f9dea0d8cdc', 'Business professionals reviewing financial charts and paperwork; illustrative return preparation.', 'Reviewing records', 'Vitaly Gariev', 'two-businessmen-reviewing-documents-at-a-table-Kul6JqIDA3I'),
+  returnTeam: unsplash('photo-1758518727343-e578b7795ad5', 'A business team discussing reports in a meeting room; illustrative compliance planning.', 'Team planning', 'Vitaly Gariev', 'three-business-people-in-suits-discussing-documents-yR2kWLLtcmg'),
+  returnLaptop: unsplash('photo-1712159018726-4564d92f3ec2', 'A customer support professional using a computer and headset in an office.', 'Digital assistance', 'Vagaro', 'a-man-wearing-a-headset-sitting-in-front-of-a-computer-5skDrjF5EMw'),
+  payPhone: unsplash('photo-1720048091816-cb6d3c0333be', 'A person using a smartphone alongside a payment terminal; illustrative digital payment scene.', 'Mobile payments', 'Helcim Payments', 'a-person-holding-a-cell-phone-in-their-hand-oIDYbaMP1I4'),
+  payTerminal: unsplash('photo-1786511031583-0b7540b4ab75', 'A customer tapping a card on a payment terminal; illustrative transaction scene.', 'Payment terminal', 'JASON WILL', 'credit-card-payment-on-wooden-counter-rVzu-sZzZcg'),
+  payCard: unsplash('photo-1775751678032-216d96fc26ed', 'A hand holding a card near a payment terminal; illustrative payment scene.', 'Card payment', 'Vagaro', 'hand-holding-credit-card-near-payment-terminal-WQhAqDw5UWk'),
+  payWallet: unsplash('photo-1637021536343-03a48e01a34c', 'A person holding a payment card and mobile phone; illustrative digital payment scene.', 'Phone and card', 'Nathana Rebouças', 'a-person-holding-a-credit-card-and-a-mobile-phone-ND5HWK6Ivrg'),
+  cargoShip: unsplash('photo-1774929103406-59c8882a9954', 'Cargo ships and shipping containers at a port; illustrative international freight movement.', 'Sea freight', 'PortCalls Asia', 'cargo-ships-and-shipping-containers-at-a-port-LMzUSxK24bg'),
+  cargoPort: unsplash('photo-1759216373394-91146ca977c7', 'A busy shipping port with cranes and stacked cargo containers; illustrative trade logistics.', 'Port operations', 'Haris Illahi', 'busy-shipping-port-with-cranes-and-cargo-containers-ip0yX8W1veE'),
+  cargoForklift: unsplash('photo-1779517226273-bcf843b759b9', 'A forklift loading pallets into a truck; illustrative cargo handling.', 'Cargo handling', 'Bernd Dittrich', 'forklift-loading-pallets-of-goods-into-a-truck-f0qt5HS40E4'),
+  cargoUganda: unsplash('photo-1573205485246-ee99bb898ff6', 'A warehouse in Kampala with goods stored on shelves; illustrative local logistics context.', 'Warehouse storage', 'Reproductive Health Supplies Coalition', 'selective-focus-photography-of-brown-boxes-on-gray-shelf-2RraPpR-6Tc'),
+  learningTeam: unsplash('photo-1758518727343-e578b7795ad5', 'Colleagues discussing a report in a meeting room; illustrative learning and collaboration.', 'Learning together', 'Vitaly Gariev', 'three-business-people-in-suits-discussing-documents-yR2kWLLtcmg'),
+  learningDocs: unsplash('photo-1775163024488-e88e4a71179f', 'Two people reviewing documents at a table; illustrative learning and document review.', 'Guides and documents', 'Olena Kholina', 'two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw'),
+  learningOffice: unsplash('photo-1758762641372-e3b52bf061d4', 'People working at computers in a modern office; illustrative digital learning setting.', 'Digital learning', 'tommao wang', 'people-working-at-computers-in-a-modern-office-Ds5FesTkKhk'),
+  digitalLaptop: unsplash('photo-1758762641372-e3b52bf061d4', 'People using computers in a modern office; illustrative digital service setting.', 'Digital channels', 'tommao wang', 'people-working-at-computers-in-a-modern-office-Ds5FesTkKhk'),
 };
 
-export function getTopicVisual(path) {
+const gallery = (id, title, eyebrow, images) => ({ id, title, eyebrow, images, main: images[0] });
+
+export const serviceVisualSets = {
+  tin: gallery('tin', 'Get or update a TIN', 'REGISTRATION · DOCUMENTS · SUPPORT', [photos.tinForm, photos.tinSupport, photos.tinReview, photos.officeTeam]),
+  returns: gallery('returns', 'File a tax return', 'RETURNS · RECORDS · REVIEW', [photos.returnReview, photos.returnTeam, photos.tinForm, photos.learningOffice]),
+  payments: gallery('payments', 'Make a payment', 'PAYMENTS · REFERENCES · RECEIPTS', [photos.payPhone, photos.payTerminal, photos.payCard, photos.payWallet]),
+  customs: gallery('customs', 'Import and export', 'CUSTOMS · TRADE · LOGISTICS', [photos.cargoShip, photos.cargoPort, photos.cargoForklift, photos.cargoUganda]),
+  border: gallery('border', 'Border and cargo procedures', 'CUSTOMS · BORDER · CARGO', [photos.cargoPort, photos.cargoShip, photos.cargoForklift, photos.cargoUganda]),
+  taxes: gallery('taxes', 'Domestic taxes', 'TAX TYPES · RECORDS · COMPLIANCE', [photos.tinForm, photos.returnReview, photos.tinReview, photos.returnTeam]),
+  efris: gallery('efris', 'EFRIS and fiscalised records', 'DIGITAL INVOICING · RECORDS', [photos.returnReview, photos.officeTeam, photos.payPhone, photos.tinForm]),
+  digital: gallery('digital', 'Digital services', 'ONLINE SERVICES · SUPPORT', [photos.digitalLaptop, photos.returnLaptop, photos.tinSupport, photos.payPhone]),
+  learning: gallery('learning', 'Tax education and publications', 'LEARNING · GUIDANCE · OUTREACH', [photos.learningTeam, photos.learningDocs, photos.learningOffice, photos.returnLaptop]),
+  institution: gallery('institution', 'Institutional information', 'PUBLIC SERVICE · INSTITUTION', [photos.officeTeam, photos.returnLaptop, photos.learningTeam, photos.tinSupport]),
+};
+
+export const serviceVisuals = Object.fromEntries(
+  Object.entries(serviceVisualSets).map(([key, set]) => [key, set.main]),
+);
+
+export const visualStories = [
+  { ...photos.tinSupport, id: 'mobile-office', eyebrow: 'PUBLIC SERVICE · COMMUNITY SUPPORT', title: 'Make complex service journeys easier to understand.', description: 'A guided information experience can help people find requirements, documents and the correct official channel.', ctaLabel: 'Explore taxpayer services', ctaPath: '/services', position: 'center 46%' },
+  { ...photos.learningTeam, id: 'tax-education', eyebrow: 'TAXPAYER EDUCATION', title: 'Confidence begins with clear guidance.', description: 'Plain-language information helps people and businesses understand where to find authoritative requirements.', ctaLabel: 'Explore tax education', ctaPath: '/learn', position: 'center 43%' },
+  { ...photos.cargoShip, id: 'customs', eyebrow: 'CUSTOMS · TRADE FACILITATION', title: 'Keep the import and export journey clear.', description: 'Trade guidance connects documentation, regulatory steps and the official systems that process goods.', ctaLabel: 'Explore customs', ctaPath: '/customs', position: 'center 51%' },
+  { ...photos.officeTeam, id: 'digital-services', eyebrow: 'DIGITAL SERVICES', title: 'Public information built around people.', description: 'Digital channels can make service information and support easier to find and understand.', ctaLabel: 'Explore digital services', ctaPath: '/digital', position: 'center 42%' },
+  { ...photos.returnTeam, id: 'institutional-information', eyebrow: 'INSTITUTIONAL INFORMATION', title: 'Understand the institution and its services.', description: 'Clear institutional information helps users locate the right source, service and support route.', ctaLabel: 'About the institution', ctaPath: '/about', position: 'center 42%' },
+  { ...photos.cargoForklift, id: 'regional-cargo', eyebrow: 'IMPORT · EXPORT · LOGISTICS', title: 'Trade connects businesses to regional markets.', description: 'Freight, warehouse and port operations form part of the wider import and export journey.', ctaLabel: 'Explore import and export', ctaPath: '/customs/import', position: 'center 50%' },
+  { ...photos.cargoPort, id: 'border-inspection', eyebrow: 'CUSTOMS · BORDER PROCEDURES', title: 'Understand the steps behind cargo movement.', description: 'Border processes combine documentation, inspection, agency requirements and customs control.', ctaLabel: 'Explore border procedures', ctaPath: '/customs/border-stations', position: 'center 50%' },
+  { ...photos.tinForm, id: 'efris-receipt', eyebrow: 'EFRIS · FISCALISED RECORDS', title: 'Keep reliable records of business transactions.', description: 'Digital invoicing guidance explains how fiscalised records fit into a business record-keeping process.', ctaLabel: 'Explore EFRIS', ctaPath: '/digital/efris', position: 'center 45%' },
+];
+
+export function getTopicVisualSet(path = '/') {
   if (path.startsWith('/customs')) {
-    if (/^\/customs\/(import|export|warehousing|sct|aeo|uesw|valuation|audits-refunds)/.test(path)) return visualStories[5];
-    if (/^\/customs\/(rects|osbp|border-stations|offences|enforcement)/.test(path)) return visualStories[6];
-    return visualStories[2];
+    if (/^\/customs\/(rects|osbp|border-stations|offences|enforcement)/.test(path)) return serviceVisualSets.border;
+    return serviceVisualSets.customs;
   }
-
-  if (path === '/digital/efris') return visualStories[7];
-  if (path.startsWith('/digital')) return visualStories[3];
-
-  if (path.startsWith('/taxes')) {
-    if (/^\/taxes\/(vat|excise|calculators|digital-tax-stamps)/.test(path)) return visualStories[7];
-    return visualStories[1];
-  }
-
+  if (path.startsWith('/digital')) return path === '/digital/efris' ? serviceVisualSets.efris : serviceVisualSets.digital;
+  if (path.startsWith('/taxes')) return /^\/taxes\/(vat|excise|calculators|digital-tax-stamps)/.test(path) ? serviceVisualSets.efris : serviceVisualSets.taxes;
   if (path.startsWith('/services')) {
-    if (path === '/services/non-resident-digital-service-providers') return visualStories[3];
-    if (path === '/services/motor-vehicle') return visualStories[5];
-    if (/^\/services\/(file|pay|refunds|clearance|voluntary-disclosure)/.test(path)) return visualStories[7];
-    return visualStories[0];
+    if (path === '/services/non-resident-digital-service-providers') return serviceVisualSets.digital;
+    if (/^\/services\/(file|pay|refunds|clearance|voluntary-disclosure)/.test(path)) return path === '/services/pay' ? serviceVisualSets.payments : serviceVisualSets.returns;
+    return serviceVisualSets.tin;
   }
+  if (path.startsWith('/learn') || path === '/media' || path === '/tenders' || path === '/careers' || path.startsWith('/opportunities')) return serviceVisualSets.learning;
+  if (path.startsWith('/research-publications')) return serviceVisualSets.learning;
+  if (path.startsWith('/about') || path === '/contact' || path === '/whistleblowing') return serviceVisualSets.institution;
+  if (path.startsWith('/legal') || path.startsWith('/legal-policy') || path === '/verify-official-site') return serviceVisualSets.institution;
+  return serviceVisualSets.institution;
+}
 
-  if (path.startsWith('/learn') || path === '/media') return visualStories[1];
-  if (path === '/tenders') return visualStories[5];
-  if (path.startsWith('/about') || path === '/contact' || path === '/whistleblowing') return visualStories[4];
-  if (path.startsWith('/legal') || path === '/verify-official-site') return visualStories[4];
-
-  return visualStories[4];
+export function getTopicVisual(path = '/') {
+  return getTopicVisualSet(path).main;
 }

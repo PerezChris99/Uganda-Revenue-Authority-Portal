@@ -6,7 +6,7 @@ const footerGroups = [
   { title: 'Taxpayer services', links: [['Get a TIN', '/services/tin'], ['NIN as TIN / ERN', '/services/nin-as-tin'], ['File a return', '/services/file'], ['Make a payment', '/services/pay'], ['Voluntary disclosure', '/services/voluntary-disclosure']] },
   { title: 'Explore', links: [['Domestic taxes', '/taxes'], ['Customs and trade', '/customs'], ['Digital services', '/digital'], ['Tax education', '/learn'], ['Client Service Charter', '/services/charter']] },
   { title: 'About', links: [['About the institution', '/about'], ['Contact', '/contact'], ['Media centre', '/media'], ['Careers', '/careers']] },
-  { title: 'Legal', links: [['Privacy', '/legal/privacy'], ['Terms', '/legal/terms'], ['Accessibility', '/legal/accessibility'], ['Disclaimer', '/legal/disclaimer']] },
+  { title: 'Legal', links: [['Privacy', '/legal/privacy'], ['Cookies', '/legal/cookies'], ['Terms', '/legal/terms'], ['Accessibility', '/legal/accessibility'], ['Disclaimer', '/legal/disclaimer']] },
 ];
 
 export default function SiteFooter() {

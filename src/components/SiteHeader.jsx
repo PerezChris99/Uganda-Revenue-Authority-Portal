@@ -157,7 +157,7 @@ export default function SiteHeader() {
                           });
                         }}
                       >
-                        <span>{t(labels[group.label] || group.label)}</span>
+                        <span>{labels[group.label] ? t(labels[group.label]) : group.label}</span>
                         <ChevronDown size={14} aria-hidden="true" />
                       </summary>
                       <div className="mega-menu civic-mega-menu">

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PiggyBank } from 'lucide-react';
+import { ArrowUp, PiggyBank } from 'lucide-react';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -32,7 +32,8 @@ export default function BackToTop() {
 
   return (
     <button className="civic-back-to-top" type="button" onClick={returnToTop} aria-label="Back to top" title="Back to top">
-      <PiggyBank size={23} strokeWidth={1.8} aria-hidden="true" />
+      <PiggyBank className="civic-back-to-top-pig" size={23} strokeWidth={1.8} aria-hidden="true" />
+      <ArrowUp className="civic-back-to-top-arrow" size={13} strokeWidth={2.4} aria-hidden="true" />
     </button>
   );
 }

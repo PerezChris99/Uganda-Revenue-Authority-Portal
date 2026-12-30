@@ -1,25 +1,46 @@
-# Discoverability and search presentation
+# SEO and Portfolio Discoverability
 
-## Search identity
+## Identity and authorship
 
-This is an independently authored frontend design concept, not a URA-operated or URA-endorsed website. Page titles and structured metadata identify it as an independent concept while describing the Ugandan taxpayer-service, tax, customs and digital-service topics people may search for.
+The project is an independent service-information concept by **Kweezi Perez Christopher**. It must not appear to search crawlers as an official URA or government website.
 
-## Technical SEO implemented
+Implemented metadata:
+- Full creator name in the HTML author field and route-level metadata.
+- JSON-LD `Person` identity with the creator's own website, public GitHub profile and public LinkedIn profile.
+- `WebSite` and `WebPage` structured data identify the independent concept and repository.
+- Home-page title: `Uganda Revenue Information Concept | Kweezi Perez Christopher`.
+- Canonical URLs, unique titles, descriptions, Open Graph/Twitter data and a topic-specific image are generated per route.
+- The site's robots rules allow public pages and exclude search results and error routes.
+- The XML sitemap is generated from the 100-route concept content registry.
 
-- Route-aware title, meta description, keywords, author, canonical, Open Graph and Twitter metadata, including static HTML generation for crawler/social requests.
-- JSON-LD for the concept website and each content page. Structured data identifies the creator as Perez and links to kweeziperez.com and the source repository. It does not declare the concept to be a government authority.
-- An XML sitemap generated at build time from all 83 registered content routes.
-- A crawlable robots.txt that allows public pages and excludes on-site search results and error pages.
-- Descriptive page headings, breadcrumbs, contextual images, alt text and cross-links between related topics.
-- Subject-specific image selection for customs freight, border inspection, EFRIS receipts, tax education, taxpayer outreach, digital services and institutional information.
-- A project README with the live demonstration URL, technology, subject coverage and creator attribution.
+## Portfolio discovery
 
-## Indexing and ranking limits
+The deployed site identifies the creator and source repository. For a stronger association in search results, the creator should also maintain a visible project entry and an ordinary HTML backlink on the personal portfolio's [Projects page](https://kweeziperez.com/projects/). The page currently serves as the creator's project index; the owner should confirm that this specific concept is listed there and remains accurately described as independent.
 
-The site is configured for indexing. Search engines decide when to crawl, index and rank a page; a sitemap is a discovery hint, not a ranking guarantee. Submit the sitemap in Google Search Console and Bing Webmaster Tools after verifying ownership. No verification token has been fabricated or added.
+The project can be linked from GitHub profile README, the portfolio project page and relevant professional profiles. Links should use a consistent project name and point to the same canonical live domain and source repository.
 
-The site currently uses a Netlify subdomain. A stable custom domain owned by the project owner would improve brand consistency and permit independent Search Console property management. Keep the independent-concept disclosure and never imply official URA status.
+## Search Console and indexing actions
 
-## Content quality and factual controls
+Search engines decide whether to crawl, index and rank a page. Metadata and structured data improve clarity but do not guarantee ranking, a knowledge panel or a specific search result.
 
-No tax rate, threshold, filing deadline, office detail or statutory reference has been silently upgraded to a verified fact. Brief-supplied values remain marked for review. Independently verify tax/legal claims and secure written rights for third-party images before broad public promotion or commercial handover.
+The domain owner should:
+1. Verify the deployed domain property in Google Search Console.
+2. Submit `https://ura-revenue-authority-portal.netlify.app/sitemap.xml`.
+3. Inspect the home route and representative topic pages for canonical and index status.
+4. Check Page Indexing and Enhancements for crawl errors or structured-data warnings.
+5. Monitor branded queries for the creator name and project title and resolve duplicate/incorrect URLs.
+
+No Search Console ownership token or fabricated verification status has been added.
+
+## Content and trust
+
+- Page titles describe the task and the project.
+- Creator authorship is explicit but does not suggest URA ownership.
+- Every page remains visibly labelled as an independent concept.
+- Tax and customs details must be source-linked and kept current by an accountable content owner.
+- No fabricated government notices, official status, service availability or endorsement claims should be used.
+- Images are illustrative and do not claim to show URA staff, premises or systems.
+
+## Technical discoverability
+
+The build creates static route HTML in addition to the React application so crawlers can receive page-specific title, description, canonical, robots, social metadata and JSON-LD without relying entirely on client-side navigation. The sitemap and robots.txt are separate discovery aids; the live URA sitemap was not used to create the navigation coverage audit.

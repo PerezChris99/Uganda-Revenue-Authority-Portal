@@ -112,6 +112,10 @@ function HeroSlideshow() {
           <div className={`civic-hero-image ${active === index ? 'is-active' : ''}`} key={slide.id}>
             {preparedSlides.has(index) && <img
               src={slide.src}
+              srcSet={slide.srcSet}
+              sizes="100vw"
+              width="1920"
+              height="1080"
               alt=""
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchPriority={index === 0 ? 'high' : 'low'}

@@ -1,31 +1,48 @@
-# Performance and security hardening
+# Performance and Security
 
-## Runtime and privacy model
+## Application boundary
 
-This repository is a static React/Vite frontend concept. It does not provide a server, identity system, taxpayer record store, payment processor, API, or privileged integration. It must not collect real credentials, taxpayer records, payment data, or other sensitive information. Production-grade server and account security cannot be assessed from this frontend alone.
+This is a static React/Vite frontend. It has no backend, database, authentication service, taxpayer record store, live URA API, payment processor or customs transaction service. Server-side security properties cannot be inferred from the client-only code.
 
-## Implemented safeguards
+## Implemented performance measures
 
-- A restrictive Content Security Policy blocks plug-ins, frames, inline scripts, dynamic evaluation, unapproved image hosts, and unapproved network connections. Inline styles remain permitted because the current hero uses a data-driven object position.
-- Browser security headers deny framing, disable MIME sniffing, limit referrer detail, constrain browser permissions, and enforce HTTPS.
-- The concept remains noindex/nofollow; the response header and HTML metadata both prevent search indexing.
-- React renders user-entered search text as text, and search navigation URL-encodes the query. External links opened in a new tab use noopener and noreferrer.
-- There are no analytics or advertising scripts, no service worker, and no background polling. External image origins are explicitly allow-listed and images use lazy loading where appropriate, asynchronous decoding, and a strict-origin referrer policy.
-- Scroll effects use a single route-scoped IntersectionObserver, unobserve items after reveal, disconnect on cleanup, and do not install a perpetual animation loop. CSS transitions animate opacity and transforms rather than layout dimensions.
-- The mobile navigation locks background scrolling only while its sheet is open, supports Escape and a contained keyboard tab sequence, and restores the previous body overflow style on close.
-- The motion system respects both prefers-reduced-motion and the site's accessibility-toolbar preference.
+- Topic and service galleries use distinct photo choices and responsive `srcSet` widths rather than one repeated image.
+- Image elements use fixed aspect ratios or width/height attributes to reduce layout shifts, lazy loading for below-the-fold content and asynchronous decoding.
+- The homepage slideshow prepares only the active and next slide. Its visible pause, arrow, dot and slide-count controls have been removed as requested.
+- The slideshow pauses while the pointer is over the hero or keyboard focus is inside it, and it does not auto-advance when reduced motion is enabled.
+- Photo delivery uses the Unsplash CDN with `auto=format`, bounded display widths and quality settings.
+- Scroll-linked work uses requestAnimationFrame and passive listeners; event handlers are cleaned up on unmount.
+- There are no analytics, advertising, video-background, WebGL or third-party JavaScript bundles.
 
-## Limits and production gates
+## Implemented browser security controls
 
-No website can honestly be guaranteed safe against every known or future attack. The controls above reduce common browser-side risks; they do not replace threat modelling, server-side validation, authentication and authorization controls, dependency scanning, penetration testing, incident response, or operational monitoring.
+- Strict Content Security Policy with same-origin scripts, no object/embed content, no framing, no dynamic script attributes and an explicit image host allow-list.
+- Browser headers include MIME-sniffing protection, clickjacking protection, strict-origin referrer handling, restrictive browser permissions, cross-origin opener isolation and HSTS.
+- External links opened in a new tab use `noopener` and `noreferrer`.
+- Search input is rendered by React as text; it is not injected as HTML.
+- Form submissions remain same-origin; no external form target is configured.
+- No server credentials, secrets or service API keys are present in the frontend contract.
 
-Before any public or commercial launch:
-1. Run dependency and source-code security scans against the exact release and resolve all high/critical findings.
-2. Test in current iOS Safari, Android Chrome, Firefox, Edge, and desktop Safari/Chrome at real device sizes, including keyboard and assistive-technology flows.
-3. Measure Lighthouse and Core Web Vitals from production-like hosting; optimize approved images and serve them from an owned CDN with explicit commercial reuse rights.
-4. Obtain URA's written authorization and approved logo/imagery before representing this concept as official. Until then, retain the concept branding and disclosure.
-5. If a backend is added, perform separate API, authentication, authorization, privacy, data-retention, rate-limit, and infrastructure security reviews.
+## SEO/indexing configuration
 
-## Resource discipline
+- Public topic pages are indexable. Search results and error pages are noindex.
+- Canonical, page title, description, author, Open Graph, Twitter and JSON-LD data are generated from each route.
+- Sitemap generation is based on the 100-route content registry; it is not used as the source for the legacy navigation audit.
+- Google Search Console ownership verification and indexing inspection remain actions for the domain owner.
 
-Motion is event-driven and finite: no continuous decorative canvas, WebGL, video background, polling timer, or forced animation loop is used. The slideshow remains user-controllable and already respects reduced-motion settings. Image downloads remain the main third-party bandwidth cost until approved, optimized copies are hosted locally or on a controlled CDN.
+## Security and performance limits
+
+No implementation can be honestly guaranteed free of all vulnerabilities or performance problems. This repository's client-side measures do not replace dependency scanning, a full accessibility review, browser testing, threat modelling or infrastructure-level security.
+
+Before a real public service or commercial handover:
+1. Run dependency, source and secrets scans against the release commit and resolve high/critical findings.
+2. Run Playwright across supported viewports and test keyboard, focus, screen-reader and reduced-motion flows.
+3. Measure Lighthouse and Core Web Vitals on production hosting; no current score is claimed.
+4. Test the website over slower mobile connections and verify that image requests are bounded and responsive.
+5. Complete WCAG 2.2 AA review and test with current iOS Safari, Android Chrome, Firefox, Edge and desktop Safari/Chrome.
+6. Perform threat modelling and penetration testing with the responsible security team.
+7. If any backend/API is added, separately design server-side input validation, authentication, authorization, audit logs, rate limits, secrets management, retention, monitoring, backups and incident response.
+
+## External assets
+
+The photo system loads images from `images.unsplash.com`. This is an external dependency and must remain on the CSP allow-list. The rights register describes the source pages and the separate model/property/trademark limitations. Commercial production should use approved, rights-cleared, optimized assets under an owned media/CDN arrangement.

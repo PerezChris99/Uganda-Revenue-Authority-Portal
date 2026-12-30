@@ -40,3 +40,16 @@ test('no duplicate menu labels point to the same destination in a section', () =
     assert.equal(new Set(paths).size, paths.length, 'Duplicate navigation destination in ' + group.label);
   }
 });
+
+test('legacy URA navigation families are represented in the independent concept', () => {
+  for (const path of [
+    '/legal-policy', '/legal-policy/laws-acts-regulations', '/legal-policy/case-summary-reports',
+    '/legal-policy/debt-collections', '/legal-policy/financial-intelligence-authority',
+    '/legal-policy/double-taxation-agreements', '/legal-policy/delegated-competent-authority',
+    '/opportunities', '/research-publications', '/research-publications/research-lab',
+    '/research-publications/corporate-plans', '/research-publications/research-bulletins',
+    '/research-publications/revenue-performance', '/research-publications/statistics',
+    '/research-publications/strategic-documents', '/research-publications/innovations',
+    '/research-publications/trade-reports',
+  ]) assert.ok(pageByPath[path], 'Missing original public navigation topic: ' + path);
+});

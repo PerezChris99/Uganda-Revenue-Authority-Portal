@@ -6,7 +6,7 @@ import { getTopicVisual } from '../src/data/visuals.js';
 
 const SITE_URL = (process.env.SITE_URL || 'https://ura-revenue-authority-portal.netlify.app').replace(/\/$/, '');
 const SITE_NAME = 'Uganda Revenue Information Concept';
-const CREATOR = { '@type': 'Person', name: 'Perez', url: 'https://kweeziperez.com/' };
+const CREATOR = { '@type': 'Person', name: 'Kweezi Perez Christopher', alternateName: 'Kweezi Perez', url: 'https://kweeziperez.com/', sameAs: ['https://github.com/PerezChris99', 'https://ug.linkedin.com/in/kweezi-perez-christopher'] };
 const outputRoot = fileURLToPath(new URL('../dist/', import.meta.url));
 const baseHtml = await readFile(join(outputRoot, 'index.html'), 'utf8');
 
@@ -30,7 +30,7 @@ function addMeta(html, attribute, key, value) {
 }
 
 function routeTitle(page, route) {
-  if (route === '/') return 'Uganda Tax, Customs & Revenue Information | Independent Concept';
+  if (route === '/') return 'Uganda Revenue Information Concept | Kweezi Perez Christopher';
   if (route === '/sitemap') return 'Service directory and site map | ' + SITE_NAME;
   if (route === '/search') return 'Search | ' + SITE_NAME;
   if (route === '/500') return 'Service temporarily unavailable | ' + SITE_NAME;
@@ -53,14 +53,14 @@ function buildRouteHtml(route) {
   const url = SITE_URL + (route === '/' ? '/' : route);
   const noindex = route === '/search' || route === '/500';
   const keywords = route === '/'
-    ? ['Uganda tax information', 'Uganda taxpayer services', 'Uganda TIN registration', 'Uganda VAT', 'Uganda PAYE', 'Uganda customs', 'import export Uganda', 'EFRIS Uganda', 'Digital Tax Stamps', 'Perez portfolio project']
+    ? ['Uganda tax information', 'Uganda taxpayer services', 'Uganda TIN registration', 'Uganda VAT', 'Uganda PAYE', 'Uganda customs', 'import export Uganda', 'EFRIS Uganda', 'Digital Tax Stamps', 'Kweezi Perez Christopher', 'Kweezi Perez portfolio project']
     : (page?.keywords || []).concat([page?.title, 'Uganda tax information', 'independent revenue information concept']).filter(Boolean);
   const htmlKeywords = [...new Set(keywords)].join(', ');
 
   let html = baseHtml.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
   html = addMeta(html, 'name', 'description', description);
   html = addMeta(html, 'name', 'keywords', htmlKeywords);
-  html = addMeta(html, 'name', 'author', 'Perez');
+  html = addMeta(html, 'name', 'author', 'Kweezi Perez Christopher');
   html = addMeta(html, 'name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
   html = addMeta(html, 'property', 'og:type', 'website');
   html = addMeta(html, 'property', 'og:site_name', SITE_NAME);
@@ -86,6 +86,7 @@ function buildRouteHtml(route) {
         description,
         creator: CREATOR,
         codeRepository: 'https://github.com/PerezChris99/Uganda-Revenue-Authority-Portal',
+        mainEntity: CREATOR,
         inLanguage: 'en',
       }
     : {

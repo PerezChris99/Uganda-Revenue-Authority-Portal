@@ -158,7 +158,7 @@ export default function InformationPage() {
               const relatedVisual = getTopicVisual(relatedPath);
               return (
                 <Link to={relatedPath} className="topic-tile civic-topic-tile" key={section}>
-                  <img className="civic-topic-tile-image" src={relatedVisual.src} alt="" loading="lazy" decoding="async" />
+                  <img className="civic-topic-tile-image" src={relatedVisual.src} srcSet={relatedVisual.srcSet} sizes="(max-width: 780px) 50vw, 320px" width="640" height="420" alt="" loading="lazy" decoding="async" />
                   <span>{String(index + 1).padStart(2, '0')}</span><h3>{section}</h3>
                   <p>Open the relevant overview and check the current official procedure.</p>
                   <ArrowUpRight size={17} aria-hidden="true" />
